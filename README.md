@@ -7,3 +7,5 @@ Static Bulgarian home page for Academia ELE (academiaele.eu), deployed on Vercel
 - `assets/*.webp|png` are the images.
 
 No build step. Every push to `main` deploys to production.
+
+Live: https://academia-ele.vercel.app
