@@ -140,3 +140,4 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 .site-header:not(.solid):not(.open){background:linear-gradient(180deg,rgba(7,13,24,.72),rgba(7,13,24,.35) 60%,rgba(7,13,24,0))}
 @media(max-width:400px){.hdr{gap:12px}}
 @media(max-width:380px){.qbar a{font-size:14px;gap:6px;white-space:nowrap}.qbar{gap:6px}.qbar a:first-child{padding-inline:12px}}
+@media(max-width:560px){.ft{grid-template-columns:1fr 1fr;gap:28px 20px}.ft>div:first-child{grid-column:1/-1}.ft p,.ft li{line-height:1.7;font-size:14.5px}}

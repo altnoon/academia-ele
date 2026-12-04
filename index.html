@@ -500,7 +500,7 @@ html.hero-light .site-header:not(.solid):not(.open) .locsw button[aria-pressed=t
 .how li::before{top:12px;left:12px;width:42px;height:42px;font-size:18px}
 .how li b{font-size:19px;margin:0 20px 8px}
 .how li p{margin:0 20px;font-size:15.5px;line-height:1.55}
-.how-dots{display:flex;justify-content:center;gap:2px;margin-top:14px}
+.how-dots{display:none}
 .how-dots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
 .how-dots button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--gold)}
 .how-dots button[aria-current=true]::before{background:var(--gold)}
@@ -583,6 +583,36 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 .camb .bands span::before{left:0}.camb .bands span::after{right:0}
 @media(max-width:1060px){.camb .steps{grid-template-columns:1fr;gap:6px}.camb .bands{display:none}.camb .steps li,.camb .steps li:nth-child(n+4),.camb .steps li:nth-child(n+6){margin-left:calc(var(--i)*3.6%);flex-direction:row;align-items:baseline;justify-content:flex-start;gap:16px;min-height:0;padding:14px 18px}.camb .steps em{font-size:24px;min-width:2.6em}.camb .steps li:last-child::after{top:50%;left:auto;right:18px;transform:translateY(-50%);color:#0b1b33;font-size:14px}.camb .steps li:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.camb .steps li{transition:none}}
+/* phones: long card lists become swipe rows */
+@media(max-width:760px){
+.diff .cards,.progs,.who .cols,.places .grid,.gal,.reviews .grid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*var(--gutL));margin-right:calc(-1*var(--gutR));padding:2px var(--gutR) 6px var(--gutL);scroll-padding-inline:var(--gutL)}
+.diff .cards::-webkit-scrollbar,.progs::-webkit-scrollbar,.who .cols::-webkit-scrollbar,.places .grid::-webkit-scrollbar,.gal::-webkit-scrollbar,.reviews .grid::-webkit-scrollbar{display:none}
+.diff .cards>*,.progs>*,.who .cols>*,.places .grid>*,.gal>*,.reviews .grid>*{flex:0 0 84%;min-width:0;scroll-snap-align:start;margin:0;grid-area:auto}
+.diff .cards>*{flex-basis:62%}
+.gal>*{height:340px}.gal>.g1{flex-basis:84%}
+.reviews .grid>*{flex-basis:86%}
+.who .cols{margin-top:32px}
+/* Cambridge levels: a horizontal staircase */
+.camb .steps{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*var(--gutL));margin-right:calc(-1*var(--gutR));padding:34px var(--gutR) 6px var(--gutL)}
+.camb .steps::-webkit-scrollbar{display:none}
+.camb .steps li,.camb .steps li:nth-child(n+4),.camb .steps li:nth-child(n+6){flex:0 0 104px;margin-left:0;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;min-height:calc(96px + var(--i)*16px);padding:12px 12px 12px}
+.camb .steps em{font-size:22px;min-width:0}.camb .steps b{font-size:13.5px}
+.camb .steps li:last-child::after{top:-26px;left:0;right:auto;transform:none;color:var(--gold-soft)}
+}
+.sw-dots{display:none}
+@media(max-width:760px){.sw-dots{display:flex;justify-content:center;gap:2px;margin-top:12px}
+.sw-dots button{width:26px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.sw-dots button::before{content:"";width:6px;height:6px;border-radius:50%;border:1px solid var(--gold)}
+.sw-dots button[aria-current=true]::before{background:var(--gold)}
+.camb .sw-dots button::before{border-color:var(--gold-soft)}.camb .sw-dots button[aria-current=true]::before{background:var(--gold-soft)}}
+@media(max-width:760px){
+.camb ol:not(.steps){display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:28px calc(-1*var(--gutR)) 0 calc(-1*var(--gutL));padding:0 var(--gutR) 4px var(--gutL);scroll-padding-inline:var(--gutL)}
+.camb ol:not(.steps)::-webkit-scrollbar{display:none}
+.camb ol:not(.steps)>li{flex:0 0 74%;scroll-snap-align:start;display:block;padding:18px 18px 20px;border:1px solid rgba(212,179,122,.25);border-top-color:var(--gold-soft)}
+.camb ol:not(.steps)>li::before{display:block;margin-bottom:10px}
+.founder .photo{max-width:none}.founder .photo img{height:auto;aspect-ratio:4/3;object-position:50% 22%}
+.cta .qcard{display:none}
+}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
@@ -727,17 +757,17 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
     </div>
     <div class="cols rv">
       <article class="col">
-        <figure class="col-ph"><img src="assets/who-kids.webp" width="1050" height="552" decoding="async" loading="lazy" alt="Децата от лятната практика на поляната пред палатка"><span class="n">i.</span></figure>
+        <figure class="col-ph"><img src="assets/who-kids.webp" width="1050" height="552" decoding="async" loading="lazy" alt="Децата от лятната практика на поляната пред палатка"></figure>
         <h3>Най-малките</h3><p>Ранно детско развитие на чужд език, чрез игра, изкуство и истории.</p>
         <ul><li>Програми за ранно развитие</li><li>Лятна практика за мислещи деца</li></ul>
         <a class="col-go arrow" href="#programi">Към програмите </a></article>
       <article class="col">
-        <figure class="col-ph"><img src="assets/who-students.webp" width="1344" height="896" decoding="async" loading="lazy" alt="Ученици на Академия ЕЛЕ вдигат сертификатите си на церемония под бели чадъри"><span class="n">ii.</span></figure>
+        <figure class="col-ph"><img src="assets/who-students.webp" width="1344" height="896" decoding="async" loading="lazy" alt="Ученици на Академия ЕЛЕ вдигат сертификатите си на церемония под бели чадъри"></figure>
         <h3>Ученици</h3><p>Годишни програми с ясна цел: увереност в общуването и сертификат за ниво.</p>
         <ul><li>Годишни езикови програми</li><li>Подготовка за Cambridge</li><li>Ученически комитет</li></ul>
         <a class="col-go arrow" href="#programi">Към програмите </a></article>
       <article class="col">
-        <figure class="col-ph"><img src="assets/classroom.webp" width="951" height="1098" decoding="async" loading="lazy" style="object-position:50% 60%" alt="Учебна зала с дълги дървени маси и надпис Today a reader, tomorrow a leader"><span class="n">iii.</span></figure>
+        <figure class="col-ph"><img src="assets/classroom.webp" width="951" height="1098" decoding="async" loading="lazy" style="object-position:50% 60%" alt="Учебна зала с дълги дървени маси и надпис Today a reader, tomorrow a leader"></figure>
         <h3>Младежи и възрастни</h3><p>Международен сертификат, практика и среда, в която растеш заедно с другите.</p>
         <ul><li>Подготовка за международни изпити</li><li>Стажантска програма</li><li>Academia ELE Elite Camps</li></ul>
         <a class="col-go arrow" href="#programi">Към програмите </a></article>
@@ -1033,11 +1063,13 @@ const h=ORDER.indexOf((location.hash||'').slice(1));i=h>=0?h:0;
 const setPhone=()=>{if(phone.matches){i=1;apply('d2');pause('phone',1)}else{pause('phone',0);apply(ORDER[i])}draw()};phone.addEventListener('change',setPhone);setPhone();
 }
 
-/* steps: swipe cards on phones */
-{const ol=document.querySelector('.how ol'),items=[...ol.children],dots=document.createElement('div');dots.className='how-dots';dots.setAttribute('aria-hidden','true');
-items.forEach((li,k)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',()=>ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-parseFloat(getComputedStyle(ol).paddingLeft),behavior:'smooth'}));dots.append(b)});
-ol.after(dots);const mq=matchMedia('(max-width:760px)'),show=()=>dots.style.display=mq.matches?'':'none';mq.addEventListener('change',show);show();
-const mark=()=>{const x=ol.scrollLeft,w=items[0].offsetWidth+14;const k=Math.min(items.length-1,Math.round(x/w));[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===k))};ol.addEventListener('scroll',mark,{passive:true});mark()}
+/* phones: dots under every swipe row */
+document.querySelectorAll('.how ol,.camb ol:not(.steps),.diff .cards,.progs,.who .cols,.places .grid,.gal,.reviews .grid').forEach(row=>{
+ const items=[...row.children],dots=document.createElement('div');dots.className='sw-dots';dots.setAttribute('aria-hidden','true');
+ items.forEach(li=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',()=>row.scrollTo({left:li.offsetLeft-items[0].offsetLeft,behavior:'smooth'}));dots.append(b)});
+ row.after(dots);
+ const mark=()=>{const x=row.scrollLeft;let k=0,best=1e9;items.forEach((li,j)=>{const d=Math.abs(li.offsetLeft-items[0].offsetLeft-x);if(d<best){best=d;k=j}});if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)k=items.length-1;[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===k))};
+ row.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()});
 
 /* location switch keeps the form in step */
 addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Елин Пелин':'София, ул. „Слатинска“'});
