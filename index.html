@@ -567,6 +567,21 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 @media(max-width:760px){.camb-partner img{height:36px}.camb-partner span{padding-left:0;border-left:0;flex-basis:100%}}
 .faq summary{overflow-wrap:anywhere;hyphens:auto}
 @media(max-width:360px){.faq summary{font-size:18px;gap:12px}}
+/* Cambridge ladder v3: navy steps, gold top edge, C2 as the goal */
+.camb .steps{gap:10px}
+.camb .steps li,.camb .steps li:nth-child(n+4),.camb .steps li:nth-child(n+6){justify-content:space-between;gap:0;min-height:calc(118px + var(--i)*24px);padding:18px 18px 16px;border-top:2px solid var(--gold-soft);background:linear-gradient(180deg,color-mix(in srgb,#d4b37a calc(7% + var(--i)*1.6%),#15294b),#0f203d 92%);box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s}
+.camb .steps li:hover{transform:translateY(-4px);background:linear-gradient(180deg,color-mix(in srgb,#d4b37a 26%,#15294b),#0f203d 92%)}
+.camb .steps em{font:italic 400 clamp(24px,2.2vw,32px)/1 var(--serif);color:var(--gold-soft);letter-spacing:-.01em}
+.camb .steps b{font:400 15px/1.25 var(--sans);color:#f3eee4;letter-spacing:.02em}
+.camb .steps li:last-child{background:linear-gradient(180deg,#e2c690,#c9a463);border-top-color:#f1dcb0;box-shadow:0 24px 50px -24px rgba(212,179,122,.55)}
+.camb .steps li:last-child em,.camb .steps li:last-child b{color:#0b1b33}
+.camb .steps li:last-child::after{content:"Целта";position:absolute;top:-30px;left:0;font:italic 400 15px var(--serif);color:var(--gold-soft)}
+.camb .bands{gap:10px;margin-top:16px;font:500 11.5px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#bfb7a6}
+.camb .bands span{position:relative;padding-top:12px;border-top:1px solid rgba(212,179,122,.45)}
+.camb .bands span::before,.camb .bands span::after{content:"";position:absolute;top:-4px;width:1px;height:7px;background:rgba(212,179,122,.6)}
+.camb .bands span::before{left:0}.camb .bands span::after{right:0}
+@media(max-width:1060px){.camb .steps{grid-template-columns:1fr;gap:6px}.camb .bands{display:none}.camb .steps li,.camb .steps li:nth-child(n+4),.camb .steps li:nth-child(n+6){margin-left:calc(var(--i)*3.6%);flex-direction:row;align-items:baseline;justify-content:flex-start;gap:16px;min-height:0;padding:14px 18px}.camb .steps em{font-size:24px;min-width:2.6em}.camb .steps li:last-child::after{top:50%;left:auto;right:18px;transform:translateY(-50%);color:#0b1b33;font-size:14px}.camb .steps li:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.camb .steps li{transition:none}}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
