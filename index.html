@@ -469,6 +469,7 @@ html.hero-light .site-header:not(.solid):not(.open) .locsw button[aria-pressed=t
 @media(max-width:760px){.hctl{margin-top:32px;gap:10px}.hdots{display:none}
 .hero.v-d2 .hero-in{padding-top:150px}}
 @media(prefers-reduced-motion:reduce){.hbar{display:none}}
+@media(max-width:760px){.hctl{display:none}}
 /* ===== round 3: visual steps, seal, location panels ===== */
 .how ol{gap:clamp(18px,2.2vw,32px)}
 .how li,.how li:first-child,.how li:nth-child(3),.how li:nth-child(n+3),.how li+li{position:relative;border:0;padding:0;margin-top:0}
@@ -1007,11 +1008,11 @@ if(!seen)tipT=setTimeout(()=>{if(!box.hidden)return;const t=document.createEleme
 {
 const ORDER=['d1','d2'],hero=document.getElementById('hero'),root=document.documentElement;
 const cnt=hero.querySelector('.hcount b'),bar=hero.querySelector('.hbar i'),dots=[...hero.querySelectorAll('.hdots button')];
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=matchMedia('(max-width:760px)');
 let i=0,busy=false;const why=new Set();
 const apply=v=>{hero.className=hero.className.replace(/\bv-\w+|\blt\b/g,'').replace(/\s+/g,' ').trim()+' v-'+v+(v[0]==='l'?' lt':'');root.classList.toggle('hero-light',v[0]==='l');root.dataset.cover=v};
 let draw=()=>{cnt.textContent=String(i+1).padStart(2,'0');dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''};
-const go=n=>{if(busy)return;n=(n+ORDER.length)%ORDER.length;if(n===i){draw();return}
+const go=n=>{if(busy||phone.matches)return;n=(n+ORDER.length)%ORDER.length;if(n===i){draw();return}
  busy=true;hero.classList.add('swap');
  setTimeout(()=>{i=n;apply(ORDER[i]);draw();requestAnimationFrame(()=>{hero.classList.remove('swap');setTimeout(()=>busy=false,560)})},560)};
 const pause=(k,on)=>{on?why.add(k):why.delete(k);hero.classList.toggle('paused',why.size>0)};
@@ -1027,7 +1028,9 @@ document.addEventListener('visibilitychange',()=>pause('hidden',document.hidden)
 if('IntersectionObserver'in window)new IntersectionObserver(e=>pause('away',!e[0].isIntersecting),{threshold:.35}).observe(hero);
 let x0=null,y0=0;hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(i+(dx<0?1:-1))},{passive:true});
-const h=ORDER.indexOf((location.hash||'').slice(1));i=h>=0?h:0;apply(ORDER[i]);draw();
+const h=ORDER.indexOf((location.hash||'').slice(1));i=h>=0?h:0;
+/* phones show Т2 only: no slider, no controls */
+const setPhone=()=>{if(phone.matches){i=1;apply('d2');pause('phone',1)}else{pause('phone',0);apply(ORDER[i])}draw()};phone.addEventListener('change',setPhone);setPhone();
 }
 
 /* steps: swipe cards on phones */
