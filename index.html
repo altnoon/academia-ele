@@ -767,13 +767,12 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 .qz-age{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ig{margin-top:44px}
 }
-/* how we start v3: arched photos on a gold timeline */
+/* how we start v3: photos on a gold timeline (arches dropped, Des 2026-12-04) */
 .how li figure::after{content:none}
 @media(min-width:761px){
 .how ol{gap:clamp(20px,2.4vw,36px)}
 .how li{display:flex;flex-direction:column}
-.how li figure{order:0;aspect-ratio:4/5;border-radius:999px 999px 0 0;margin:0 0 26px;background:color-mix(in srgb,var(--gold) 10%,var(--paper))}
-.how li figure img{object-position:50% 70%}
+.how li figure{order:0;aspect-ratio:4/3;margin:0 0 26px;background:color-mix(in srgb,var(--gold) 10%,var(--paper))}
 .how li::before{order:1;position:static;width:calc(100% + clamp(20px,2.4vw,36px));margin:0 calc(-1*clamp(20px,2.4vw,36px)) 22px 0;height:48px;border-radius:0;display:flex;align-items:center;justify-content:flex-start;padding-left:14px;box-shadow:none;color:var(--gold);font:italic 400 20px/1 var(--serif);
  background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--line),var(--line)) 48px 50%/100% 1px no-repeat;transition:color .4s}
 .how li:last-child::before{width:100%;margin-right:0;background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}
