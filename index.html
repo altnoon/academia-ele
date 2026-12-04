@@ -468,7 +468,7 @@ html.hero-light .site-header:not(.solid):not(.open) .locsw button[aria-pressed=t
 .hero.lt .hdots button::before{border-color:#86672f}.hero.lt .hdots button[aria-current=true]::before{background:#86672f}
 @media(max-width:760px){.hctl{margin-top:32px;gap:10px}.hdots{display:none}
 .hero.v-d2 .hero-in{padding-top:150px}}
-@media(prefers-reduced-motion:reduce){.hero{transition:none}.hbar{display:none}}
+@media(prefers-reduced-motion:reduce){.hbar{display:none}}
 /* ===== round 3: visual steps, seal, location panels ===== */
 .how ol{gap:clamp(18px,2.2vw,32px)}
 .how li,.how li:first-child,.how li:nth-child(3),.how li:nth-child(n+3),.how li+li{position:relative;border:0;padding:0;margin-top:0}
@@ -1010,13 +1010,14 @@ const cnt=hero.querySelector('.hcount b'),bar=hero.querySelector('.hbar i'),dots
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let i=0,busy=false;const why=new Set();
 const apply=v=>{hero.className=hero.className.replace(/\bv-\w+|\blt\b/g,'').replace(/\s+/g,' ').trim()+' v-'+v+(v[0]==='l'?' lt':'');root.classList.toggle('hero-light',v[0]==='l');root.dataset.cover=v};
-const draw=()=>{cnt.textContent=String(i+1).padStart(2,'0');dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''};
+let draw=()=>{cnt.textContent=String(i+1).padStart(2,'0');dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''};
 const go=n=>{if(busy)return;n=(n+ORDER.length)%ORDER.length;if(n===i){draw();return}
- if(still){i=n;apply(ORDER[i]);draw();return}
  busy=true;hero.classList.add('swap');
  setTimeout(()=>{i=n;apply(ORDER[i]);draw();requestAnimationFrame(()=>{hero.classList.remove('swap');setTimeout(()=>busy=false,560)})},560)};
 const pause=(k,on)=>{on?why.add(k):why.delete(k);hero.classList.toggle('paused',why.size>0)};
 bar.addEventListener('animationend',()=>go(i+1));
+/* with Reduce Motion on, the bar is hidden, so a plain timer keeps the slides turning (a soft fade, no movement) */
+if(still){let t=0;const d0=draw;draw=()=>{t=0;d0()};setInterval(()=>{if(why.size||busy)return;t+=250;if(t>=7000){t=0;go(i+1)}},250)}
 hero.querySelector('.hprev').addEventListener('click',()=>go(i-1));
 hero.querySelector('.hnext').addEventListener('click',()=>go(i+1));
 dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
