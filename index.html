@@ -492,12 +492,17 @@ html.hero-light .site-header:not(.solid):not(.open) .locsw button[aria-pressed=t
 .place h3{font-weight:400}
 @media(max-width:1060px){.camb .wrap:not(.ladder){grid-template-columns:1fr}.camb .photo{max-width:560px}.seal{left:auto;right:18px;bottom:-40px;width:140px;height:140px}.seal::before{inset:30px}.seal b{font-size:50px}.camb .photo::before{inset:16px -10px -16px 10px}}
 @media(max-width:760px){
-.how li,.how li+li{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:16px;align-items:start}
-.how li+li{padding-top:22px;border-top:1px solid var(--line)}
-.how li figure{grid-row:1/3;margin:0}
-.how li::before{top:8px;left:8px;width:36px;height:36px;font-size:16px}
-.how li+li::before{top:30px}
-.how li b{font-size:18px}
+.how ol{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(-1*var(--gutR)) 0 calc(-1*var(--gutL));padding:2px var(--gutR) 4px var(--gutL);scroll-padding-inline:var(--gutL)}
+.how ol::-webkit-scrollbar{display:none}
+.how li,.how li+li,.how li:first-child,.how li:nth-child(3),.how li:nth-child(n+3){flex:0 0 min(80%,340px);scroll-snap-align:start;display:block;margin:0;padding:0 0 22px;border:1px solid var(--line);background:color-mix(in srgb,var(--gold) 4%,transparent)}
+.how li figure{margin:0 0 18px;aspect-ratio:4/3}
+.how li::before{top:12px;left:12px;width:42px;height:42px;font-size:18px}
+.how li b{font-size:19px;margin:0 20px 8px}
+.how li p{margin:0 20px;font-size:15.5px;line-height:1.55}
+.how-dots{display:flex;justify-content:center;gap:2px;margin-top:14px}
+.how-dots button{width:28px;height:28px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.how-dots button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--gold)}
+.how-dots button[aria-current=true]::before{background:var(--gold)}
 .place div{margin:0;padding:24px 22px 28px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
 }
 
@@ -1008,6 +1013,12 @@ let x0=null,y0=0;hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;
 hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(i+(dx<0?1:-1))},{passive:true});
 const h=ORDER.indexOf((location.hash||'').slice(1));i=h>=0?h:0;apply(ORDER[i]);draw();
 }
+
+/* steps: swipe cards on phones */
+{const ol=document.querySelector('.how ol'),items=[...ol.children],dots=document.createElement('div');dots.className='how-dots';dots.setAttribute('aria-hidden','true');
+items.forEach((li,k)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.addEventListener('click',()=>ol.scrollTo({left:li.offsetLeft-ol.offsetLeft-parseFloat(getComputedStyle(ol).paddingLeft),behavior:'smooth'}));dots.append(b)});
+ol.after(dots);const mq=matchMedia('(max-width:760px)'),show=()=>dots.style.display=mq.matches?'':'none';mq.addEventListener('change',show);show();
+const mark=()=>{const x=ol.scrollLeft,w=items[0].offsetWidth+14;const k=Math.min(items.length-1,Math.round(x/w));[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===k))};ol.addEventListener('scroll',mark,{passive:true});mark()}
 
 /* location switch keeps the form in step */
 addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Елин Пелин':'София, ул. „Слатинска“'});

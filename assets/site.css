@@ -139,3 +139,4 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 @media(max-width:1240px) and (min-width:1061px){.nav{gap:20px;font-size:14px}.hdr{gap:22px}}
 .site-header:not(.solid):not(.open){background:linear-gradient(180deg,rgba(7,13,24,.72),rgba(7,13,24,.35) 60%,rgba(7,13,24,0))}
 @media(max-width:400px){.hdr{gap:12px}}
+@media(max-width:380px){.qbar a{font-size:14px;gap:6px;white-space:nowrap}.qbar{gap:6px}.qbar a:first-child{padding-inline:12px}}
