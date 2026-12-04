@@ -141,22 +141,21 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
 @media(max-width:400px){.hdr{gap:12px}}
 @media(max-width:380px){.qbar a{font-size:14px;gap:6px;white-space:nowrap}.qbar{gap:6px}.qbar a:first-child{padding-inline:12px}}
 @media(max-width:560px){.ft{grid-template-columns:1fr 1fr;gap:28px 20px}.ft>div:first-child{grid-column:1/-1}.ft p,.ft li{line-height:1.7;font-size:14.5px}}
-/* compact footer on phones (Des, 2026-12-04) */
+/* compact footer on phones (Des, 2026-12-04): brand row, contacts line, addresses line, copyright */
 @media(max-width:760px){
-.site-footer{padding-top:44px}
-.ft{grid-template-columns:1fr 1fr;gap:22px 18px}
-.ft>div:first-child{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 16px}
+.site-footer{padding-top:32px}
+.ft{display:flex;flex-direction:column;gap:14px}
+.ft>div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-bottom:16px;border-bottom:1px solid rgba(212,179,122,.18)}
 .ft>div:first-child p{display:none}
-.ft .brand{margin:0}.ft .soc{margin:0;flex:none}
-.ft>div:nth-child(2){grid-column:1/-1;padding:12px 0;border-block:1px solid rgba(212,179,122,.18)}
-.ft>div:nth-child(2) h4{display:none}
-.ft>div:nth-child(2) ul{display:flex;flex-wrap:wrap;gap:0 20px}
-.ft>div:nth-child(2) li{padding:0}
-.ft>div:nth-child(2) ul a{padding:7px 0}
-.ft h4{font-size:17px;margin:0 0 6px}
-.ft p,.ft li{font-size:14px;line-height:1.5}
-.ft>div:nth-child(n+3) li{padding:3px 0}
-.ft>div:nth-child(n+3) ul a{padding:2px 0}
-.ft-base{margin-top:26px;padding-top:14px;font-size:12.5px}
+.ft .brand{margin:0}.ft .soc{margin:0;flex:none;gap:8px}.ft .soc a{width:40px;height:40px}
+.ft>div:nth-child(2){display:none}
+.ft h4{display:none}
+.ft>div:nth-child(n+3) ul{display:flex;flex-wrap:wrap;gap:2px 0}
+.ft>div:nth-child(n+3) li{padding:0;font-size:14px;line-height:1.6}
+.ft>div:nth-child(n+3) li:not(:last-child)::after{content:"·";margin:0 9px;color:var(--gold-soft)}
+.ft>div:nth-child(n+3) ul a{display:inline;padding:0}
+.ft>div:nth-child(3){order:2}.ft>div:nth-child(3) li{color:#a9adb5;font-size:13px}
+.ft>div:nth-child(4){order:1}
+.ft-base{margin-top:16px;padding-top:12px;font-size:12px}
 .ft-base span+span{display:none}
 }
