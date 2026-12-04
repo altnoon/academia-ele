@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="bg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Академия ЕЛЕ · Различното място за чужди езици</title>
+<meta name="description" content="Академия ЕЛЕ: академия за чужди езици в София и Елин Пелин. Програми за деца и ученици, подготовка за международните изпити на Cambridge, лятна практика.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap&subset=cyrillic" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<link rel="icon" type="image/png" href="assets/globe.png">
+<meta name="theme-color" content="#0b1b33">
+<meta property="og:title" content="Академия ЕЛЕ · Различното място за чужди езици">
+<meta property="og:description" content="Академия за чужди езици в София и Елин Пелин. Подготовка за Cambridge, малки групи, безплатна консултация.">
+<meta property="og:image" content="assets/hero.webp">
+<style>
+/* home page only; the shared look and the design plan live in assets/site.css */
+/* v2.0: enrolment badge, proof band, course finder, teachers, Cambridge ladder, how we start, quotes by the form */
+.badge{display:inline-flex;align-items:center;gap:12px;margin:0 0 26px;padding:9px 18px 9px 14px;border:1px solid rgba(212,179,122,.5);background:rgba(7,13,24,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;letter-spacing:.03em;color:#f3eee4}
+.badge i{width:8px;height:8px;border-radius:50%;background:#7fd1a0;box-shadow:0 0 0 0 rgba(127,209,160,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(127,209,160,0)}100%{box-shadow:0 0 0 0 rgba(127,209,160,0)}}
+.badge b{font-weight:400;color:var(--gold-soft)}
+.ph{display:inline-block;padding:0 .18em;border:1px dashed color-mix(in srgb,var(--gold) 70%,transparent);border-radius:3px;background:color-mix(in srgb,var(--gold) 9%,transparent)}
+.fig b .ph{display:inline-block;font:inherit;margin:0;color:inherit;max-width:none;padding:0 .12em;line-height:1.05}
+.fig .tag{display:inline-block;margin-top:10px;font:italic 400 14px var(--serif);color:var(--gold)}
+
+.finder{background:var(--paper2)}
+.finder .wrap{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,6vw,96px);align-items:start}
+.sentence{font:300 clamp(24px,2.5vw,36px)/1.75 var(--sans);letter-spacing:-.015em;color:var(--ink)}
+.sentence label{position:relative;display:inline-block}
+.sentence select{appearance:none;-webkit-appearance:none;font:inherit;font-family:var(--serif);font-style:italic;font-weight:500;color:var(--gold);background:transparent;border:0;border-bottom:1px solid currentColor;border-radius:0;padding:0 1.1em 0 .1em;cursor:pointer;line-height:1.2;max-width:100%}
+.sentence label::after{content:"";position:absolute;right:.25em;top:50%;width:.32em;height:.32em;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.sentence select:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.result{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:start;padding:28px 30px;background:var(--paper);border:1px solid var(--line);border-left:2px solid var(--gold)}
+.result .n{grid-row:1/4;font:italic 400 44px/1 var(--serif);color:var(--gold)}
+.result small{font:italic 400 17px var(--serif);color:var(--gold)}
+.result h3{font-size:clamp(22px,2vw,28px);font-weight:300}
+.result p{color:var(--muted);font-size:16px}
+.result .acts{grid-column:2;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:14px}
+.result .btn{min-height:48px;background:var(--navy);color:#f6f1e7}
+.result .btn:hover{background:var(--navy2)}
+.result a.alt{font-size:15px;color:var(--gold);text-decoration:none;border-bottom:1px solid transparent}
+.result a.alt:hover{border-color:currentColor}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}}
+.result.flash{animation:swap .5s cubic-bezier(.2,.7,.2,1)}
+
+.ladder{margin-top:clamp(56px,7vw,90px);padding-top:40px;border-top:1px solid rgba(212,179,122,.22)}
+.ladder-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 30px;align-items:end;margin-bottom:30px}
+.ladder-h h3{font-size:clamp(24px,2.2vw,30px);font-weight:300;color:#fff}
+.ladder-h p{color:#cdc8bd;font-size:15.5px;max-width:34em}
+.steps{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end;list-style:none;margin:0;padding:0}
+.steps li{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:calc(84px + var(--i)*26px);padding:14px 14px 16px;background:linear-gradient(180deg,rgba(212,179,122,calc(.06 + var(--i)*.025)),rgba(212,179,122,.03));border-top:1px solid var(--gold-soft);transition:background .3s}
+.camb .steps li{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;grid-template-columns:none;counter-increment:none;padding:16px 16px 18px;border-top:1px solid var(--gold-soft);background:linear-gradient(180deg,rgba(212,179,122,.2),rgba(212,179,122,.04))}.camb .steps li:nth-child(n+4){background:linear-gradient(180deg,rgba(212,179,122,.26),rgba(212,179,122,.05))}.camb .steps li:nth-child(n+6){background:linear-gradient(180deg,rgba(212,179,122,.34),rgba(212,179,122,.06))}.camb .steps li:hover{background:rgba(212,179,122,.36)}.camb .steps li::before{content:none}
+.steps em{font-style:italic;font-family:var(--serif);font-size:17px}
+.steps li:hover{background:rgba(212,179,122,.22)}
+.steps em{font-size:14px;color:var(--gold-soft)}
+.steps b{font-weight:400;color:#fff;font-size:15.5px;line-height:1.25}
+.bands{display:grid;grid-template-columns:3fr 2fr 3fr;gap:8px;margin-top:10px;font:italic 400 16px var(--serif);color:#cdc8bd}
+.bands span{border-top:1px solid rgba(212,179,122,.35);padding-top:8px}
+
+.team .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2vw,30px)}
+.tch{margin:0}
+.tch .pic{position:relative;aspect-ratio:4/5;background:linear-gradient(160deg,var(--paper2),color-mix(in srgb,var(--gold) 14%,var(--paper2)));overflow:hidden;display:grid;place-items:center;border:1px dashed color-mix(in srgb,var(--gold) 55%,transparent)}
+.tch .pic img{width:100%;height:100%;object-fit:cover}
+.tch .pic svg{width:46%;color:color-mix(in srgb,var(--gold) 55%,transparent)}
+.tch .pic span{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 400 15px var(--serif);color:var(--gold)}
+.tch figcaption{padding-top:18px;display:grid;gap:4px}
+.tch b{font:300 22px/1.2 var(--sans)}
+.tch small{font:italic 400 17px var(--serif);color:var(--gold)}
+.tch q:has(.ph){quotes:none}
+.tch q{margin-top:8px;color:var(--muted);font-size:15.5px;quotes:"„" "“"}
+.team .note{margin-top:28px;font-size:14.5px;color:var(--muted)}
+
+.how{border-bottom:1px solid var(--line)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:h}
+.how li{counter-increment:h;padding:30px 28px 6px;border-left:1px solid var(--line)}
+.how li:first-child{border-left:0;padding-left:0}
+.how li::before{content:"0" counter(h);display:block;font:italic 400 30px/1 var(--serif);color:var(--gold);margin-bottom:18px}
+.how li b{display:block;font:400 19px/1.3 var(--sans);margin-bottom:8px}
+.how li p{font-size:15.5px;color:var(--muted)}
+
+.trust{margin-top:44px;display:grid;gap:18px}
+.rating{display:flex;align-items:center;gap:14px;font-size:15px;color:#d6d1c6}
+.rating b{font:300 34px/1 var(--sans);color:#fff}
+.rating i{color:var(--gold-soft);letter-spacing:.2em;font-style:normal}
+.qcard{margin:0;padding:24px 26px;border:1px solid rgba(212,179,122,.28);background:rgba(255,255,255,.03)}
+.qcard blockquote{margin:0;font:italic 400 21px/1.45 var(--serif);color:#f2ede3;min-height:3em;transition:opacity .4s}
+.qcard figcaption{margin-top:14px;font-size:14.5px;color:#bfb9ad;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.qdots{display:flex;gap:4px}
+.qdots button{width:28px;height:28px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.qdots button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--gold-soft)}
+.qdots button[aria-current=true]::before{background:var(--gold-soft)}
+
+.hero{position:relative;min-height:min(100svh,980px);display:grid;grid-template-rows:1fr auto;color:#f6f1e7;background:#070d18;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;animation:drift 22s ease-out both}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,24,.94) 0%,rgba(7,13,24,.76) 40%,rgba(7,13,24,.08) 72%),linear-gradient(0deg,rgba(7,13,24,.85),transparent 40%)}
+.hero-in{position:relative;z-index:1;align-self:end;width:100%;max-width:1280px;margin-inline:auto;padding:170px var(--gutR) clamp(40px,5vw,72px) var(--gutL)}
+.hero .kicker{color:var(--gold-soft)}
+.hero h1{font-size:clamp(44px,6.2vw,92px);font-weight:300;line-height:1.02;letter-spacing:-.035em;max-width:9.5em}
+.hero h1 em{color:var(--gold-soft)}
+.hero p.sub{font-size:clamp(17px,1.4vw,19px);max-width:33em;margin-top:28px;color:#ebe5d9}
+.hero .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+
+.marks{position:relative;z-index:1;border-top:1px solid rgba(212,179,122,.25);background:rgba(7,13,24,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+.marks>span{padding:0 24px 0 var(--gutL);font:italic 500 17px/1.2 var(--serif);color:var(--gold-soft);white-space:nowrap}
+.mask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:slide 46s linear infinite}
+.marks:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.mark{display:flex;align-items:center;gap:10px;padding:18px 34px;color:#efe9dd;opacity:.88;white-space:nowrap;border-left:1px solid rgba(255,255,255,.08)}
+.mark svg{flex:none;width:22px;height:22px;color:var(--gold-soft)}
+.mark b{display:block;font:400 14.5px/1.15 var(--sans);letter-spacing:.03em}
+.mark.logo{opacity:.78}
+.mark.logo img{height:28px;width:auto}
+.mark small{display:block;font-size:13px;letter-spacing:.04em;color:#cfc9bc;margin-top:2px}
+@media(prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}.track [aria-hidden]{display:none}}
+
+.diff{text-align:left}
+.diff-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 80px;align-items:end;margin-bottom:56px}
+.mission{font:italic 400 clamp(22px,2vw,27px)/1.4 var(--serif);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{position:relative;aspect-ratio:1;overflow:hidden;color:#f6f1e7;background:var(--navy);isolation:isolate}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,16,34,.95) 0%,rgba(7,16,34,.55) 38%,rgba(7,16,34,0) 62%);transition:background .5s}
+.card div{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px 22px 24px}
+.card i{font:italic 400 17px var(--serif);color:var(--gold-soft)}
+.card h3{margin-top:4px;font-size:clamp(19px,1.5vw,22px)}
+.card p{font-size:14.5px;line-height:1.5;color:#ece6da;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s,opacity .5s,margin .5s}
+.card.on img,.card:hover img,.card:focus-within img{transform:scale(1.06)}
+.card:hover::after{background:linear-gradient(0deg,rgba(7,16,34,.97) 0%,rgba(7,16,34,.75) 50%,rgba(7,16,34,.1) 85%)}
+.card.on p,.card:hover p,.card:focus-within p{max-height:6em;opacity:1;margin-top:8px}
+@media(hover:none) and (min-width:761px){.card p{max-height:none;opacity:1;margin-top:8px}}
+.card{cursor:pointer}.card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.figs{border-block:1px solid var(--line)}
+.figs .wrap{padding-left:var(--gutL);padding-right:var(--gutR);max-width:calc(1280px + 10vw)}
+.figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fig{padding:44px 28px;border-left:1px solid var(--line)}
+.fig:first-child{border-left:0;padding-left:0}
+.fig b{display:block;font:300 clamp(34px,3.6vw,54px)/1.05 var(--sans);letter-spacing:-.03em;color:var(--ink);overflow-wrap:anywhere}
+.fig span{display:block;margin-top:10px;font-size:15px;color:var(--muted);max-width:18em}
+
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 80px;align-items:end;margin-bottom:56px}
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.prog{display:grid;grid-template-rows:auto 1fr;background:var(--paper2);overflow:hidden;text-decoration:none}
+.prog figure{margin:0;aspect-ratio:16/10;overflow:hidden}
+.prog figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.prog:hover figure img{transform:scale(1.04)}
+.prog div{padding:34px 36px 38px;display:flex;flex-direction:column;gap:14px}
+.prog .tag{font:italic 500 19px var(--serif);color:var(--gold)}
+.prog h3{font-size:clamp(24px,2.2vw,30px);font-weight:300}
+.prog p{color:var(--muted);font-size:16px}
+.prog ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.prog li{padding-left:24px;position:relative}
+.prog li::before{content:"";position:absolute;left:0;top:.85em;width:12px;height:1px;background:var(--gold)}
+.prog .more{margin-top:auto;padding-top:12px;font-weight:400;font-size:15px}
+
+.camb{background:var(--navy);color:#ece6da}
+.camb .wrap:not(.ladder){display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,7vw,110px);align-items:center}
+.camb .kicker{color:var(--gold-soft)}
+.camb .lede{color:#d6d1c6;margin-top:22px}
+.camb ol{list-style:none;margin:40px 0 0;padding:0;counter-reset:s}
+.camb li{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 0;border-top:1px solid rgba(212,179,122,.2);counter-increment:s}
+.camb li::before{content:counter(s,upper-roman);font:italic 400 26px/1 var(--serif);color:var(--gold-soft)}
+.camb li b{display:block;font-weight:400;color:#fff}
+.camb li span{color:#cdc8bd;font-size:15.5px}
+.camb .photo{position:relative}
+.camb .photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.seal{position:absolute;left:-34px;bottom:40px;width:148px;height:148px;border-radius:50%;border:1px solid var(--gold-soft);background:var(--navy);color:#efe9dd;display:grid;place-content:center;text-align:center;font:400 13.5px/1.3 var(--sans);letter-spacing:.04em}
+.seal b{font:200 40px/1 var(--sans);display:block;color:var(--gold-soft);margin-bottom:4px}
+
+.founder .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,110px);align-items:center}
+.founder .photo img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 25%}
+.founder blockquote{margin:0;font:italic 400 clamp(26px,2.6vw,36px)/1.3 var(--serif)}
+.founder .body{margin-top:28px;display:grid;gap:16px;color:var(--muted);max-width:58ch}
+.founder cite{display:block;margin-top:30px;font-style:normal;font-size:15px}
+.founder cite b{display:block;font-weight:400;font-size:18px;color:var(--ink)}
+
+.who{background:var(--paper2)}
+.who h2{font-size:clamp(40px,5vw,72px)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);margin-top:clamp(40px,5vw,64px)}
+.col{display:flex;flex-direction:column}
+.col-ph{position:relative;margin:0 0 28px;aspect-ratio:3/2;overflow:hidden;background:var(--navy)}
+.col-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.92)}
+.col-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,13,24,.55));pointer-events:none}
+.col-ph::before{content:"";position:absolute;inset:14px;border:1px solid rgba(212,179,122,.45);z-index:1;pointer-events:none;transition:inset .6s cubic-bezier(.2,.7,.2,1)}
+.col:hover .col-ph img{transform:scale(1.05);filter:saturate(1)}
+.col:hover .col-ph::before{inset:20px}
+.col .n{position:absolute;left:30px;bottom:22px;z-index:2;font:italic 400 clamp(38px,3.4vw,52px)/1 var(--serif);color:#f4efe6;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.col h3{margin:0 0 12px;font-size:clamp(26px,2.4vw,34px);font-weight:300}
+.col p{color:var(--muted);font-size:16px}
+.col ul{margin:22px 0 0;padding:0;list-style:none;font-size:15.5px}
+.col li{padding:12px 0 12px 22px;border-top:1px solid var(--line);position:relative}
+.col li::before{content:"";position:absolute;left:0;top:50%;width:10px;height:1px;background:var(--gold)}
+.col-go{margin-top:auto;padding-top:22px;display:inline-flex;gap:10px;align-self:flex-start;color:var(--gold);text-decoration:none;font-size:15px;letter-spacing:.02em;border-bottom:1px solid transparent;transition:border-color .3s}
+.col-go:hover{border-color:currentColor}
+
+.places .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.place{position:relative;overflow:hidden;min-height:600px;display:grid;align-items:end;color:#f6f1e7}
+.place img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.place:hover img{transform:scale(1.04)}
+.place::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,19,36,.97) 0%,rgba(9,19,36,.9) 36%,rgba(9,19,36,0) 70%)}
+.place div{position:relative;z-index:1;padding:34px 36px}
+.place small{font:italic 400 18px var(--serif);color:var(--gold-soft)}
+.place h3{font-size:clamp(28px,3vw,38px);font-weight:300;margin:6px 0 12px}
+.place p{color:#e4ded2;font-size:15.5px;max-width:30em}
+.maplink{display:inline-flex;gap:8px;margin-top:10px;font-size:14px;color:var(--gold-soft);text-decoration:none;min-height:44px;align-items:center}
+.maplink:hover{color:#fff}
+.place address{font-style:normal;margin-top:16px;font-size:14.5px;color:#fff;letter-spacing:.02em}
+
+
+.reviews .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.rev{margin:0;border-top:1px solid var(--gold);padding-top:28px;display:flex;flex-direction:column;gap:18px}
+.rev .stars{color:var(--gold);letter-spacing:.25em;font-size:13px}
+.rev blockquote{margin:0;font:italic 400 22px/1.42 var(--serif)}
+.rev figcaption{margin-top:auto;font-size:14.5px;color:var(--muted)}
+.rev figcaption b{color:var(--ink);font-weight:400}
+
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,7vw,110px)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:400 20px/1.35 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:200 28px/1 var(--sans);color:var(--gold);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 40px 26px 0;color:var(--muted)}
+
+.cta{background:var(--navy);color:#ece6da}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px);align-items:start}
+.cta .kicker{color:var(--gold-soft)}
+.cta .lede{color:#d6d1c6;margin-top:22px}
+.cta dl{margin:40px 0 0;display:grid;grid-template-columns:auto 1fr;gap:12px 28px;font-size:15.5px}
+.cta dt{font:italic 400 18px var(--serif);color:var(--gold-soft)}
+.cta dd{margin:0}
+.cta dd a{text-decoration:none;border-bottom:1px solid rgba(212,179,122,.4)}
+form{background:#fcfbf8;color:#0b1b33;padding:clamp(28px,3.4vw,44px);display:grid;gap:18px}
+form h3{font-size:28px;font-weight:300}
+#f-body{display:grid;gap:18px}
+.f-sub{font-size:15px;color:#4b5263;margin-top:-8px}
+.fld{display:grid;gap:4px}
+.fld label{display:block}
+.fld label,.lbl{font-size:14px;color:#3c4456;font-weight:400}
+.fld label span{color:#9a7a43}
+.err{font-size:13px;color:#a23b28;min-height:0}
+.err:empty{display:none}
+input[aria-invalid=true]{border-bottom-color:#a23b28!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #cfc5b3;font-size:14.5px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.chips input:checked+span{background:#0b1b33;color:#f6f1e7;border-color:#0b1b33}
+.chips input:focus-visible+span{outline:2px solid #9a7a43;outline-offset:2px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#3c4456;line-height:1.5;cursor:pointer}
+.consent input{width:20px;height:20px;margin:1px 0 0;accent-color:#0b1b33;flex:none}
+.done{text-align:left;display:grid;gap:14px;justify-items:start;color:#0b1b33}
+.done svg{color:#9a7a43}
+.done p{color:#3c4456}
+.done:focus{outline:none}
+form label{display:grid;gap:6px;font-size:14px;color:#4b5263;font-weight:400}
+form input,form select{font:400 16px var(--sans);padding:13px 0;border:0;border-bottom:1px solid #c9bfae;border-radius:0;background:transparent;color:#0b1b33;width:100%}
+form input:focus,form select:focus{outline:none;border-bottom-color:#0b1b33}
+form .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+form .btn{background:var(--navy);color:#f6f1e7;margin-top:10px}
+form .btn:hover{background:var(--navy2)}
+form small{font-size:13px;color:#6a6f7c}
+
+
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:300px 300px;gap:16px}
+.gal figure{margin:0;position:relative;overflow:hidden;background:var(--paper2)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;bottom:0;padding:40px 18px 14px;right:0;background:linear-gradient(0deg,rgba(7,16,34,.75),transparent);color:#f6f1e7;font:italic 400 18px var(--serif)}
+.g1{grid-row:1/3}.g1 img{object-position:50% 40%}
+.g4 img{object-position:50% 30%}
+.g5 img{object-position:50% 30%}
+@media(max-width:760px){
+.badge{font-size:13px;padding:8px 14px 8px 12px;gap:10px}
+.sentence{font-size:22px;line-height:1.9}
+.result{grid-template-columns:1fr;padding:24px 22px}.result .n{display:none}.result .acts{grid-column:1}
+.how ol{grid-template-columns:1fr}.how li,.how li:nth-child(3){border-left:0;padding:24px 0 4px;margin-top:0}.how li+li{border-top:1px solid var(--line)}
+.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li{min-height:0}
+.team .grid{gap:28px 14px}.tch b{font-size:19px}.tch q{font-size:14.5px}
+.qcard blockquote{font-size:19px}
+.gal{grid-template-columns:1fr 1fr;grid-template-rows:260px 200px 200px}.g1{grid-row:auto;grid-column:1/-1}.g1 img{object-position:50% 55%}}
+@media(max-width:1060px){
+.finder .wrap{grid-template-columns:1fr}
+.team .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}.how li:nth-child(3){border-left:0;padding-left:0}.how li:nth-child(n+3){border-top:1px solid var(--line);margin-top:20px}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.steps li{min-height:calc(70px + var(--i)*10px)}.bands{display:none}
+
+.cols{grid-template-columns:1fr;gap:56px}.col{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:32px;align-content:start}.col-ph{grid-row:1/span 5;margin:0}.col>*:not(.col-ph){grid-column:2}
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.diff-head,.head,.camb .wrap,.founder .wrap,.faq .wrap,.cta .wrap{grid-template-columns:1fr}
+.camb .photo img{aspect-ratio:16/11}
+.seal{left:auto;right:20px;bottom:-34px;width:124px;height:124px}
+
+.reviews .grid{grid-template-columns:1fr 1fr}.reviews .rev:last-child{grid-column:1/-1}
+.founder .photo{max-width:520px}
+}
+@media(max-width:760px){
+.figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fig{padding:28px 16px}.fig:nth-child(odd){border-left:0;padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}
+.progs,.places .grid,.reviews .grid{grid-template-columns:1fr}
+.cards{gap:10px}.card div{padding:14px 14px 16px}.card h3{font-size:17px}
+.cols{grid-template-columns:1fr;gap:56px}.col{display:flex}.col-ph{margin:0 0 24px}
+.place{min-height:0;display:block;background:var(--navy)}.place img{position:relative;height:auto;aspect-ratio:4/3}.place::after{display:none}.place small{font-size:17px}
+.hero{min-height:max(100svh,700px)}
+.hero>img{object-position:68% 50%}
+.hero::after{background:linear-gradient(0deg,rgba(7,13,24,.97) 12%,rgba(7,13,24,.82) 60%,rgba(7,13,24,.5))}
+.hero h1{max-width:none}
+.marks{grid-template-columns:1fr}.marks>span{padding:16px var(--gutR) 0 var(--gutL);font-size:16px}
+.mark{padding:16px 30px 20px}
+form .two{grid-template-columns:1fr}
+.prog div,.place div{padding:26px 22px 30px}
+}
+@media(max-width:760px){
+.how ol{grid-template-columns:1fr}.how li,.how li:nth-child(3){border-left:0;padding:24px 0 4px;margin-top:0;border-top:0}.how li+li{border-top:1px solid var(--line)}
+.badge b{display:none}
+.tch q:has(.ph){quotes:none}
+.camb .steps{grid-template-columns:1fr;gap:6px}.camb .steps li{flex-direction:row;align-items:baseline;gap:14px;min-height:0;margin-left:calc(var(--i)*3.6%);padding:13px 16px}.camb .steps em{min-width:3.2em}}
+
+/* v2.0 assistant */
+.bot-fab{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 8px;border:1px solid rgba(212,179,122,.55);border-radius:999px;background:var(--navy);color:#f4efe6;font:400 15px var(--sans);letter-spacing:.02em;cursor:pointer;box-shadow:0 14px 40px -12px rgba(7,13,24,.6);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.bot-fab:hover{transform:translateY(-2px)}
+.bot-fab .av{width:40px;height:40px;border-radius:50%;background:#0f2242 url(assets/globe.png) center/70% no-repeat;border:1px solid rgba(212,179,122,.5);position:relative}
+.bot-fab .av::after{content:"";position:absolute;right:-1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:#7fd1a0;border:2px solid var(--navy)}
+.bot-open .bot-fab{opacity:0;pointer-events:none;transform:translateY(10px)}
+.bot-tip{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(94px + env(safe-area-inset-bottom,0px));z-index:45;max-width:270px;padding:14px 38px 14px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 40px -14px rgba(7,13,24,.45);font-size:14.5px;line-height:1.5;animation:tipIn .5s cubic-bezier(.2,.7,.2,1)}
+.bot-tip button{position:absolute;top:4px;right:4px;width:32px;height:32px;border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px}
+@keyframes tipIn{from{opacity:0;transform:translateY(8px)}}
+.bot{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:70;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100svh - 120px));display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(7,13,24,.55);transform-origin:100% 100%;animation:botIn .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes botIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.bot-h{display:flex;align-items:center;gap:12px;padding:14px 10px 14px 16px;background:var(--navy);color:#f4efe6;border-bottom:1px solid rgba(212,179,122,.3)}
+.bot-h .av{width:38px;height:38px;border-radius:50%;background:#0f2242 url(assets/globe.png) center/70% no-repeat;border:1px solid rgba(212,179,122,.5);flex:none}
+.bot-h b{display:block;font-weight:400;font-size:16px}
+.bot-h small{display:block;font:italic 400 15px var(--serif);color:var(--gold-soft)}
+.bot-h button{margin-left:auto;width:44px;height:44px;border:0;background:none;color:#f4efe6;cursor:pointer;display:grid;place-items:center}
+.bot-log{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scroll-behavior:smooth}
+.msg{max-width:86%;padding:11px 14px;font-size:15px;line-height:1.55;animation:mIn2 .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes mIn2{from{opacity:0;transform:translateY(6px)}}
+.msg.b{align-self:flex-start;background:var(--paper2);border:1px solid var(--line)}
+.msg.u{align-self:flex-end;background:var(--navy);color:#f4efe6}
+.msg a{color:var(--gold);font-weight:500}
+.msg.rcard{border-left:2px solid var(--gold);background:var(--paper)}
+.msg.rcard small{display:block;font:italic 400 16px var(--serif);color:var(--gold)}
+.msg.rcard strong{display:block;font:400 19px/1.3 var(--sans);margin:2px 0 6px}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:14px;background:var(--paper2);border:1px solid var(--line)}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.chipsb{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 12px}
+.chipsb button{min-height:40px;padding:0 14px;border:1px solid color-mix(in srgb,var(--gold) 60%,transparent);background:transparent;color:var(--ink);font:400 14px var(--sans);cursor:pointer;transition:background .2s,color .2s}
+.chipsb button:hover{background:var(--navy);color:#f4efe6;border-color:var(--navy)}
+.chipsb button.pri{background:var(--gold-soft);color:var(--navy);border-color:var(--gold-soft)}
+.bot-f{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.bot-f input{flex:1;min-height:46px;padding:0 12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:400 16px var(--sans);border-radius:0}
+.bot-f input:focus{outline:none;border-color:var(--gold)}
+.bot-f button{width:46px;min-height:46px;border:0;background:var(--navy);color:#f4efe6;cursor:pointer;display:grid;place-items:center}
+.bot-note{padding:0 16px 8px;font-size:12.5px;color:var(--muted)}
+.totop{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){
+.totop{display:none}
+.bot-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:16px;padding:0;width:56px;justify-content:center}
+.bot-fab span:last-child{display:none}.bot-fab .av{width:44px;height:44px}
+.bot-tip{right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.bot{inset:0;width:auto;height:auto;border:0;animation:none}
+.bot-h{padding-top:calc(14px + env(safe-area-inset-top,0px))}
+html.bot-open .qbar{transform:translateY(110%)!important}
+}
+@media(prefers-reduced-motion:reduce){.bot,.msg,.bot-tip{animation:none}.typing i{animation:none}}
+
+/* ===== cover options: 3 dark (d1-d3), 3 light (l1-l3) ===== */
+.h-art{display:none}
+.hero-in{grid-row:1}.marks{grid-row:2}
+/* D2 centred, framed */
+.hero.v-d2 .hero-in{text-align:center;align-self:center;padding-top:200px}
+.hero.v-d2 h1{max-width:none;margin-inline:auto}
+.hero.v-d2 p.sub{margin-inline:auto}
+.hero.v-d2 .acts{justify-content:center}
+.hero.v-d2>img{object-position:50% 50%}
+.hero.v-d2::after{background:radial-gradient(ellipse 80% 70% at 50% 52%,rgba(7,13,24,.62),rgba(7,13,24,.94))}
+.hero.v-d2::before{content:"";position:absolute;z-index:1;pointer-events:none;inset:calc(env(safe-area-inset-top,0px) + 150px) var(--gutR) 108px var(--gutL);border:1px solid rgba(212,179,122,.35)}
+/* LIGHT family (shared) */
+.hero.lt{background:radial-gradient(70% 90% at 85% 20%,#fffdf8 0,rgba(255,253,248,0) 60%),#f3eee5;color:#0b1b33}
+.hero.lt::after{display:none}
+.hero.lt>img{display:none}
+.hero.lt h1{font-weight:300}
+.hero.lt h1 em{color:#86672f}
+.hero.lt p.sub{color:#3c4456}
+.hero.lt .badge{border-color:rgba(134,103,47,.4);background:rgba(255,255,255,.7);color:#0b1b33;border-radius:999px}
+.hero.lt .badge b{color:#86672f}
+.hero.lt .btn-line{color:#0b1b33}
+.hero.lt .marks{background:rgba(255,255,255,.55);border-top-color:#e3ddd1}
+.hero.lt .marks>span{color:#86672f}
+.hero.lt .mark{color:#0b1b33;border-left-color:rgba(11,27,51,.1)}
+.hero.lt .mark small{color:#4a5266}
+.hero.lt .mark svg{color:#86672f}
+.hero.lt .mark.logo img{filter:brightness(0);opacity:.72}
+html.hero-light .site-header:not(.solid):not(.open){color:#0b1b33;background:linear-gradient(180deg,rgba(243,238,229,.94),rgba(243,238,229,0))}
+html.hero-light .site-header:not(.solid):not(.open) .brand b span{color:#86672f}
+html.hero-light .site-header:not(.solid):not(.open) .burger{border-color:rgba(11,27,51,.35)}
+html.hero-light .site-header:not(.solid):not(.open) .ubar{border-bottom-color:rgba(11,27,51,.12)}
+html.hero-light .site-header:not(.solid):not(.open) .ubar-in{color:#3c4456}
+html.hero-light .site-header:not(.solid):not(.open) .u-tel{color:#0b1b33}
+html.hero-light .site-header:not(.solid):not(.open) .u-map{color:#86672f}
+html.hero-light .site-header:not(.solid):not(.open) .locsw{border-color:rgba(134,103,47,.45)}
+html.hero-light .site-header:not(.solid):not(.open) .locsw button{color:#3c4456}
+html.hero-light .site-header:not(.solid):not(.open) .locsw button[aria-pressed=true]{color:#0b1b33}
+.h-art>*{display:none}
+.h-art .tile{flex-direction:column;justify-content:flex-end;padding:22px 24px;border-radius:22px;min-height:0;overflow:hidden}
+.tile b{display:block}
+.t-rate{background:#fff;color:#0b1b33;border:1px solid #e7e0d2}
+.t-rate b{font:300 54px/1 var(--sans);letter-spacing:-.04em}
+.t-rate i{font-style:normal;color:#b8913f;letter-spacing:.2em;font-size:14px;margin-top:8px}
+.t-rate small{font-size:13.5px;color:#4a5266;margin-top:4px}
+/* L3 editorial */
+.hero.v-l3{grid-template-rows:1fr auto auto}
+.hero.v-l3 .hero-in{max-width:1440px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);column-gap:clamp(32px,5vw,96px);align-items:end;padding-top:calc(env(safe-area-inset-top,0px) + 150px);padding-bottom:clamp(28px,3.4vw,48px)}
+.hero.v-l3 .badge{grid-column:1/-1;justify-self:start}
+.hero.v-l3 h1{grid-column:1;grid-row:2/4;max-width:none;font-size:clamp(52px,7.2vw,122px);line-height:.95;letter-spacing:-.05em}
+.hero.v-l3 p.sub{grid-column:2;grid-row:2;margin-top:0}
+.hero.v-l3 .acts{grid-column:2;grid-row:3;margin-top:26px}
+.hero.v-l3 .h-art{display:block;position:relative;grid-row:2;margin:0 var(--gutR) 0 var(--gutL);height:clamp(230px,32vh,360px);border-radius:28px 28px 0 0;overflow:hidden}
+.hero.v-l3 .b5{display:block;width:100%;height:100%;object-fit:cover;object-position:40% 62%}
+.hero.v-l3 .t-rate{display:flex;position:absolute;left:22px;bottom:22px;width:210px;padding:18px 20px}
+.hero.v-l3 .t-rate b{font-size:44px}
+.hero.v-l3 .marks{grid-row:3}
+@media(max-width:900px){
+.hero.v-l3{grid-template-rows:auto auto auto}
+.h-art .tile{padding:14px 16px;border-radius:16px}
+.t-rate b,.t-year b{font-size:38px}.t-camb b{font-size:24px}.t-camb small,.t-year small{font-size:15px}.tile i{font-size:12px!important}
+.hero.v-l3 .hero-in{display:block}
+.hero.v-l3 h1{font-size:clamp(46px,12.5vw,72px)}
+.hero.v-l3 p.sub{margin-top:22px}
+.hero.v-l3 .h-art{height:clamp(200px,56vw,320px);border-radius:20px 20px 0 0}
+.hero.v-l3 .b5{object-position:22% 60%}
+.hero.v-l3 .t-rate{left:14px;bottom:14px;width:170px;padding:12px 14px}.hero.v-l3 .t-rate b{font-size:32px}
+}
+@media(max-width:900px){.hero.v-d2::before{display:none}}
+/* switcher (preview only) */
+/* hero slider: С3 -> Т1 -> Т2 */
+.hero{transition:opacity .55s ease}
+.hero.swap{opacity:0}
+.hctl{display:flex;align-items:center;gap:14px;margin-top:44px;font:400 13px/1 var(--sans);letter-spacing:.12em;color:#ece6da}
+.hctl button{width:44px;height:44px;flex:none;display:grid;place-items:center;border:1px solid rgba(212,179,122,.5);border-radius:50%;background:rgba(7,13,24,.25);color:inherit;cursor:pointer;transition:background .25s,border-color .25s}
+.hctl button:hover{background:var(--gold-soft);border-color:var(--gold-soft);color:var(--navy)}
+.hctl button:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.hctl svg{width:16px;height:16px}
+.hcount b{font-weight:500;color:var(--gold-soft)}
+.hbar{position:relative;width:clamp(80px,9vw,140px);height:1px;background:rgba(212,179,122,.3);overflow:hidden}
+.hbar i{position:absolute;inset:0;background:var(--gold-soft);transform-origin:0 50%;transform:scaleX(0);animation:hfill 7s linear forwards}
+@keyframes hfill{to{transform:scaleX(1)}}
+.hero.paused .hbar i{animation-play-state:paused}
+.hdots{display:flex;gap:2px;margin-left:4px}
+.hdots button{width:28px;height:28px;border:0;background:none;border-radius:0}
+.hdots button::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid var(--gold-soft)}
+.hdots button[aria-current=true]::before{background:var(--gold-soft)}
+.hdots button:hover{background:none}
+.hero.v-d2 .hctl{justify-content:center}
+.hero.v-l3 .hctl{grid-column:2;grid-row:4;margin-top:30px}
+.hero.lt .hctl{color:#0b1b33}
+.hero.lt .hctl>button{border-color:rgba(134,103,47,.45);background:rgba(255,255,255,.6)}
+.hero.lt .hctl>button:hover{background:#0b1b33;border-color:#0b1b33;color:#f6f1e7}
+.hero.lt .hcount b{color:#86672f}
+.hero.lt .hbar{background:rgba(134,103,47,.25)}.hero.lt .hbar i{background:#86672f}
+.hero.lt .hdots button::before{border-color:#86672f}.hero.lt .hdots button[aria-current=true]::before{background:#86672f}
+@media(max-width:760px){.hctl{margin-top:32px;gap:10px}.hdots{display:none}
+.hero.v-d2 .hero-in{padding-top:150px}}
+@media(prefers-reduced-motion:reduce){.hero{transition:none}.hbar{display:none}}
+/* ===== round 3: visual steps, seal, location panels ===== */
+.how ol{gap:clamp(18px,2.2vw,32px)}
+.how li,.how li:first-child,.how li:nth-child(3),.how li:nth-child(n+3),.how li+li{position:relative;border:0;padding:0;margin-top:0}
+.how li figure{position:relative;margin:0 0 26px;aspect-ratio:4/3;overflow:hidden;background:#efe8dc}
+.how li figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.how li:hover figure img{transform:scale(1.05)}
+.how li figure::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--gold) calc(var(--p)*25%),rgba(11,27,51,.12) 0)}
+.how li::before{position:absolute;z-index:2;top:14px;left:14px;margin:0;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:#0b1b33;color:#d4b37a;font:italic 400 21px/1 var(--serif);box-shadow:0 8px 22px -10px rgba(0,0,0,.5)}
+.how li b{font-size:20px}
+.camb .photo::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:1px solid rgba(212,179,122,.4);pointer-events:none}
+.camb .photo img{position:relative;height:auto}
+.seal{left:-44px;bottom:56px;width:170px;height:170px;display:grid;place-items:center;border:0;background:#0b1b33;box-shadow:0 24px 50px -24px rgba(0,0,0,.7);z-index:2}
+.seal::before{content:"";position:absolute;inset:36px;border:1px solid rgba(212,179,122,.4);border-radius:50%}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:sealspin 48s linear infinite}
+.seal text{font:500 10.5px var(--sans);letter-spacing:.2em;fill:#d4b37a;text-transform:uppercase}
+.seal b{position:relative;margin:0;font:italic 400 62px/1 var(--serif);font-variant-numeric:lining-nums;color:#d4b37a;transform:translate(var(--sx,.5px),var(--sy,0px))}
+@keyframes sealspin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.seal svg{animation:none}}
+.place::after{background:linear-gradient(0deg,rgba(9,19,36,.55),rgba(9,19,36,0) 55%)}
+.place div{margin:clamp(14px,1.8vw,22px);padding:28px 30px 30px;background:rgba(9,19,36,.8);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(212,179,122,.22)}
+.place h3{font-weight:400}
+@media(max-width:1060px){.camb .wrap:not(.ladder){grid-template-columns:1fr}.camb .photo{max-width:560px}.seal{left:auto;right:18px;bottom:-40px;width:140px;height:140px}.seal::before{inset:30px}.seal b{font-size:50px}.camb .photo::before{inset:16px -10px -16px 10px}}
+@media(max-width:760px){
+.how li,.how li+li{display:grid;grid-template-columns:40% minmax(0,1fr);column-gap:16px;align-items:start}
+.how li+li{padding-top:22px;border-top:1px solid var(--line)}
+.how li figure{grid-row:1/3;margin:0}
+.how li::before{top:8px;left:8px;width:36px;height:36px;font-size:16px}
+.how li+li::before{top:30px}
+.how li b{font-size:18px}
+.place div{margin:0;padding:24px 22px 28px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+}
+
+/* ===== С3: whole site in light ===== */
+html.site-light body::before{background:#f6f2ea}
+html.site-light .site-header.solid{background:rgba(250,247,241,.9);color:#0b1b33;box-shadow:0 1px 0 rgba(11,27,51,.08)}
+html.site-light .site-header.solid .burger,html.site-light .site-header.open .burger{border-color:rgba(11,27,51,.3)}
+html.site-light .site-header.solid .brand b span,html.site-light .site-header.open .brand b span{color:#86672f}
+html.site-light .site-header.open{background:#f6f2ea;color:#0b1b33}
+html.site-light .mnav{background:#f6f2ea;color:#0b1b33;border-top-color:rgba(134,103,47,.25)}
+html.site-light .mnav nav a{border-bottom-color:rgba(11,27,51,.08)}
+html.site-light .mnav-foot{color:#4a5266}
+html.site-light .mnav .locsw button{color:#4a5266}html.site-light .mnav .locsw button[aria-pressed=true]{color:#0b1b33}
+html.site-light .qbar{background:rgba(250,247,241,.96);color:#0b1b33;border-top:1px solid #e3ddd1}
+html.site-light .camb,html.site-light .cta{background:#f3eee5;color:#0b1b33}
+html.site-light .camb .kicker,html.site-light .cta .kicker{color:#86672f}
+html.site-light .camb .lede,html.site-light .cta .lede{color:#465063}
+html.site-light .camb li{border-top-color:rgba(134,103,47,.25)}
+html.site-light .camb li::before{color:#86672f}
+html.site-light .camb li b,html.site-light .ladder-h h3,html.site-light .steps b,html.site-light .rating b{color:#0b1b33}
+html.site-light .camb li span,html.site-light .ladder-h p,html.site-light .bands,html.site-light .rating{color:#4a5266}
+html.site-light .ladder{border-top-color:rgba(134,103,47,.25)}
+html.site-light .steps em,html.site-light .rating i{color:#86672f}
+html.site-light .camb .steps li{background:linear-gradient(180deg,rgba(212,179,122,.3),rgba(212,179,122,.08));border-top-color:#b8913f}
+html.site-light .camb .steps li:nth-child(n+4){background:linear-gradient(180deg,rgba(212,179,122,.42),rgba(212,179,122,.1))}
+html.site-light .camb .steps li:nth-child(n+6){background:linear-gradient(180deg,rgba(212,179,122,.56),rgba(212,179,122,.14))}
+html.site-light .camb .steps li:hover{background:rgba(212,179,122,.6)}
+html.site-light .bands span{border-top-color:rgba(134,103,47,.35)}
+html.site-light .camb .photo::before{border-color:rgba(134,103,47,.45)}
+html.site-light .cta dt{color:#86672f}
+html.site-light .cta dd a{border-bottom-color:rgba(134,103,47,.45)}
+html.site-light .qcard{border-color:rgba(134,103,47,.3);background:#fff}
+html.site-light .qcard blockquote{color:#0b1b33}
+html.site-light .qcard figcaption{color:#4a5266}
+html.site-light form{background:#fff;box-shadow:0 30px 60px -40px rgba(11,27,51,.35);border:1px solid #ebe4d7}
+html.site-light .place div{background:rgba(250,247,241,.9);color:#0b1b33;border-color:rgba(255,255,255,.7)}
+html.site-light .place::after{background:linear-gradient(0deg,rgba(250,247,241,.35),rgba(250,247,241,0) 50%)}
+html.site-light .place small{color:#86672f}
+html.site-light .place p{color:#465063}
+html.site-light .place address{color:#0b1b33}
+html.site-light .maplink{color:#86672f}
+html.site-light .site-footer{background:#efe8dc;color:#3c4456;border-top:1px solid #e3ddd1}
+html.site-light .site-footer a,html.site-light .site-footer b,html.site-light .site-footer h4,html.site-light .site-footer strong{color:#0b1b33}
+html.site-light .site-footer .brand b span{color:#86672f}
+html.site-light .site-footer [class*=kicker],html.site-light .site-footer h5,html.site-light .site-footer dt{color:#86672f}
+@media(max-width:760px){html.site-light .place{background:#fff}html.site-light .place div{background:none}}
+html.site-light .ft h4{color:#86672f}
+html.site-light .ft p,html.site-light .ft li{color:#3c4456}
+html.site-light .ft a:hover{color:#86672f}
+html.site-light .ft-base{color:#5a6071;border-top-color:rgba(134,103,47,.25)}
+html.site-light .ft-base *{color:inherit}
+html.site-light .soc a{border-color:rgba(11,27,51,.25);color:#0b1b33}
+html.site-light .soc a:hover{background:#0b1b33;color:#f6f2ea}
+html.site-light .mnav a{color:#0b1b33}
+html.site-light .mnav-foot a{color:#0b1b33!important}
+html.site-light .qcall{color:#0b1b33;border-color:rgba(11,27,51,.3)}
+.camb-partner{display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px;margin:0 0 36px;padding:0 0 28px;border-bottom:1px solid rgba(212,179,122,.25)}
+.camb-partner img{height:46px;width:auto}
+.camb-partner span{padding-left:24px;border-left:1px solid rgba(212,179,122,.35);font-size:14px;line-height:1.35;color:#cfc9bc}
+.camb-partner b{display:block;font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:3px}
+html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-light .camb-partner span{color:#4a5266}html.site-light .camb-partner b{color:#86672f}
+@media(max-width:760px){.camb-partner img{height:36px}.camb-partner span{padding-left:0;border-left:0;flex-basis:100%}}
+.faq summary{overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:360px){.faq summary{font-size:18px;gap:12px}}
+</style>
+
+<a class="skip" href="#main">Към съдържанието</a>
+<header id="site-header" data-page="home"></header>
+
+<main id="main">
+<section class="hero v-d1" id="hero" aria-labelledby="h-hero">
+  <img src="assets/hero.webp" width="1455" height="819" decoding="async" alt="Входът на Академия ЕЛЕ вечер, с осветената библиотека зад стъклото" fetchpriority="high">
+  <div class="h-art" aria-hidden="true"><img class="b5" src="assets/cv-ledge.webp" width="2321" height="971" alt="" loading="lazy" decoding="async"><div class="tile t-rate"><b>5,0</b><i>★★★★★</i><small>140 отзива на родители в Google</small></div></div>
+  <div class="hero-in">
+    <p class="badge"><i aria-hidden="true"></i>Записванията за 2026/27 са отворени <b>· старт 15 септември</b></p>
+    <h1 id="h-hero">Различното място за <em>чужди езици</em></h1>
+    <p class="sub">Академия за чужди езици за деца, ученици и възрастни. Спокойна и вдъхновяваща среда, международни сертификати и общност, която остава за цял живот. В София и Елин Пелин.</p>
+    <div class="acts">
+      <a class="btn btn-gold arrow" href="#kontakti">Запази безплатна консултация</a>
+      <a class="btn btn-line" href="#programi">Разгледай програмите</a>
+    </div>
+    <div class="hctl" role="group" aria-roledescription="carousel" aria-label="Корица">
+      <button type="button" class="hprev" aria-label="Предишна корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button type="button" class="hnext" aria-label="Следваща корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
+      <span class="hcount" aria-live="polite"><b>01</b> / 02</span>
+      <span class="hbar" aria-hidden="true"><i></i></span>
+      <span class="hdots"><button type="button" aria-label="Корица 1"></button><button type="button" aria-label="Корица 2"></button></span>
+    </div>
+  </div>
+  <div class="marks" aria-label="Признания и партньорства">
+    <span>Признати от</span>
+    <div class="mask"><div class="track" id="track"></div></div>
+  </div>
+</section>
+
+<section class="figs" aria-label="Академия ЕЛЕ в цифри">
+  <div class="wrap">
+    <div class="fig"><b>от 2012</b><span>вдъхновяваме и изграждаме успешни млади хора</span></div>
+    <div class="fig"><b>5,0 ★</b><span>140 отзива на родители в Google</span></div>
+    <div class="fig"><b>Platinum</b><span>партньор на Cambridge English Qualifications</span></div>
+    <div class="fig"><b>2 локации</b><span>в София и Елин Пелин, със собствен характер</span></div>
+  </div>
+</section>
+
+
+
+
+<section class="band diff" id="za-nas" aria-labelledby="h-diff">
+  <div class="wrap">
+    <div class="diff-head rv">
+      <div><p class="kicker">Защо ЕЛЕ</p><h2 id="h-diff">Ние не сме обикновен <em>езиков център</em></h2></div>
+      <p class="mission">„Нашата мисия е да създадем общност от добри и социално полезни хора, млади лидери, които покоряват света без страх.“</p>
+    </div>
+    <div class="cards rv" id="cards"></div>
+  </div>
+</section>
+
+
+
+<section class="band" id="programi" aria-labelledby="h-prog">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Програми</p><h2 id="h-prog">Запазете място за <em>новата учебна година</em></h2></div>
+      <p class="lede">Авторски програми, които развиват функционална грамотност, логическо мислене и обща култура. Всички занятия се провеждат на чужд език, а новите ученици се приемат през цялата година.</p>
+    </div>
+    <div class="progs rv">
+      <a class="prog" href="#kontakti" data-prog="Годишна езикова програма">
+        <figure><img src="assets/prog-year.webp" width="953" height="1185" decoding="async" alt="Тетрадка, цветни моливи, ябълка и месингово звънче за началото на учебната година" loading="lazy"></figure>
+        <div>
+          <span class="tag">Годишна програма · 15 септември до края на юни</span>
+          <h3>Езикова програма през учебната година</h3>
+          <p>Системно обучение по формата на международните изпити, с пробни тестове и сертификат за завършено ниво в края на годината.</p>
+          <ul><li>Групи според възрастта, нивото и интересите</li><li>Натоварване, съобразено с развитието на детето</li><li>Подготовка и пробни изпити Cambridge</li></ul>
+          <span class="more arrow">Запиши се </span>
+        </div>
+      </a>
+      <a class="prog" href="#kontakti" data-prog="Лятна практика (юли)">
+        <figure><img src="assets/prog-summer.webp" width="953" height="1185" decoding="async" alt="Сламена шапка, лимони, компас и тетрадка за лятната практика" loading="lazy"></figure>
+        <div>
+          <span class="tag">Лятна практика · юли</span>
+          <h3>Занятия за мислещи деца</h3>
+          <p>Проектно обучение изцяло на чужд език: екипна работа, изкуство, експерименти и щафетни игри. Децата учат, като преживяват и решават реални казуси.</p>
+          <ul><li>Общуване само на чужд език</li><li>Учене чрез наблюдение и опит</li><li>Гъвкави варианти за участие</li></ul>
+          <span class="more arrow">Научи повече </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band camb" id="cambridge" aria-labelledby="h-camb">
+  <div class="wrap">
+    <div>
+      <div class="camb-partner"><img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async"><span><b>Platinum Partner</b>Cambridge English Qualifications</span></div>
+      <p class="kicker">Международни сертификати</p>
+      <h2 id="h-camb">Целта е сертификат? Подготвяме ви <em>стъпка по стъпка</em></h2>
+      <p class="lede">Вече 14 години подготвяме деца, младежи и възрастни за международните изпити на Cambridge. В нашето семейство няма ученик, който да не е успял да защити знанията си на международния подиум.</p>
+      <ol>
+        <li><div><b>Работа по формата на изпита</b><span>Задачите в час следват структурата на съответното ниво от самото начало.</span></div></li>
+        <li><div><b>Пробни тестове</b><span>Детето свиква с изпитната обстановка и влиза в залата спокойно.</span></div></li>
+        <li><div><b>Сертификат за завършено ниво</b><span>Получава го всяко дете, положило успешно изпит при нас в края на годината.</span></div></li>
+      </ol>
+    </div>
+    <div class="photo">
+      <img src="assets/cert.webp" width="953" height="1185" decoding="async" alt="Навит сертификат с панделка и печат, книги, писалка и пясъчен часовник" loading="lazy">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><path id="seal-p" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#seal-p" textLength="389" lengthAdjust="spacing">години опит · от 2012 · Cambridge ·&#160;</textPath></text></svg><b>14</b></div>
+    </div>
+  </div>
+
+  <div class="wrap ladder">
+    <div class="ladder-h"><h3>Пътят на сертификатите <em>от първата дума до C2</em></h3><p>Подготвяме за всяко ниво на Cambridge English. Започваме с игра и стигаме до сертификатите, които отварят врати към университети и работа.</p></div>
+    <ol class="steps">
+      <li style="--i:0"><em>Pre A1</em><b>Starters</b></li>
+      <li style="--i:1"><em>A1</em><b>Movers</b></li>
+      <li style="--i:2"><em>A2</em><b>Flyers</b></li>
+      <li style="--i:3"><em>A2</em><b>Key</b></li>
+      <li style="--i:4"><em>B1</em><b>Preliminary</b></li>
+      <li style="--i:5"><em>B2</em><b>First</b></li>
+      <li style="--i:6"><em>C1</em><b>Advanced</b></li>
+      <li style="--i:7"><em>C2</em><b>Proficiency</b></li>
+    </ol>
+    <div class="bands" aria-hidden="true"><span>Деца</span><span>Ученици</span><span>Младежи и възрастни</span></div>
+  </div>
+</section>
+
+<section class="band founder" aria-labelledby="h-founder">
+  <div class="wrap">
+    <div class="photo"><img src="assets/founder.webp" width="497" height="593" decoding="async" alt="Зорница Делчева, създател на Академия ЕЛЕ, в детската библиотека" loading="lazy"></div>
+    <div>
+      <p class="kicker" id="h-founder">Защото ние сме Различното място</p>
+      <blockquote>„Искахме среда, в която децата се чувстват подкрепени и спокойни да разкрият потенциала си, а грешките са част от прогреса.“</blockquote>
+      <div class="body">
+        <p>Академия ЕЛЕ не е създадена, за да бъде обикновено училище. Днес, 14 години по-късно, хиляди деца са крачка по-близо до своя личен успех. Част от тях работят в нашия екип, други участват в инициативите ни, и всички остават част от нашата общност.</p>
+        <p>Различни сме, защото мисленето ни е различно, подходът ни е различен, преподавателите ни са различни. И учениците ни също.</p>
+      </div>
+      <cite><b>Зорница Делчева</b>Създател на Академия ЕЛЕ</cite>
+    </div>
+  </div>
+</section>
+
+<section class="band who" aria-labelledby="h-who">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">За кого</p><h2 id="h-who">Обучение за всяка възраст <em>и всяка цел</em></h2></div>
+      <p class="lede">Продължителността на часовете и натоварването са съобразени с възрастта и социалното развитие на всяко дете.</p>
+    </div>
+    <div class="cols rv">
+      <article class="col">
+        <figure class="col-ph"><img src="assets/who-kids.webp" width="1050" height="552" decoding="async" loading="lazy" alt="Децата от лятната практика на поляната пред палатка"><span class="n">i.</span></figure>
+        <h3>Най-малките</h3><p>Ранно детско развитие на чужд език, чрез игра, изкуство и истории.</p>
+        <ul><li>Програми за ранно развитие</li><li>Лятна практика за мислещи деца</li></ul>
+        <a class="col-go arrow" href="#programi">Към програмите </a></article>
+      <article class="col">
+        <figure class="col-ph"><img src="assets/who-students.webp" width="1344" height="896" decoding="async" loading="lazy" alt="Ученици на Академия ЕЛЕ вдигат сертификатите си на церемония под бели чадъри"><span class="n">ii.</span></figure>
+        <h3>Ученици</h3><p>Годишни програми с ясна цел: увереност в общуването и сертификат за ниво.</p>
+        <ul><li>Годишни езикови програми</li><li>Подготовка за Cambridge</li><li>Ученически комитет</li></ul>
+        <a class="col-go arrow" href="#programi">Към програмите </a></article>
+      <article class="col">
+        <figure class="col-ph"><img src="assets/classroom.webp" width="951" height="1098" decoding="async" loading="lazy" style="object-position:50% 60%" alt="Учебна зала с дълги дървени маси и надпис Today a reader, tomorrow a leader"><span class="n">iii.</span></figure>
+        <h3>Младежи и възрастни</h3><p>Международен сертификат, практика и среда, в която растеш заедно с другите.</p>
+        <ul><li>Подготовка за международни изпити</li><li>Стажантска програма</li><li>Academia ELE Elite Camps</li></ul>
+        <a class="col-go arrow" href="#programi">Към програмите </a></article>
+    </div>
+  </div>
+</section>
+
+<section class="band places" id="lokacii" aria-labelledby="h-places">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Пространства</p><h2 id="h-places">Две места, всяко <em>със свой характер</em></h2></div>
+      <p class="lede">Създадохме пространства, които предразполагат децата, мотивират ги да учат и да постигат академични успехи.</p>
+    </div>
+    <div class="grid">
+      <article class="place">
+        <img src="assets/entrance.webp" width="1268" height="891" decoding="async" alt="Входът на Академия ЕЛЕ на ул. Слатинска в София" loading="lazy">
+        <div><small>Academia ELE SL · София</small><h3>ул. „Слатинска“</h3><p>Изцяло обновена база, която следва най-новите тенденции в обучението на деца и възрастни. Създадена с грижа за бъдещите поколения.</p><address>ул. „Слатинска“, бл. 44, София</address><a class="maplink arrow" href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9">Виж на картата </a></div>
+      </article>
+      <article class="place">
+        <img src="assets/kids.webp" width="730" height="570" decoding="async" alt="Детска класна стая в Елин Пелин с рисуван стенопис" loading="lazy">
+        <div><small>Academia ELE EP · Елин Пелин</small><h3>В центъра на града</h3><p>Първата ни локация, открита през 2012 г. Безупречна репутация и символ на качество в Елин Пелин.</p><address>ул. „Никола Вапцаров“ 1, Елин Пелин</address><a class="maplink arrow" href="https://maps.app.goo.gl/LG52ah4YMriBTDnVA">Виж на картата </a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="band gallery" aria-labelledby="h-gal">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Отвътре</p><h2 id="h-gal">Пространства, създадени <em>с грижа</em></h2></div>
+      <p class="lede">Светлина, дърво и книги навсякъде. Всяка стая има име и характер, а библиотеката е сърцето на академията.</p>
+    </div>
+    <div class="gal rv">
+      <figure class="g1"><img src="assets/library.webp" width="921" height="1088" decoding="async" alt="Библиотеката с арка и кът за четене" loading="lazy"><figcaption>Библиотеката</figcaption></figure>
+      <figure class="g2"><img src="assets/corridor.webp" width="764" height="549" decoding="async" alt="Коридорът към класните стаи" loading="lazy"><figcaption>Orange Room, Blue Room</figcaption></figure>
+      <figure class="g3"><img src="assets/lounge.webp" width="570" height="710" decoding="async" alt="Зона за отдих с надпис academia ele" loading="lazy"><figcaption>Зоната за отдих</figcaption></figure>
+      <figure class="g4"><img src="assets/peony.webp" width="925" height="1235" decoding="async" alt="Розова далия във ваза пред зелена стена на слънце" loading="lazy"><figcaption>Детайлите</figcaption></figure>
+      <figure class="g5"><img src="assets/studyhall.webp" width="460" height="650" decoding="async" alt="Вратата на Study Hall 2 с лавандулов венец" loading="lazy"><figcaption>Study Hall 2</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band reviews" style="background:var(--paper2)" aria-labelledby="h-rev">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Отзиви</p><h2 id="h-rev">Какво споделят <em>родителите</em></h2></div>
+      <p class="lede">Думите на семействата, които вече са част от нашата общност.</p>
+    </div>
+    <div class="grid">
+      <figure class="rev"><span class="stars" aria-label="5 звезди">★★★★★</span><blockquote>„Преподавателите са истински професионалисти, всеотдайни и мотивиращи. Особено впечатлени сме от подготовката за изпитите на Cambridge.“</blockquote><figcaption><b>Десислава Танева</b>, родител</figcaption></figure>
+      <figure class="rev"><span class="stars" aria-label="5 звезди">★★★★★</span><blockquote>„Обучението е организирано по интересен и достъпен начин. Дъщеря ми посещава занятията с желание.“</blockquote><figcaption><b>Виолета Стойнова</b>, родител</figcaption></figure>
+      <figure class="rev"><span class="stars" aria-label="5 звезди">★★★★★</span><blockquote>„Темите в лятната практика са интересни и разнообразни. Дъщеря ми с нетърпение чака следващия ден.“</blockquote><figcaption><b>Станислава Николова</b>, родител</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" aria-labelledby="h-faq">
+  <div class="wrap">
+    <div><p class="kicker">Въпроси</p><h2 id="h-faq">Често задавани <em>въпроси</em></h2><p class="lede" style="margin-top:20px">Не намирате отговор? Обадете се на <a href="tel:+359897090575" style="white-space:nowrap">0897 09 05 75</a>.</p></div>
+    <div>
+      <details open><summary>Кога започва учебната година?</summary><p>Годишната програма започва на 15 септември и продължава до края на юни. Лятната практика за мислещи деца се провежда през юли.</p></details>
+      <details><summary>Мога ли да запиша детето си по време на годината?</summary><p>Да. В Академия ЕЛЕ приемаме нови ученици през цялата учебна година.</p></details>
+      <details><summary>Как избирате подходящата група?</summary><p>Провеждаме лично събеседване с всеки кандидат. Освен езиковото ниво проследяваме социалната зрялост и интересите на детето и тогава определяме групата и средата, в които ще се развива най-добре.</p></details>
+      <details><summary>Подготвяте ли за международни изпити?</summary><p>Да. Обучението следва формата на изпитите Cambridge и включва пробни тестове. Децата, положили успешно изпит при нас, получават сертификат за завършено ниво.</p></details>
+      <details><summary>Колко струва първата консултация?</summary><p>Личната консултация е безплатна и без ангажимент. Запазете час по телефона или чрез формата по-долу.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Как започваме</p><h2 id="h-how">Четири спокойни стъпки <em>до първото занятие</em></h2></div>
+      <p class="lede">Без тестове под напрежение и без бързане. Първо се запознаваме, после избираме.</p>
+    </div>
+    <ol class="rv">
+      <li style="--p:1"><figure><img src="assets/st-1.webp" width="620" height="462" decoding="async" loading="lazy" alt="Слушалка, плик с восъчен печат и звънче"></figure><b>Заявка или обаждане</b><p>Оставяте телефон тук или ни звъните. Връщаме обаждане в рамките на един работен ден.</p></li>
+      <li style="--p:2"><figure><img src="assets/st-2.webp" width="620" height="462" decoding="async" loading="lazy" alt="Две чаши за чай една срещу друга"></figure><b>Безплатна консултация</b><p>Каним ви в академията, разказваме за програмите и отговаряме на въпросите ви.</p></li>
+      <li style="--p:3"><figure><img src="assets/st-3.webp" width="620" height="462" decoding="async" loading="lazy" alt="Отворена тетрадка, моливи и балонче за реплика"></figure><b>Лично събеседване</b><p>Срещаме се с детето, за да видим нивото, интересите и социалната му зрялост.</p></li>
+      <li style="--p:4"><figure><img src="assets/st-4.webp" width="620" height="462" decoding="async" loading="lazy" alt="Ученическа раница, книги и глобус"></figure><b>Група и първо занятие</b><p>Предлагаме групата, в която ще се развива най-добре, и детето започва.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band cta" id="kontakti" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Стани част от Различното място</p>
+      <h2 id="h-cta">Запазете час за <em>безплатна консултация</em></h2>
+      <p class="lede">Разкажете ни за детето си. Ще ви поканим на среща, ще се запознаем и заедно ще изберем най-подходящата група.</p>
+      <dl>
+        <dt>Администрация</dt><dd><a href="tel:+359897090575">0897 09 05 75</a></dd>
+        <dt>Директор</dt><dd><a href="tel:+359879596969">0879 59 69 69</a></dd>
+        <dt>Имейл</dt><dd><a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></dd>
+        <dt>София</dt><dd>ул. „Слатинска“, бл. 44</dd>
+        <dt>Елин Пелин</dt><dd>ул. „Никола Вапцаров“ 1</dd>
+      </dl>
+      <div class="trust">
+        <div class="rating"><b>5,0</b><div><i aria-hidden="true">★★★★★</i><br>в Google от 140 отзива на родители</div></div>
+        <figure class="qcard" id="qcard"><blockquote id="q-text"></blockquote><figcaption><span id="q-who"></span><span class="qdots" id="q-dots"></span></figcaption></figure>
+      </div>
+    </div>
+    <form id="lead" novalidate aria-describedby="f-note">
+      <div id="f-body">
+      <h3>Заявка за консултация</h3>
+      <p class="f-sub">Отнема по-малко от минута. Ще ви се обадим в рамките на един работен ден.</p>
+      <div class="two">
+        <div class="fld"><label for="f-name">Вашето име <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div class="fld"><label for="f-phone">Телефон <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08X XXX XXXX" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="f-age">Възраст на детето</label><select id="f-age" name="age"><option>до 6 години</option><option selected>7–10 години</option><option>11–14 години</option><option>15+ / възрастен</option></select></div>
+        <div class="fld"><label for="f-place">Локация</label><select id="f-place" name="place"><option>София, ул. „Слатинска“</option><option>Елин Пелин</option></select></div>
+      </div>
+      <div class="fld"><label for="f-prog">Програма</label><select id="f-prog" name="prog"><option>Годишна езикова програма</option><option>Лятна практика (юли)</option><option>Подготовка за международен изпит</option><option>Все още не знам</option></select></div>
+      <div class="fld"><span class="lbl" id="l-time">Удобно време за обаждане</span><div class="chips" role="radiogroup" aria-labelledby="l-time"><label><input type="radio" name="time" value="сутрин" checked><span>Сутрин</span></label><label><input type="radio" name="time" value="обед"><span>Обед</span></label><label><input type="radio" name="time" value="следобед"><span>Следобед</span></label></div></div>
+      <label class="consent" for="f-ok"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><span>Съгласен/на съм Академия ЕЛЕ да се свърже с мен по повод заявката.</span></label><span class="err" id="e-ok"></span>
+      <button class="btn arrow" type="submit">Изпрати заявка </button>
+      </div>
+      <div id="f-done" class="done" hidden tabindex="-1" aria-live="polite"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="22"/><path d="M15 25l6 6 12-13"/></svg><h3>Благодарим, <span id="f-who"></span>!</h3><p>Във версията на живо заявката ще стигне директно до екипа ни. Дотогава можете да ни се обадите на <a href="tel:+359897090575">0897 09 05 75</a>.</p><button type="button" class="btn btn-line" id="f-again">Нова заявка</button></div>
+      <small id="f-note">Предварителен преглед: формата все още не е свързана и не изпраща данни.</small>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<button class="bot-fab" id="bot-fab" type="button" aria-haspopup="dialog" aria-controls="bot"><span class="av" aria-hidden="true"></span><span>Попитайте асистента</span></button>
+<div class="bot" id="bot" role="dialog" aria-modal="false" aria-labelledby="bot-t" hidden>
+  <div class="bot-h"><span class="av" aria-hidden="true"></span><div><b id="bot-t">Асистентът на ELE</b><small>Отговаря веднага</small></div><button type="button" id="bot-x" aria-label="Затвори асистента"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bot-log" id="bot-log" aria-live="polite"></div>
+  <div class="chipsb" id="bot-chips"></div>
+  <form class="bot-f" id="bot-f" autocomplete="off"><label class="sr" for="bot-in">Вашият въпрос</label><input id="bot-in" placeholder="Напишете въпрос…" enterkeyhint="send"><button type="submit" aria-label="Изпрати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+{
+const ICON={
+  crest:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 5h20v11c0 6-4.5 9.5-10 11.5C10.5 25.5 6 22 6 16z"/><path d="M11 12h10M11 16h10M16 9v13"/></svg>',
+  star:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="16" cy="16" r="13"/><path d="M16 8.5l2.2 4.8 5.2.5-3.9 3.5 1.1 5.1L16 19.8l-4.6 2.6 1.1-5.1-3.9-3.5 5.2-.5z"/></svg>',
+  books:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M5 7h7v19H5zM12 7h7v19h-7zM21 8.5l6 1.8-4.6 15.4-6-1.8"/></svg>',
+  laurel:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 27c-6-2-10-7-10-14M16 27c6-2 10-7 10-14"/><path d="M7 19c2 0 3-1 3-3M6.5 14c2 .3 3-.6 3.4-2.5M25 19c-2 0-3-1-3-3M25.5 14c-2 .3-3-.6-3.4-2.5"/><circle cx="16" cy="12" r="4"/></svg>',
+  globe:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 4 20 0 24M16 4c-4 4-4 20 0 24"/></svg>'
+};
+const MARKS=[
+  ['img','logo-cambridge','Cambridge University Press & Assessment'],
+  ['star','Platinum Partner','Cambridge English Qualifications'],
+  ['img','logo-balc','BALC, Bulgarian Association of Language Centres'],
+  ['laurel','Award of Excellence','Cambridge English, 2025'],
+  ['exam','Pre A1 Starters','Movers · Flyers'],
+  ['exam','A2 Key','B1 Preliminary'],
+  ['exam','B2 First','C1 Advanced · C2 Proficiency'],
+  ['globe','Elite Camps','Connect · Learn · Debate']
+];
+ICON.exam='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12l12-6 12 6-12 6z"/><path d="M9 14.5V21c2 2 4.5 3 7 3s5-1 7-3v-6.5M28 12v7"/></svg>';
+const one=MARKS.map(([i,b,s])=>i==='img'?`<div class="mark logo"><img src="assets/${b}.png" alt="${s}" height="28"></div>`:`<div class="mark">${ICON[i]}<div><b>${b}</b><small>${s}</small></div></div>`).join('');
+document.getElementById('track').innerHTML=one+'<div style="display:contents" aria-hidden="true">'+one+'</div>';
+
+const CARDS=[
+  ['c-awards','Награди за качество','Отличия от Cambridge за постиженията на нашите ученици на международните изпити.'],
+  ['c-cambridge-cert','Сертификати Cambridge','Всяка година нашите ученици защитават знанията си с международен сертификат.'],
+  ['c-balc','Асоциация на езиковите центрове','Членове сме на BALC, Българската асоциация на езиковите центрове.'],
+  ['c-early','Ранно детско развитие','Авторски програми за най-малките, изцяло на чужд език.'],
+  ['c-charity','Благотворителна дейност','С инициативата Handmade hope децата учат, че добротата има значение.'],
+  ['c-committee','Ученически комитет','Учениците имат глас и участват в живота на академията.'],
+  ['c-mentorship','Стажантска програма','Наши възпитаници се връщат като стажанти и ментори.'],
+  ['c-camps','Academia ELE Elite Camps','Лагери, в които децата общуват, учат и спорят на чужд език.']
+];
+document.getElementById('cards').innerHTML=CARDS.map(([img,t,d],k)=>`<article class="card" tabindex="0" aria-label="${t}"><img src="assets/${img}.webp" width="679" height="679" alt="" loading="lazy" decoding="async"><div><i>${String(k+1).padStart(2,'0')}</i><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+
+const form=document.getElementById('lead');
+const body=document.getElementById('f-body'),done=document.getElementById('f-done');
+const setErr=(el,id,msg)=>{el.setAttribute('aria-invalid',msg?'true':'false');document.getElementById(id).textContent=msg};
+const check=()=>{
+  const n=form.elements.name,ph=form.elements.phone,ok=form.elements.ok;
+  const digits=ph.value.replace(/\D/g,'');
+  setErr(n,'e-name',n.value.trim().length<2?'Моля, въведете името си.':'');
+  setErr(ph,'e-phone',digits.length<9?'Моля, въведете телефон, например 0888 123 456.':'');
+  setErr(ok,'e-ok',ok.checked?'':'Нужно е съгласието ви, за да се свържем с вас.');
+  return form.querySelector('[aria-invalid=true]');
+};
+['name','phone'].forEach(k=>form.elements[k].addEventListener('blur',()=>{if(form.dataset.tried)check()}));
+/* clear an error as soon as the field becomes valid, so the layout settles before the next click */
+{const v={name:()=>form.elements.name.value.trim().length>=2,phone:()=>form.elements.phone.value.replace(/\D/g,'').length>=9,ok:()=>form.elements.ok.checked},e={name:'e-name',phone:'e-phone',ok:'e-ok'};
+for(const k in v)form.elements[k].addEventListener(k==='ok'?'change':'input',()=>{if(form.dataset.tried&&v[k]())setErr(form.elements[k],e[k],'')})}
+form.addEventListener('submit',e=>{
+  e.preventDefault();form.dataset.tried='1';
+  const bad=check();if(bad){bad.focus();return}
+  document.getElementById('f-who').textContent=form.elements.name.value.trim().split(' ')[0];
+  body.hidden=true;done.hidden=false;done.focus();
+});
+document.getElementById('f-again').addEventListener('click',()=>{form.reset();delete form.dataset.tried;done.hidden=true;body.hidden=false;form.elements.name.focus()});
+document.querySelectorAll('[data-prog]').forEach(a=>a.addEventListener('click',()=>{form.elements.prog.value=a.dataset.prog}));
+document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+
+/* parent quotes beside the form */
+const Q=[['Преподавателите са истински професионалисти, всеотдайни и мотивиращи.','Десислава Танева, родител'],['Обучението е организирано по интересен и достъпен начин. Дъщеря ми посещава занятията с желание.','Виолета Стойнова, родител'],['Темите в лятната практика са интересни и разнообразни.','Станислава Николова, родител']];
+const sl=id=>document.getElementById(id);
+let qi=0;const qt=sl('q-text'),qw=sl('q-who'),qd=sl('q-dots');
+qd.innerHTML=Q.map((_,i)=>`<button type="button" aria-label="Отзив ${i+1}"></button>`).join('');
+const showQ=i=>{qi=i;qt.style.opacity=0;setTimeout(()=>{qt.textContent='„'+Q[i][0]+'“';qw.textContent=Q[i][1];qt.style.opacity=1},reduceQ?0:250);[...qd.children].forEach((b,k)=>b.setAttribute('aria-current',k===i))};
+const reduceQ=matchMedia('(prefers-reduced-motion: reduce)').matches;
+[...qd.children].forEach((b,i)=>b.addEventListener('click',()=>{showQ(i);clearInterval(qT)}));
+showQ(0);const qT=reduceQ?0:setInterval(()=>showQ((qi+1)%Q.length),7000);
+
+
+/* assistant: guided answers from the academy's own information */
+{
+const fab=sl('bot-fab'),box=sl('bot'),log=sl('bot-log'),chips=sl('bot-chips'),inp=sl('bot-in');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TEL='<a href="tel:+359897090575">0897 09 05 75</a>';
+const st={};let started=false,tipT;
+const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const add=(html,who='b',cls='')=>{const d=document.createElement('div');d.className='msg '+who+(cls?' '+cls:'');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
+const say=(parts,next)=>{chips.innerHTML='';let i=0;const step=()=>{if(i>=parts.length){next&&next();return}const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);log.scrollTop=log.scrollHeight;setTimeout(()=>{t.remove();const p=parts[i++];typeof p==='string'?add(p):add(p.html,'b',p.cls);step()},RM?0:Math.min(900,350+String(parts[i].html||parts[i]).length*6))};step()};
+const opts=(list)=>{chips.innerHTML='';list.forEach(([label,fn,pri])=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(pri)b.className='pri';b.addEventListener('click',()=>{add(esc(label),'u');fn()});chips.appendChild(b)});log.scrollTop=log.scrollHeight};
+const MENU=[['Да намеря курс',()=>ask.age()],['Кога започва годината?',()=>ans('start')],['Изпити Cambridge',()=>ans('exam')],['Колко струва?',()=>ans('price')],['Адреси и телефон',()=>ans('where')],['Говори с човек',()=>ans('human')]];
+const more=()=>opts([['Да намеря курс',()=>ask.age()],['Друг въпрос',()=>{say(['Разбира се. Изберете тема или напишете въпроса си.'],()=>opts(MENU))}],['Запази консултация',()=>book(),1]]);
+const A={
+ start:['Годишната програма започва на <b>15 септември</b> и продължава до края на юни. Лятната практика за мислещи деца е през юли.','И още нещо: приемаме нови ученици през цялата година, така че може да започнете и сега.'],
+ exam:['Да, подготвяме за всички нива на Cambridge English: от Pre A1 Starters до C2 Proficiency.','Работим по формата на изпита от първия час и правим пробни тестове. Децата, положили успешно изпит при нас, получават сертификат за завършено ниво.'],
+ price:['Първата лична консултация е <b>безплатна</b> и без ангажимент.','Таксата за обучение зависи от програмата и групата. Ще ви я кажем на консултацията или по телефона: '+TEL+'.'],
+ where:['Имаме две локации:<br><b>София</b>, ул. „Слатинска“, бл. 44<br><b>Елин Пелин</b>, ул. „Никола Вапцаров“ 1','<a href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9" target="_blank" rel="noopener">Карта София</a> · <a href="https://maps.app.goo.gl/LG52ah4YMriBTDnVA" target="_blank" rel="noopener">Карта Елин Пелин</a>','Администрация: '+TEL+'<br>Имейл: <a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a>'],
+ group:['Преди да изберем група, провеждаме лично събеседване. Освен нивото гледаме социалната зрялост и интересите на детето.'],
+ human:['С удоволствие ще ви свържа с екипа. Обадете се на '+TEL+' или оставете телефон и ние ще ви потърсим в рамките на един работен ден.']
+};
+const ans=k=>say(A[k],k==='human'?()=>opts([['Оставям телефон',()=>book(),1],['Назад към темите',()=>opts(MENU)]]):more);
+const EX=['Pre A1 Starters','Movers и Flyers','A2 Key и B1 Preliminary','B2 First и C1 Advanced','B2 First, C1 Advanced или C2 Proficiency'];
+const AGE=['до 6 години','7–10 години','11–14 години','15+ / възрастен','15+ / възрастен'];
+const ask={
+ age:()=>say(['Чудесно. За кого търсите курс?'],()=>opts([['Дете до 6 г.',()=>{st.a=0;ask.goal()}],['Дете 7–10 г.',()=>{st.a=1;ask.goal()}],['Ученик 11–14 г.',()=>{st.a=2;ask.goal()}],['Младеж 15–18 г.',()=>{st.a=3;ask.goal()}],['За мен',()=>{st.a=4;ask.goal()}]])),
+ goal:()=>say(['Каква е основната цел?'],()=>opts([['Увереност в общуването',()=>{st.g='talk';ask.loc()}],['Сертификат Cambridge',()=>{st.g='cert';ask.loc()}],['Лятна практика през юли',()=>{st.g='summer';ask.loc()}],['По-добри оценки',()=>{st.g='school';ask.loc()}]])),
+ loc:()=>say(['И последно: коя локация ви е по‑удобна?'],()=>opts([['София',()=>{st.l='sofia';rec()}],['Елин Пелин',()=>{st.l='ep';rec()}]]))
+};
+const rec=()=>{
+ const a=st.a,g=st.g;let tag,title,text;
+ if(g==='summer'){tag='Лятна практика · юли';title='Занятия за мислещи деца';text='Проектно обучение изцяло на чужд език: екипна работа, изкуство, експерименти и игри.';st.p='Лятна практика (юли)'}
+ else if(g==='cert'){tag='Международни сертификати';title='Подготовка за '+EX[a];text='Работа по формата на изпита от първия час, пробни тестове и спокойно влизане в изпитната зала.';st.p='Подготовка за международен изпит'}
+ else if(a===0){tag='Ранно детско развитие';title='Чужд език чрез игра и истории';text='Авторска програма за най-малките, изцяло на чужд език, с часове, съобразени с възрастта.';st.p='Годишна езикова програма'}
+ else if(a===4){tag='Курсове за възрастни';title='Език за работа, пътуване и сертификат';text='Малка група, с цел, която избирате заедно с преподавателя.';st.p='Годишна езикова програма'}
+ else{tag='Годишна програма · 15 септември до края на юни';title='Годишна езикова програма';text='Групи според възрастта, нивото и интересите, с натоварване, съобразено с развитието на детето.';st.p='Годишна езикова програма'}
+ const place=st.l==='ep'?'Елин Пелин':'София';
+ say(['Благодаря! Ето какво бих препоръчал:',{html:`<small>${tag} · ${place}</small><strong>${title}</strong>${text}`,cls:'rcard'},'Най-добрата следваща стъпка е безплатна консултация. Да попълня формата с този избор?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Започни отначало',()=>ask.age()],['Друг въпрос',()=>opts(MENU)]]));
+};
+const book=(fill)=>{fill=fill||!!st.p;
+ if(fill){form.elements.prog.value=st.p;form.elements.age.value=AGE[st.a];form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
+ say([fill?'Готово, попълних програмата, възрастта и локацията. Остава само вашето име и телефон.':'Отварям формата за консултация. Отнема по‑малко от минута.'],()=>{setTimeout(()=>{close(false);sl('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form.elements.name.focus({preventScroll:true}),RM?0:800)},RM?0:700)});
+};
+const KW=[[/курс|програм|запиш|група|ниво|дете|детето|син|дъщер/i,()=>ask.age()],[/кога|започва|старт|септ|юли|лят/i,()=>ans('start')],[/cambridge|кеймбридж|изпит|сертиф|first|key|starters|movers|flyers|c1|c2|b2/i,()=>ans('exam')],[/цен|струва|такс|лв|евро|€|плащ/i,()=>ans('price')],[/адрес|къде|локац|софия|елин|телефон|имейл|карта/i,()=>ans('where')],[/подбир|избира|събесед/i,()=>ans('group')],[/човек|обад|свърж|директор|админ/i,()=>ans('human')]];
+sl('bot-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';add(esc(v),'u');const hit=KW.find(([r])=>r.test(v));if(hit)hit[1]();else say(['Не съм сигурен, че разбрах правилно. Мога да предам въпроса ви на екипа или да помогна с някоя от темите по-долу.'],()=>opts([['Говори с човек',()=>ans('human'),1],...MENU.slice(0,4)]))});
+const open=()=>{clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
+ if(!started){started=true;say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Мога да ви помогна да изберете курс, да отговоря на въпроси или да запазя безплатна консултация. С какво да започнем?'],()=>opts(MENU))}
+ setTimeout(()=>(innerWidth>760?inp:sl('bot-x')).focus({preventScroll:true}),50)};
+const close=(ret=true)=>{box.hidden=true;document.documentElement.classList.remove('bot-open');fab.setAttribute('aria-expanded','false');if(ret)fab.focus()};
+fab.setAttribute('aria-expanded','false');
+fab.addEventListener('click',open);sl('bot-x').addEventListener('click',()=>close());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+document.querySelectorAll('[data-bot]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+let seen=false;try{seen=sessionStorage.getItem('ele-tip')}catch(e){}
+if(!seen)tipT=setTimeout(()=>{if(!box.hidden)return;const t=document.createElement('div');t.className='bot-tip';t.id='bot-tip';t.innerHTML='Здравейте! Търсите подходящ курс? Попитайте ме, отговарям веднага.<button type="button" aria-label="Скрий">×</button>';t.addEventListener('click',e=>{t.remove();if(e.target.tagName!=='BUTTON')open()});document.body.appendChild(t);try{sessionStorage.setItem('ele-tip','1')}catch(e){}},9000);
+}
+
+
+/* hero slider: Т1 <-> Т2 */
+{
+const ORDER=['d1','d2'],hero=document.getElementById('hero'),root=document.documentElement;
+const cnt=hero.querySelector('.hcount b'),bar=hero.querySelector('.hbar i'),dots=[...hero.querySelectorAll('.hdots button')];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=0,busy=false;const why=new Set();
+const apply=v=>{hero.className=hero.className.replace(/\bv-\w+|\blt\b/g,'').replace(/\s+/g,' ').trim()+' v-'+v+(v[0]==='l'?' lt':'');root.classList.toggle('hero-light',v[0]==='l');root.dataset.cover=v};
+const draw=()=>{cnt.textContent=String(i+1).padStart(2,'0');dots.forEach((d,k)=>d.setAttribute('aria-current',k===i));bar.style.animation='none';void bar.offsetWidth;bar.style.animation=''};
+const go=n=>{if(busy)return;n=(n+ORDER.length)%ORDER.length;if(n===i){draw();return}
+ if(still){i=n;apply(ORDER[i]);draw();return}
+ busy=true;hero.classList.add('swap');
+ setTimeout(()=>{i=n;apply(ORDER[i]);draw();requestAnimationFrame(()=>{hero.classList.remove('swap');setTimeout(()=>busy=false,560)})},560)};
+const pause=(k,on)=>{on?why.add(k):why.delete(k);hero.classList.toggle('paused',why.size>0)};
+bar.addEventListener('animationend',()=>go(i+1));
+hero.querySelector('.hprev').addEventListener('click',()=>go(i-1));
+hero.querySelector('.hnext').addEventListener('click',()=>go(i+1));
+dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+const ctl=hero.querySelector('.hctl');if(matchMedia('(hover:hover)').matches){ctl.addEventListener('mouseenter',()=>pause('hover',1));ctl.addEventListener('mouseleave',()=>pause('hover',0))}
+ctl.addEventListener('focusin',()=>pause('focus',1));ctl.addEventListener('focusout',()=>pause('focus',0));
+document.addEventListener('visibilitychange',()=>pause('hidden',document.hidden));
+if('IntersectionObserver'in window)new IntersectionObserver(e=>pause('away',!e[0].isIntersecting),{threshold:.35}).observe(hero);
+let x0=null,y0=0;hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+hero.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)go(i+(dx<0?1:-1))},{passive:true});
+const h=ORDER.indexOf((location.hash||'').slice(1));i=h>=0?h:0;apply(ORDER[i]);draw();
+}
+
+/* location switch keeps the form in step */
+addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Елин Пелин':'София, ул. „Слатинска“'});
+}
+</script>
+
+</html>
