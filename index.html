@@ -438,7 +438,7 @@ html.hero-light .site-header:not(.solid):not(.open) .locsw button[aria-pressed=t
 .hero.v-l3 .b5{object-position:22% 60%}
 .hero.v-l3 .t-rate{left:14px;bottom:14px;width:170px;padding:12px 14px}.hero.v-l3 .t-rate b{font-size:32px}
 }
-@media(max-width:900px){.hero.v-d2::before{display:none}}
+@media(max-width:900px){.hero.v-d2::before{inset:calc(env(safe-area-inset-top,0px) + 104px) 12px 126px 12px}.hero.v-d2 .hero-in{padding-left:28px;padding-right:28px}}
 /* switcher (preview only) */
 /* hero slider: С3 -> Т1 -> Т2 */
 .hero{transition:opacity .55s ease}
@@ -1001,7 +1001,7 @@ hero.querySelector('.hprev').addEventListener('click',()=>go(i-1));
 hero.querySelector('.hnext').addEventListener('click',()=>go(i+1));
 dots.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
 const ctl=hero.querySelector('.hctl');if(matchMedia('(hover:hover)').matches){ctl.addEventListener('mouseenter',()=>pause('hover',1));ctl.addEventListener('mouseleave',()=>pause('hover',0))}
-ctl.addEventListener('focusin',()=>pause('focus',1));ctl.addEventListener('focusout',()=>pause('focus',0));
+ctl.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))pause('focus',1)});ctl.addEventListener('focusout',()=>pause('focus',0));
 document.addEventListener('visibilitychange',()=>pause('hidden',document.hidden));
 if('IntersectionObserver'in window)new IntersectionObserver(e=>pause('away',!e[0].isIntersecting),{threshold:.35}).observe(hero);
 let x0=null,y0=0;hero.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
