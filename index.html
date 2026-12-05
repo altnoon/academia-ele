@@ -791,6 +791,20 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 /* chat launcher: stronger gold ring around the avatar (Des, 2026-12-05) */
 .bot-fab{border:2px solid var(--gold-soft);box-shadow:0 14px 40px -12px rgba(7,13,24,.55),0 0 0 4px rgba(212,179,122,.25)}
 .bot-fab .av{border:2px solid var(--gold-soft)}
+/* test invitation pop-up, once per visitor (Des, 2026-12-05) */
+.tinv{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:46;width:min(360px,calc(100vw - 32px));background:#fbf8f2;color:#0b1b33;border:1px solid #e6ddcc;border-top:3px solid var(--gold-soft);padding:24px 24px 22px;box-shadow:0 30px 70px -30px rgba(7,13,24,.6);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.tinv.in{opacity:1;transform:none}
+.tinv small{display:block;font:italic 500 17px var(--serif);color:#86672f}
+.tinv b{display:block;font:300 25px/1.2 var(--sans);letter-spacing:-.015em;margin:4px 30px 8px 0}
+.tinv p{margin:0 0 16px;font-size:15px;line-height:1.55;color:#4a5263}
+.tinv .ti-a{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tinv .ti-go{min-height:44px;padding:0 18px;border:0;background:var(--navy);color:#f6f1e7;font:400 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tinv .ti-go:hover{background:var(--navy2)}
+.tinv .ti-all{border:0;background:none;padding:6px 2px;font:400 14.5px var(--sans);color:#86672f;cursor:pointer;border-bottom:1px solid rgba(134,103,47,.4)}
+.tinv .ti-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:#4a5263;cursor:pointer}
+.tinv .ti-x:hover{color:#0b1b33}
+@media(max-width:760px){.tinv{left:16px;right:16px;width:auto;bottom:calc(152px + env(safe-area-inset-bottom,0px));padding:20px 18px 18px}.tinv b{font-size:21px;margin-bottom:6px}.tinv p{font-size:14px;margin-bottom:12px}.tinv .ti-go{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.tinv{transition:none}}
 /* floating tests launcher (Des, 2026-12-05) */
 .test-fab{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 8px;background:#fbf8f2;color:#0b1b33;border:2px solid var(--gold-soft);font:400 15px var(--sans);letter-spacing:.01em;cursor:pointer;box-shadow:0 14px 40px -14px rgba(7,13,24,.5);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .tf-ic{width:38px;height:38px;display:grid;place-items:center;background:var(--navy);color:var(--gold-soft);font-size:16px}
@@ -1407,6 +1421,27 @@ const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво 
 MENU.splice(1,0,['Тест за ниво',()=>tests()]);
 sl('test-fab').addEventListener('click',()=>{const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Имаме шест безплатни теста. Всеки отнема 2–3 минути, а резултатът е веднага.'],tests);else{add('Безплатен тест','u');tests()}});
 if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.classList.toggle('at-tests',on.size>0)});['testove','site-footer'].forEach(id=>sl(id)&&io.observe(sl(id)))}
+/* invitation pop-up: once per visitor, after 25s or 40% scroll */
+{let done=false;try{done=localStorage.getItem('ele-tinv')}catch(e){}
+ const root=document.documentElement,t0=Date.now();
+ const blocked=()=>!box.hidden||root.classList.contains('at-contact')||root.classList.contains('at-tests')||sl('bot-tip');
+ const show=()=>{if(done||blocked())return;done=true;try{localStorage.setItem('ele-tinv','1')}catch(e){}
+  removeEventListener('scroll',chk);clearInterval(iv);
+  const c=document.createElement('div');c.className='tinv';c.id='tinv';c.setAttribute('role','dialog');c.setAttribute('aria-label','Покана за безплатен тест');
+  c.innerHTML='<button type="button" class="ti-x" aria-label="Затвори">×</button><small>Безплатен тест · 3 минути</small><b>Колко добре знаете английски?</b><p>Отговорете на осем въпроса в чата с нашия асистент и вижте нивото си веднага. Без регистрация.</p><div class="ti-a"><button type="button" class="ti-go">Започни теста <span aria-hidden="true">→</span></button><button type="button" class="ti-all">Други тестове</button></div>';
+  document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')));
+  const bye=()=>{c.classList.remove('in');setTimeout(()=>c.remove(),RM?0:500);removeEventListener('scroll',hide)};
+  const hide=()=>{if(root.classList.contains('at-contact'))bye()};addEventListener('scroll',hide,{passive:true});
+  const go=f=>{bye();const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],f);else f()};
+  c.querySelector('.ti-x').addEventListener('click',bye);
+  c.querySelector('.ti-go').addEventListener('click',()=>go(()=>{add('Тест за ниво по английски','u');runTest('level')}));
+  c.querySelector('.ti-all').addEventListener('click',()=>go(tests));
+  addEventListener('keydown',function esc(e){if(e.key==='Escape'&&c.isConnected&&box.hidden){bye();removeEventListener('keydown',esc)}});
+ };
+ const chk=()=>{const sc=scrollY/(document.documentElement.scrollHeight-innerHeight);if(sc>.4&&Date.now()-t0>8000)show()};
+ const iv=done?0:setInterval(()=>{if(Date.now()-t0>25000)show()},1500);
+ if(!done)addEventListener('scroll',chk,{passive:true});
+}
 document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.test;const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],()=>runTest(k));else{add(esc(T[k].name),'u');runTest(k)}}));
 const open=()=>{clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
  if(!started){started=true;say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Мога да ви помогна да изберете курс, да отговоря на въпроси или да запазя безплатна консултация. С какво да започнем?'],()=>opts(MENU))}
