@@ -791,9 +791,14 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 /* chat launcher: stronger gold ring around the avatar (Des, 2026-12-05) */
 .bot-fab{border:2px solid var(--gold-soft);box-shadow:0 14px 40px -12px rgba(7,13,24,.55),0 0 0 4px rgba(212,179,122,.25)}
 .bot-fab .av{border:2px solid var(--gold-soft)}
+/* floating tests launcher (Des, 2026-12-05) */
+.test-fab{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 8px;background:#fbf8f2;color:#0b1b33;border:2px solid var(--gold-soft);font:400 15px var(--sans);letter-spacing:.01em;cursor:pointer;box-shadow:0 14px 40px -14px rgba(7,13,24,.5);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.tf-ic{width:38px;height:38px;display:grid;place-items:center;background:var(--navy);color:var(--gold-soft);font-size:16px}
+html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1;pointer-events:auto;transform:none}
+.test-fab:hover{box-shadow:0 18px 44px -14px rgba(7,13,24,.6)}
+.test-fab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){.test-fab{left:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));min-height:46px;padding:0 14px 0 5px;font-size:14px;gap:8px}.tf-ic{width:34px;height:34px}}
 /* tests that run inside the assistant (Des, 2026-12-05: bigger, six, earlier) */
-.h-test{text-decoration:none;display:inline-flex;gap:8px;margin-top:22px;font-size:15.5px;color:var(--gold-soft);border-bottom:1px solid rgba(212,179,122,.45);padding-bottom:3px}
-html.hero-light .h-test{color:#86672f}
 .tests{background:var(--navy);color:#ece6da;position:relative;overflow:hidden}
 .tests::before{content:"";position:absolute;inset:auto -10% 55% auto;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(closest-side,rgba(212,179,122,.13),transparent);pointer-events:none}
 .tests .wrap{position:relative}
@@ -843,7 +848,6 @@ html.hero-light .h-test{color:#86672f}
 .tgrid>*{flex:0 0 84%;scroll-snap-align:start}
 .tcard{padding:26px 22px 22px}.tcard .tc-p{font-size:15px}
 .tests .lede{font-size:16px}
-.h-test{font-size:14.5px;margin-top:18px}
 }
 </style>
 
@@ -862,7 +866,6 @@ html.hero-light .h-test{color:#86672f}
       <a class="btn btn-gold arrow" href="#kontakti">Запази безплатна консултация</a>
       <a class="btn btn-line" href="#programi">Разгледай програмите</a>
     </div>
-    <a class="h-test arrow" href="#testove">Или проверете нивото си с безплатен тест </a>
     <div class="hctl" role="group" aria-roledescription="carousel" aria-label="Корица">
       <button type="button" class="hprev" aria-label="Предишна корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
       <button type="button" class="hnext" aria-label="Следваща корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
@@ -883,31 +886,6 @@ html.hero-light .h-test{color:#86672f}
     <div class="fig"><b>5,0 ★</b><span>140 отзива на родители в Google</span></div>
     <div class="fig"><b>Platinum</b><span>партньор на Cambridge English Qualifications</span></div>
     <div class="fig"><b>2 локации</b><span>в София и Елин Пелин, със собствен характер</span></div>
-  </div>
-</section>
-
-<section class="band tests" id="testove" aria-labelledby="h-tests">
-  <div class="wrap">
-    <div class="t-top rv">
-      <div class="t-intro">
-        <p class="kicker">Безплатни тестове</p>
-        <h2 id="h-tests">Шест теста, <em>резултат за минути</em></h2>
-        <p class="lede">Изберете тест и нашият асистент ще ви води въпрос по въпрос, направо в чата. В края получавате ориентировъчно ниво и съвет за следващата стъпка.</p>
-        <ul class="t-perks"><li>Без регистрация</li><li>Резултат веднага</li><li>Напълно безплатно</li></ul>
-      </div>
-      <div class="t-demo" aria-hidden="true">
-        <div class="td-h"><img src="assets/globe.png" alt="" width="40" height="40" loading="lazy"><p><b>Асистентът на ELE</b><i>Тест за ниво · въпрос 3 от 8</i></p></div>
-        <div class="td-b"><p class="td-m">✓ Вярно! Продължаваме.</p><p class="td-m"><span>Въпрос 3 от 8</span>There isn’t ___ milk left in the fridge.</p><p class="td-c"><i>some</i><i class="on">any</i><i>many</i></p></div>
-      </div>
-    </div>
-    <div class="tgrid rv">
-      <button type="button" class="tcard tc-feat" data-test="level"><span class="tc-n">01</span><span class="tc-tag">Най-търсен</span><small>Ученици 11+ и възрастни</small><b>Тест за ниво по английски</b><span class="tc-p">Осем въпроса по граматика и лексика, всеки малко по-труден от предишния. Показва нивото ви по CEFR.</span><span class="tc-m"><i>8 въпроса</i><i>3 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="kids"><span class="tc-n">02</span><small>Деца 7–10 г.</small><b>Малкият откривател</b><span class="tc-p">Пет забавни въпроса с думи и емоджи. Направете го заедно с детето.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="tiny"><span class="tc-n">03</span><small>За родители на деца 4–6 г.</small><b>Готово ли е детето за първи език?</b><span class="tc-p">Пет кратки въпроса за детето. Ще разберете кога и как е най-добре да започне.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="ready"><span class="tc-n">04</span><small>Преди изпит Cambridge</small><b>Готови ли сте за изпита?</b><span class="tc-p">Пет въпроса за четене, слушане, писане и говорене. Ще видите кое умение има нужда от още работа.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="lang"><span class="tc-n">05</span><small>Не сте сигурни откъде да започнете</small><b>Кой език е за вас?</b><span class="tc-p">Пет въпроса за целите и интересите ви. Асистентът ще предложи езика, който ви пасва най-добре.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="eu"><span class="tc-n">06</span><small>Немски, испански или френски</small><b>Първа проверка по втори език</b><span class="tc-p">Изберете езика и отговорете на пет кратки въпроса. Ще разберете дали започвате от нулата.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-    </div>
   </div>
 </section>
 
@@ -1019,6 +997,31 @@ html.hero-light .h-test{color:#86672f}
       <li style="--i:7"><em>C2</em><b>Proficiency</b></li>
     </ol>
     <div class="bands" aria-hidden="true"><span>Деца</span><span>Ученици</span><span>Младежи и възрастни</span></div>
+  </div>
+</section>
+
+<section class="band tests" id="testove" aria-labelledby="h-tests">
+  <div class="wrap">
+    <div class="t-top rv">
+      <div class="t-intro">
+        <p class="kicker">Безплатни тестове</p>
+        <h2 id="h-tests">Шест теста, <em>резултат за минути</em></h2>
+        <p class="lede">Изберете тест и нашият асистент ще ви води въпрос по въпрос, направо в чата. В края получавате ориентировъчно ниво и съвет за следващата стъпка.</p>
+        <ul class="t-perks"><li>Без регистрация</li><li>Резултат веднага</li><li>Напълно безплатно</li></ul>
+      </div>
+      <div class="t-demo" aria-hidden="true">
+        <div class="td-h"><img src="assets/globe.png" alt="" width="40" height="40" loading="lazy"><p><b>Асистентът на ELE</b><i>Тест за ниво · въпрос 3 от 8</i></p></div>
+        <div class="td-b"><p class="td-m">✓ Вярно! Продължаваме.</p><p class="td-m"><span>Въпрос 3 от 8</span>There isn’t ___ milk left in the fridge.</p><p class="td-c"><i>some</i><i class="on">any</i><i>many</i></p></div>
+      </div>
+    </div>
+    <div class="tgrid rv">
+      <button type="button" class="tcard tc-feat" data-test="level"><span class="tc-n">01</span><span class="tc-tag">Най-търсен</span><small>Ученици 11+ и възрастни</small><b>Тест за ниво по английски</b><span class="tc-p">Осем въпроса по граматика и лексика, всеки малко по-труден от предишния. Показва нивото ви по CEFR.</span><span class="tc-m"><i>8 въпроса</i><i>3 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="kids"><span class="tc-n">02</span><small>Деца 7–10 г.</small><b>Малкият откривател</b><span class="tc-p">Пет забавни въпроса с думи и емоджи. Направете го заедно с детето.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="tiny"><span class="tc-n">03</span><small>За родители на деца 4–6 г.</small><b>Готово ли е детето за първи език?</b><span class="tc-p">Пет кратки въпроса за детето. Ще разберете кога и как е най-добре да започне.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="ready"><span class="tc-n">04</span><small>Преди изпит Cambridge</small><b>Готови ли сте за изпита?</b><span class="tc-p">Пет въпроса за четене, слушане, писане и говорене. Ще видите кое умение има нужда от още работа.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="lang"><span class="tc-n">05</span><small>Не сте сигурни откъде да започнете</small><b>Кой език е за вас?</b><span class="tc-p">Пет въпроса за целите и интересите ви. Асистентът ще предложи езика, който ви пасва най-добре.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="eu"><span class="tc-n">06</span><small>Немски, испански или френски</small><b>Първа проверка по втори език</b><span class="tc-p">Изберете езика и отговорете на пет кратки въпроса. Ще разберете дали започвате от нулата.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+    </div>
   </div>
 </section>
 
@@ -1225,6 +1228,7 @@ html.hero-light .h-test{color:#86672f}
 
 <footer id="site-footer"></footer>
 
+<button class="test-fab" id="test-fab" type="button" aria-haspopup="dialog" aria-controls="bot"><span class="tf-ic" aria-hidden="true">✓</span><span>Безплатен тест</span></button>
 <button class="bot-fab" id="bot-fab" type="button" aria-haspopup="dialog" aria-controls="bot"><span class="av" aria-hidden="true"></span><span>Попитайте асистента</span></button>
 <div class="bot" id="bot" role="dialog" aria-modal="false" aria-labelledby="bot-t" hidden>
   <div class="bot-h"><span class="av" aria-hidden="true"></span><div><b id="bot-t">Асистентът на ELE</b><small>Отговаря веднага</small></div><button type="button" id="bot-x" aria-label="Затвори асистента"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -1401,6 +1405,8 @@ const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
  q()};
 const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Кой език е за вас?',()=>runTest('lang')],['Немски, испански, френски',()=>runTest('eu')]]));
 MENU.splice(1,0,['Тест за ниво',()=>tests()]);
+sl('test-fab').addEventListener('click',()=>{const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Имаме шест безплатни теста. Всеки отнема 2–3 минути, а резултатът е веднага.'],tests);else{add('Безплатен тест','u');tests()}});
+if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.classList.toggle('at-tests',on.size>0)});['testove','site-footer'].forEach(id=>sl(id)&&io.observe(sl(id)))}
 document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.test;const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],()=>runTest(k));else{add(esc(T[k].name),'u');runTest(k)}}));
 const open=()=>{clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
  if(!started){started=true;say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Мога да ви помогна да изберете курс, да отговоря на въпроси или да запазя безплатна консултация. С какво да започнем?'],()=>opts(MENU))}
