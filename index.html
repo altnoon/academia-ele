@@ -829,6 +829,18 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 }
 @media(prefers-reduced-motion:reduce){.tinv-bg,.tinv{transition:none}}
 html.lock-tinv{overflow:hidden}
+/* Cambridge + certificate ladder merged into one section (Des, 2026-12-05) */
+.camb2 .wrap.camb-top{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end;gap:clamp(28px,5vw,80px)}
+.camb2 .camb-top .lede{margin-top:0}
+.camb2 .ladder{margin-top:clamp(56px,6vw,80px);padding-top:0;border-top:0}
+.camb2 ol.steps{margin-top:0}
+.camb2 .wrap.camb-how{display:block;margin-top:clamp(40px,5vw,64px)}
+@media(min-width:761px){.camb2 ol.csteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin:0}}
+.camb2 .csteps li{grid-template-columns:40px 1fr;gap:12px;padding:20px 0 0}
+.camb2 .csteps li::before{font-size:22px}
+.camb2 .csteps li span{font-size:15px;line-height:1.55}
+@media(max-width:1060px){.camb2 .wrap.camb-top{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){.camb2 .csteps li{display:block;padding:18px 18px 20px}.camb2 .ladder{margin-top:0}.camb2 ol.steps{margin-top:0}.camb2 .wrap.camb-how{margin-top:28px}.camb2 ol.csteps{margin-top:0}}
 /* floating tests launcher (Des, 2026-12-05) */
 .test-fab{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 8px;background:#fbf8f2;color:#10284a;border:2px solid var(--gold-soft);font:400 15px var(--sans);letter-spacing:.01em;cursor:pointer;box-shadow:0 14px 40px -14px rgba(7,13,24,.5);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .tf-ic{width:38px;height:38px;display:grid;place-items:center;background:var(--navy);color:var(--gold-soft);font-size:16px}
@@ -979,27 +991,17 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   </div>
 </section>
 
-<section class="band camb" id="cambridge" aria-labelledby="h-camb">
-  <div class="wrap">
+<section class="band camb camb2" id="cambridge" aria-labelledby="h-camb">
+  <div class="wrap camb-top">
     <div>
       <div class="camb-partner"><img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async"><span><b>Platinum Partner</b>Cambridge English Qualifications</span></div>
       <p class="kicker">Международни сертификати</p>
       <h2 id="h-camb">Целта е сертификат? Подготвяме ви <em>стъпка по стъпка</em></h2>
-      <p class="lede">Вече 14 години подготвяме деца, младежи и възрастни за международните изпити на Cambridge. В нашето семейство няма ученик, който да не е успял да защити знанията си на международния подиум.</p>
-      <ol>
-        <li><div><b>Работа по формата на изпита</b><span>Задачите в час следват структурата на съответното ниво от самото начало.</span></div></li>
-        <li><div><b>Пробни тестове</b><span>Детето свиква с изпитната обстановка и влиза в залата спокойно.</span></div></li>
-        <li><div><b>Сертификат за завършено ниво</b><span>Получава го всяко дете, положило успешно изпит при нас в края на годината.</span></div></li>
-      </ol>
     </div>
-    <div class="photo">
-      <img src="assets/cert.webp" width="953" height="1185" decoding="async" alt="Навит сертификат с панделка и печат, книги, писалка и пясъчен часовник" loading="lazy">
-      <div class="seal" aria-hidden="true"><svg viewBox="0 0 160 160"><defs><path id="seal-p" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"/></defs><text><textPath href="#seal-p" textLength="389" lengthAdjust="spacing">години опит · от 2012 · Cambridge ·&#160;</textPath></text></svg><b>14</b></div>
-    </div>
+    <p class="lede">Вече 14 години подготвяме деца, младежи и възрастни за изпитите на Cambridge, от първата дума до C2. В нашето семейство няма ученик, който да не е успял да защити знанията си на международния подиум.</p>
   </div>
 
   <div class="wrap ladder">
-    <div class="ladder-h"><h3>Пътят на сертификатите <em>от първата дума до C2</em></h3><p>Подготвяме за всяко ниво на Cambridge English. Започваме с игра и стигаме до сертификатите, които отварят врати към университети и работа.</p></div>
     <ol class="steps">
       <li style="--i:0"><em>Pre A1</em><b>Starters</b></li>
       <li style="--i:1"><em>A1</em><b>Movers</b></li>
@@ -1011,6 +1013,14 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
       <li style="--i:7"><em>C2</em><b>Proficiency</b></li>
     </ol>
     <div class="bands" aria-hidden="true"><span>Деца</span><span>Ученици</span><span>Младежи и възрастни</span></div>
+  </div>
+
+  <div class="wrap camb-how">
+    <ol class="csteps">
+      <li><div><b>Работа по формата на изпита</b><span>Задачите в час следват структурата на съответното ниво от самото начало.</span></div></li>
+      <li><div><b>Пробни тестове</b><span>Детето свиква с изпитната обстановка и влиза в залата спокойно.</span></div></li>
+      <li><div><b>Сертификат за завършено ниво</b><span>Получава го всяко дете, положило успешно изпит при нас в края на годината.</span></div></li>
+    </ol>
   </div>
 </section>
 
