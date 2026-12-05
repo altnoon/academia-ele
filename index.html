@@ -364,7 +364,7 @@ form .two{grid-template-columns:1fr}
 .totop{display:none}
 .bot-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px));right:16px;padding:0;width:56px;justify-content:center}
 .bot-fab span:last-child{display:none}.bot-fab .av{width:44px;height:44px}
-.bot-tip{right:12px;bottom:calc(152px + env(safe-area-inset-bottom,0px))}
+.bot-tip{right:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .bot{inset:0;width:auto;height:auto;border:0;animation:none}
 .bot-h{padding-top:calc(14px + env(safe-area-inset-top,0px))}
 html.bot-open .qbar{transform:translateY(110%)!important}
@@ -788,24 +788,9 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 :root[data-theme=dark] .how-cta .btn{background:var(--gold-soft);color:#0b1b33}
 @media(min-width:761px) and (max-width:1060px){.how li:nth-child(2n)::before{width:100%;margin-right:0;background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}}
 @media(max-width:760px){.how-cta{display:none}}
-/* chat launcher: more visible (Des, 2026-12-05) */
-.bot-fab{background:#f6f1e7;color:#0b1b33;border:1px solid var(--gold-soft);min-height:64px;padding:0 24px 0 9px;gap:13px;box-shadow:0 18px 44px -14px rgba(7,13,24,.6),0 0 0 4px rgba(212,179,122,.22)}
-.bot-fab:hover{background:#fff}
-.bot-fab .av{width:48px;height:48px;background-color:#0b1b33;border-color:var(--gold-soft)}
-.bot-fab .av::after{border-color:#f6f1e7;width:12px;height:12px}
-.bot-fab .av::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold-soft);opacity:0;animation:fabRing 2.8s ease-out 1.5s infinite}
-@keyframes fabRing{0%{transform:scale(.85);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
-.fab-l{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
-.fab-l b{font:500 15.5px var(--sans);letter-spacing:.01em}
-.fab-l small{font:italic 500 14px var(--serif);color:#86672f}
-.fab-s{display:none}
-@media(max-width:760px){
-.bot-fab,.bot-fab:hover{width:auto;padding:0 18px 0 6px;min-height:56px;gap:10px;right:12px}
-.bot-fab .av{width:44px;height:44px}
-.bot-fab span.fab-l{display:none}
-.bot-fab span.fab-s{display:inline;font:500 15px var(--sans)}
-}
-@media(prefers-reduced-motion:reduce){.bot-fab .av::before{animation:none}}
+/* chat launcher: stronger gold ring around the avatar (Des, 2026-12-05) */
+.bot-fab{border:2px solid var(--gold-soft);box-shadow:0 14px 40px -12px rgba(7,13,24,.55),0 0 0 4px rgba(212,179,122,.25)}
+.bot-fab .av{border:2px solid var(--gold-soft)}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
@@ -1163,7 +1148,7 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 
 <footer id="site-footer"></footer>
 
-<button class="bot-fab" id="bot-fab" type="button" aria-haspopup="dialog" aria-controls="bot"><span class="av" aria-hidden="true"></span><span class="fab-l"><b>Попитайте асистента</b><small>Отговаря веднага</small></span><span class="fab-s">Попитайте ни</span></button>
+<button class="bot-fab" id="bot-fab" type="button" aria-haspopup="dialog" aria-controls="bot"><span class="av" aria-hidden="true"></span><span>Попитайте асистента</span></button>
 <div class="bot" id="bot" role="dialog" aria-modal="false" aria-labelledby="bot-t" hidden>
   <div class="bot-h"><span class="av" aria-hidden="true"></span><div><b id="bot-t">Асистентът на ELE</b><small>Отговаря веднага</small></div><button type="button" id="bot-x" aria-label="Затвори асистента"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="bot-log" id="bot-log" aria-live="polite"></div>
