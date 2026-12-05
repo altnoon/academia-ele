@@ -791,20 +791,40 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 /* chat launcher: stronger gold ring around the avatar (Des, 2026-12-05) */
 .bot-fab{border:2px solid var(--gold-soft);box-shadow:0 14px 40px -12px rgba(7,13,24,.55),0 0 0 4px rgba(212,179,122,.25)}
 .bot-fab .av{border:2px solid var(--gold-soft)}
-/* test invitation pop-up, once per visitor (Des, 2026-12-05) */
-.tinv{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:46;width:min(360px,calc(100vw - 32px));background:#fbf8f2;color:#0b1b33;border:1px solid #e6ddcc;border-top:3px solid var(--gold-soft);padding:24px 24px 22px;box-shadow:0 30px 70px -30px rgba(7,13,24,.6);opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s cubic-bezier(.2,.7,.2,1)}
-.tinv.in{opacity:1;transform:none}
-.tinv small{display:block;font:italic 500 17px var(--serif);color:#86672f}
-.tinv b{display:block;font:300 25px/1.2 var(--sans);letter-spacing:-.015em;margin:4px 30px 8px 0}
-.tinv p{margin:0 0 16px;font-size:15px;line-height:1.55;color:#4a5263}
-.tinv .ti-a{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.tinv .ti-go{min-height:44px;padding:0 18px;border:0;background:var(--navy);color:#f6f1e7;font:400 15px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.tinv .ti-go:hover{background:var(--navy2)}
-.tinv .ti-all{border:0;background:none;padding:6px 2px;font:400 14.5px var(--sans);color:#86672f;cursor:pointer;border-bottom:1px solid rgba(134,103,47,.4)}
-.tinv .ti-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:#4a5263;cursor:pointer}
-.tinv .ti-x:hover{color:#0b1b33}
-@media(max-width:760px){.tinv{left:16px;right:16px;width:auto;bottom:calc(152px + env(safe-area-inset-bottom,0px));padding:20px 18px 18px}.tinv b{font-size:21px;margin-bottom:6px}.tinv p{font-size:14px;margin-bottom:12px}.tinv .ti-go{min-height:42px}}
-@media(prefers-reduced-motion:reduce){.tinv{transition:none}}
+/* test invitation pop-up, once per visitor (Des, 2026-12-05: make it noticeable) */
+.tinv-bg{position:fixed;inset:0;z-index:80;background:rgba(7,13,24,.5);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .45s}
+.tinv-bg.in{opacity:1}
+.tinv{position:relative;width:min(540px,100%);background:#fbf8f2;color:#0b1b33;border-top:3px solid var(--gold-soft);box-shadow:0 50px 100px -40px rgba(0,0,0,.7);transform:translateY(28px) scale(.97);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tinv-bg.in .tinv{transform:none}
+.ti-h{display:flex;align-items:center;gap:14px;background:var(--navy);color:#fff;padding:16px 22px}
+.ti-h img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold-soft)}
+.ti-h b{display:block;font:400 16px var(--sans)}.ti-h i{font:italic 400 16px var(--serif);color:var(--gold-soft)}
+.ti-in{padding:28px 30px 28px}
+.ti-in small{display:block;font:italic 500 19px var(--serif);color:#86672f}
+.ti-in strong{display:block;font:300 clamp(28px,3vw,36px)/1.15 var(--sans);letter-spacing:-.02em;margin:6px 0 12px}
+.ti-in strong em{font:italic 400 1.08em var(--serif);color:#86672f}
+.ti-in p{margin:0 0 20px;font-size:16px;line-height:1.6;color:#4a5263}
+.ti-q{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.ti-q span{font-size:13.5px;padding:6px 12px;border:1px solid #e0d6c3;color:#4a5263}
+.ti-a{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.ti-go{min-height:52px;padding:0 26px;border:0;background:var(--gold-soft);color:#0b1b33;font:500 16px var(--sans);cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:background .3s}
+.ti-go:hover{background:#e0c28d}
+.ti-all{border:0;background:none;padding:6px 2px;font:400 15px var(--sans);color:#86672f;cursor:pointer;border-bottom:1px solid rgba(134,103,47,.4)}
+.ti-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;background:none;font-size:26px;line-height:1;color:#fff;opacity:.8;cursor:pointer}
+.ti-x:hover{opacity:1}
+.ti-go:focus-visible,.ti-all:focus-visible,.ti-x:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:760px){
+.tinv-bg{place-items:end stretch;padding:0}
+.tinv{width:100%;transform:translateY(100%);padding-bottom:env(safe-area-inset-bottom,0px)}
+.ti-h{padding:14px 18px}.ti-h img{width:40px;height:40px}
+.ti-in{padding:22px 20px 24px}
+.ti-in strong{font-size:27px}
+.ti-in p{font-size:15px;margin-bottom:16px}
+.ti-q{display:none}
+.ti-a{flex-direction:column;align-items:stretch;gap:12px}.ti-go{justify-content:center}.ti-all{align-self:center}
+}
+@media(prefers-reduced-motion:reduce){.tinv-bg,.tinv{transition:none}}
+html.lock-tinv{overflow:hidden}
 /* floating tests launcher (Des, 2026-12-05) */
 .test-fab{position:fixed;left:max(24px,env(safe-area-inset-left,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 22px 0 8px;background:#fbf8f2;color:#0b1b33;border:2px solid var(--gold-soft);font:400 15px var(--sans);letter-spacing:.01em;cursor:pointer;box-shadow:0 14px 40px -14px rgba(7,13,24,.5);opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
 .tf-ic{width:38px;height:38px;display:grid;place-items:center;background:var(--navy);color:var(--gold-soft);font-size:16px}
@@ -812,55 +832,31 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
 .test-fab:hover{box-shadow:0 18px 44px -14px rgba(7,13,24,.6)}
 .test-fab:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @media(max-width:760px){.test-fab{left:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));min-height:46px;padding:0 14px 0 5px;font-size:14px;gap:8px}.tf-ic{width:34px;height:34px}}
-/* tests that run inside the assistant (Des, 2026-12-05: bigger, six, earlier) */
-.tests{background:var(--navy);color:#ece6da;position:relative;overflow:hidden}
-.tests::before{content:"";position:absolute;inset:auto -10% 55% auto;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(closest-side,rgba(212,179,122,.13),transparent);pointer-events:none}
-.tests .wrap{position:relative}
+/* tests that run inside the assistant (Des, 2026-12-05: compact) */
+.tests{background:var(--navy);color:#ece6da}
 .tests .kicker{color:var(--gold-soft)}
 .tests h2{color:#fff}.tests h2 em{color:var(--gold-soft)}
-.tests .lede{color:#d6d1c6;margin-top:22px}
-.t-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,96px);align-items:center;margin-bottom:clamp(44px,5vw,64px)}
-.t-perks{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 0;padding:0;font-size:15px;color:#efe9dd}
-.t-perks li{display:flex;align-items:center;gap:9px}
-.t-perks li::before{content:"✓";color:var(--gold-soft);font-size:14px}
-.t-demo{background:#fbf8f2;color:#0b1b33;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);border:1px solid rgba(212,179,122,.5);transform:rotate(1.2deg);max-width:440px;justify-self:end;width:100%}
-.td-h{display:flex;align-items:center;gap:12px;background:#0d1d36;color:#fff;padding:14px 18px}
-.td-h img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold-soft)}
-.td-h b{display:block;font-weight:400;font-size:16px}.td-h i{font:italic 400 15px var(--serif);color:var(--gold-soft)}
-.td-b{padding:18px;display:grid;gap:10px}
-.td-m{margin:0;justify-self:start;background:#f3eee5;border:1px solid #e6ddcc;padding:11px 14px;font-size:15px}
-.td-m span{display:block;font:italic 500 14px var(--serif);color:#86672f}
-.td-c{margin:0;display:flex;gap:8px}
-.td-c i{font-style:normal;font-size:14.5px;padding:9px 16px;border:1px solid #c9b48a}
-.td-c i.on{background:#d4b37a;border-color:#d4b37a}
-.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tcard{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:10px;padding:32px 30px 28px;background:rgba(255,255,255,.04);border:1px solid rgba(212,179,122,.22);border-top:2px solid var(--gold-soft);color:#ece6da;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s,box-shadow .35s}
-.tcard:hover{transform:translateY(-4px);background:rgba(255,255,255,.08);box-shadow:0 26px 50px -28px rgba(0,0,0,.8)}
+.tests .lede{color:#d6d1c6}
+.tests .head{margin-bottom:clamp(30px,3.5vw,44px)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tcard{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:20px 22px 18px;background:rgba(255,255,255,.04);border:1px solid rgba(212,179,122,.22);border-top:2px solid var(--gold-soft);color:#ece6da;cursor:pointer;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s}
+.tcard:hover{transform:translateY(-3px);background:rgba(255,255,255,.08)}
 .tcard:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
-.tc-feat{background:#fbf8f2;color:#0b1b33;border-color:#fbf8f2;border-top-color:var(--gold)}
+.tcard small{font:italic 500 16px var(--serif);color:var(--gold-soft)}
+.tcard b{font:300 21px/1.25 var(--sans);letter-spacing:-.01em;color:#fff}
+.tc-p{font-size:14.5px;line-height:1.5;color:#cdc8bd}
+.tc-f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px}
+.tc-f i{font-style:normal;font-size:12.5px;letter-spacing:.04em;color:#a9a497}
+.tc-go{font-size:15px;color:var(--gold-soft)}
+.tc-feat{background:#fbf8f2;border-color:#fbf8f2;border-top-color:var(--gold)}
+.tc-feat small{color:#86672f}.tc-feat b{color:#0b1b33}.tc-feat .tc-p{color:#4a5263}.tc-feat .tc-f i{color:#6b7181}.tc-feat .tc-go{color:#86672f}
 .tc-feat:hover{background:#fff}
-.tc-tag{position:absolute;top:-13px;left:28px;background:var(--gold-soft);color:#0b1b33;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px}
-.tc-n{position:absolute;top:24px;right:26px;font:italic 400 36px/1 var(--serif);color:rgba(212,179,122,.6)}
-.tcard small{font:italic 500 18px var(--serif);color:var(--gold-soft);padding-right:48px}
-.tc-feat small{color:#86672f}
-.tcard b{font:300 clamp(23px,2vw,28px)/1.2 var(--sans);letter-spacing:-.015em;color:#fff;padding-right:40px}
-.tc-feat b{color:#0b1b33}
-.tc-p{font-size:15.5px;line-height:1.6;color:#cdc8bd}
-.tc-feat .tc-p{color:#4a5263}
-.tc-m{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.tc-m i{font-style:normal;font-size:13px;letter-spacing:.04em;padding:4px 10px;border:1px solid rgba(212,179,122,.3);color:#d6d1c6}
-.tc-feat .tc-m i{border-color:#e0d6c3;color:#4a5263}
-.tc-go{margin-top:auto;padding-top:18px;font-size:15.5px;color:var(--gold-soft)}
-.tc-feat .tc-go{color:#86672f}
 .msg.b .qprog{display:block;font:italic 500 14px var(--serif);color:var(--gold);margin-bottom:2px}
-@media(max-width:1060px){.tgrid{grid-template-columns:1fr 1fr}.t-top{grid-template-columns:1fr}.t-demo{justify-self:start;transform:none}}
+@media(max-width:1060px){.tgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){
-.t-top{margin-bottom:34px;gap:30px}.t-demo{display:none}
-.t-perks{gap:8px 18px;font-size:14px;margin-top:22px}
-.tgrid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*var(--gutL));margin-right:calc(-1*var(--gutR));padding:16px var(--gutR) 6px var(--gutL);scroll-padding-inline:var(--gutL)}
+.tgrid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*var(--gutL));margin-right:calc(-1*var(--gutR));padding:2px var(--gutR) 6px var(--gutL);scroll-padding-inline:var(--gutL)}
 .tgrid::-webkit-scrollbar{display:none}
-.tgrid>*{flex:0 0 84%;scroll-snap-align:start}
-.tcard{padding:26px 22px 22px}.tcard .tc-p{font-size:15px}
+.tgrid>*{flex:0 0 72%;scroll-snap-align:start}
 .tests .lede{font-size:16px}
 }
 </style>
@@ -1016,25 +1012,17 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
 
 <section class="band tests" id="testove" aria-labelledby="h-tests">
   <div class="wrap">
-    <div class="t-top rv">
-      <div class="t-intro">
-        <p class="kicker">Безплатни тестове</p>
-        <h2 id="h-tests">Шест теста, <em>резултат за минути</em></h2>
-        <p class="lede">Изберете тест и нашият асистент ще ви води въпрос по въпрос, направо в чата. В края получавате ориентировъчно ниво и съвет за следващата стъпка.</p>
-        <ul class="t-perks"><li>Без регистрация</li><li>Резултат веднага</li><li>Напълно безплатно</li></ul>
-      </div>
-      <div class="t-demo" aria-hidden="true">
-        <div class="td-h"><img src="assets/globe.png" alt="" width="40" height="40" loading="lazy"><p><b>Асистентът на ELE</b><i>Тест за ниво · въпрос 3 от 8</i></p></div>
-        <div class="td-b"><p class="td-m">✓ Вярно! Продължаваме.</p><p class="td-m"><span>Въпрос 3 от 8</span>There isn’t ___ milk left in the fridge.</p><p class="td-c"><i>some</i><i class="on">any</i><i>many</i></p></div>
-      </div>
+    <div class="head rv">
+      <div><p class="kicker">Безплатни тестове</p><h2 id="h-tests">Шест теста, <em>резултат за минути</em></h2></div>
+      <div><p class="lede">Изберете тест и асистентът ще ви води въпрос по въпрос, направо в чата. Без регистрация, резултатът е веднага.</p></div>
     </div>
     <div class="tgrid rv">
-      <button type="button" class="tcard tc-feat" data-test="level"><span class="tc-n">01</span><span class="tc-tag">Най-търсен</span><small>Ученици 11+ и възрастни</small><b>Тест за ниво по английски</b><span class="tc-p">Осем въпроса по граматика и лексика, всеки малко по-труден от предишния. Показва нивото ви по CEFR.</span><span class="tc-m"><i>8 въпроса</i><i>3 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="kids"><span class="tc-n">02</span><small>Деца 7–10 г.</small><b>Малкият откривател</b><span class="tc-p">Пет забавни въпроса с думи и емоджи. Направете го заедно с детето.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="tiny"><span class="tc-n">03</span><small>За родители на деца 4–6 г.</small><b>Готово ли е детето за първи език?</b><span class="tc-p">Пет кратки въпроса за детето. Ще разберете кога и как е най-добре да започне.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="ready"><span class="tc-n">04</span><small>Преди изпит Cambridge</small><b>Готови ли сте за изпита?</b><span class="tc-p">Пет въпроса за четене, слушане, писане и говорене. Ще видите кое умение има нужда от още работа.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="lang"><span class="tc-n">05</span><small>Не сте сигурни откъде да започнете</small><b>Кой език е за вас?</b><span class="tc-p">Пет въпроса за целите и интересите ви. Асистентът ще предложи езика, който ви пасва най-добре.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="eu"><span class="tc-n">06</span><small>Немски, испански или френски</small><b>Първа проверка по втори език</b><span class="tc-p">Изберете езика и отговорете на пет кратки въпроса. Ще разберете дали започвате от нулата.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard tc-feat" data-test="level"><small>Ученици 11+ и възрастни</small><b>Ниво по английски</b><span class="tc-p">Граматика и лексика, нивото ви по CEFR.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>8 въпроса · 3 мин.</i></span></button>
+      <button type="button" class="tcard" data-test="kids"><small>Деца 7–10 г.</small><b>Малкият откривател</b><span class="tc-p">Забавни въпроси с думи и емоджи.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
+      <button type="button" class="tcard" data-test="tiny"><small>Родители на деца 4–6 г.</small><b>Готово ли е за първи език?</b><span class="tc-p">Кога и как детето да започне.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
+      <button type="button" class="tcard" data-test="ready"><small>Преди изпит Cambridge</small><b>Готови ли сте за изпита?</b><span class="tc-p">Кое умение има нужда от още работа.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
+      <button type="button" class="tcard" data-test="lang"><small>Не знаете откъде да започнете</small><b>Кой език е за вас?</b><span class="tc-p">Езикът, който пасва на целите ви.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
+      <button type="button" class="tcard" data-test="eu"><small>Немски, испански, френски</small><b>Първа проверка по втори език</b><span class="tc-p">Започвате ли от нулата?</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
     </div>
   </div>
 </section>
@@ -1421,26 +1409,28 @@ const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво 
 MENU.splice(1,0,['Тест за ниво',()=>tests()]);
 sl('test-fab').addEventListener('click',()=>{const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Имаме шест безплатни теста. Всеки отнема 2–3 минути, а резултатът е веднага.'],tests);else{add('Безплатен тест','u');tests()}});
 if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.classList.toggle('at-tests',on.size>0)});['testove','site-footer'].forEach(id=>sl(id)&&io.observe(sl(id)))}
-/* invitation pop-up: once per visitor, after 25s or 40% scroll */
-{let done=false;try{done=localStorage.getItem('ele-tinv')}catch(e){}
- const root=document.documentElement,t0=Date.now();
- const blocked=()=>!box.hidden||root.classList.contains('at-contact')||root.classList.contains('at-tests')||sl('bot-tip');
- const show=()=>{if(done||blocked())return;done=true;try{localStorage.setItem('ele-tinv','1')}catch(e){}
-  removeEventListener('scroll',chk);clearInterval(iv);
-  const c=document.createElement('div');c.className='tinv';c.id='tinv';c.setAttribute('role','dialog');c.setAttribute('aria-label','Покана за безплатен тест');
-  c.innerHTML='<button type="button" class="ti-x" aria-label="Затвори">×</button><small>Безплатен тест · 3 минути</small><b>Колко добре знаете английски?</b><p>Отговорете на осем въпроса в чата с нашия асистент и вижте нивото си веднага. Без регистрация.</p><div class="ti-a"><button type="button" class="ti-go">Започни теста <span aria-hidden="true">→</span></button><button type="button" class="ti-all">Други тестове</button></div>';
-  document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('in')));
-  const bye=()=>{c.classList.remove('in');setTimeout(()=>c.remove(),RM?0:500);removeEventListener('scroll',hide)};
-  const hide=()=>{if(root.classList.contains('at-contact'))bye()};addEventListener('scroll',hide,{passive:true});
-  const go=f=>{bye();const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],f);else f()};
-  c.querySelector('.ti-x').addEventListener('click',bye);
-  c.querySelector('.ti-go').addEventListener('click',()=>go(()=>{add('Тест за ниво по английски','u');runTest('level')}));
-  c.querySelector('.ti-all').addEventListener('click',()=>go(tests));
-  addEventListener('keydown',function esc(e){if(e.key==='Escape'&&c.isConnected&&box.hidden){bye();removeEventListener('keydown',esc)}});
+/* invitation pop-up: once per visitor, ~7s after the visitor scrolls past the cover, or after 15s */
+{let done=false;try{done=localStorage.getItem('ele-tinv2')}catch(e){}
+ const root=document.documentElement,t0=Date.now();let armed=0,iv=0,prevFocus=null;
+ const blocked=()=>!box.hidden||root.classList.contains('at-contact')||root.classList.contains('lock');
+ const show=()=>{if(done||blocked())return;done=true;try{localStorage.setItem('ele-tinv2','1')}catch(e){}
+  removeEventListener('scroll',chk);clearInterval(iv);clearTimeout(tipT);sl('bot-tip')?.remove();prevFocus=document.activeElement;
+  const bg=document.createElement('div');bg.className='tinv-bg';bg.id='tinv';
+  bg.innerHTML='<div class="tinv" role="dialog" aria-modal="true" aria-labelledby="ti-t"><button type="button" class="ti-x" aria-label="Затвори">×</button><div class="ti-h"><img src="assets/globe.png" alt="" width="46" height="46"><p><b>Асистентът на ELE</b><i>Безплатно · 3 минути</i></p></div><div class="ti-in"><small>Преди да продължите…</small><strong id="ti-t">Колко добре знаете <em>английски?</em></strong><p>Направете кратък тест с нашия асистент, направо в чата. Получавате нивото си веднага, без регистрация.</p><div class="ti-q"><span>Ниво по английски</span><span>За деца 7–10 г.</span><span>Cambridge</span><span>+ още 3 теста</span></div><div class="ti-a"><button type="button" class="ti-go">Започни теста <span aria-hidden="true">→</span></button><button type="button" class="ti-all">Виж всички тестове</button></div></div></div>';
+  document.body.appendChild(bg);root.classList.add('lock-tinv');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>bg.classList.add('in')));
+  if(matchMedia('(hover:hover)').matches)setTimeout(()=>bg.querySelector('.ti-go').focus({preventScroll:true}),RM?0:400);
+  const bye=(back=true)=>{bg.classList.remove('in');root.classList.remove('lock-tinv');removeEventListener('keydown',key);setTimeout(()=>bg.remove(),RM?0:450);if(back&&prevFocus&&prevFocus.focus)prevFocus.focus({preventScroll:true})};
+  const key=e=>{if(e.key==='Escape')bye();if(e.key==='Tab'){const f=[...bg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+  addEventListener('keydown',key);
+  const go=f=>{bye(false);const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],f);else f()};
+  bg.addEventListener('click',e=>{if(e.target===bg)bye()});
+  bg.querySelector('.ti-x').addEventListener('click',()=>bye());
+  bg.querySelector('.ti-go').addEventListener('click',()=>go(()=>{add('Тест за ниво по английски','u');runTest('level')}));
+  bg.querySelector('.ti-all').addEventListener('click',()=>go(tests));
  };
- const chk=()=>{const sc=scrollY/(document.documentElement.scrollHeight-innerHeight);if(sc>.4&&Date.now()-t0>8000)show()};
- const iv=done?0:setInterval(()=>{if(Date.now()-t0>25000)show()},1500);
- if(!done)addEventListener('scroll',chk,{passive:true});
+ const chk=()=>{if(!armed&&scrollY>innerHeight*.8){armed=setTimeout(show,7000)}};
+ if(!done){addEventListener('scroll',chk,{passive:true});chk();iv=setInterval(()=>{if(Date.now()-t0>15000)show()},1000)}
 }
 document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.test;const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],()=>runTest(k));else{add(esc(T[k].name),'u');runTest(k)}}));
 const open=()=>{clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
@@ -1452,7 +1442,7 @@ fab.addEventListener('click',open);sl('bot-x').addEventListener('click',()=>clos
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 document.querySelectorAll('[data-bot]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
 let seen=false;try{seen=sessionStorage.getItem('ele-tip')}catch(e){}
-if(!seen)tipT=setTimeout(()=>{if(!box.hidden)return;const t=document.createElement('div');t.className='bot-tip';t.id='bot-tip';t.innerHTML='Здравейте! Търсите подходящ курс? Попитайте ме, отговарям веднага.<button type="button" aria-label="Скрий">×</button>';t.addEventListener('click',e=>{t.remove();if(e.target.tagName!=='BUTTON')open()});document.body.appendChild(t);const ft=document.getElementById('site-footer'),cta=document.getElementById('kontakti'),gone=()=>{t.remove();removeEventListener('scroll',chk)},chk=()=>{for(const el of [ft,cta]){if(el&&el.getBoundingClientRect().top<innerHeight)return gone()}};addEventListener('scroll',chk,{passive:true});chk();setTimeout(gone,12000);try{sessionStorage.setItem('ele-tip','1')}catch(e){}},9000);
+if(!seen)tipT=setTimeout(()=>{if(!box.hidden||sl('tinv'))return;const t=document.createElement('div');t.className='bot-tip';t.id='bot-tip';t.innerHTML='Здравейте! Търсите подходящ курс? Попитайте ме, отговарям веднага.<button type="button" aria-label="Скрий">×</button>';t.addEventListener('click',e=>{t.remove();if(e.target.tagName!=='BUTTON')open()});document.body.appendChild(t);const ft=document.getElementById('site-footer'),cta=document.getElementById('kontakti'),gone=()=>{t.remove();removeEventListener('scroll',chk)},chk=()=>{for(const el of [ft,cta]){if(el&&el.getBoundingClientRect().top<innerHeight)return gone()}};addEventListener('scroll',chk,{passive:true});chk();setTimeout(gone,12000);try{sessionStorage.setItem('ele-tip','1')}catch(e){}},9000);
 }
 
 
