@@ -791,27 +791,59 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 /* chat launcher: stronger gold ring around the avatar (Des, 2026-12-05) */
 .bot-fab{border:2px solid var(--gold-soft);box-shadow:0 14px 40px -12px rgba(7,13,24,.55),0 0 0 4px rgba(212,179,122,.25)}
 .bot-fab .av{border:2px solid var(--gold-soft)}
-/* tests that run inside the assistant (Des, 2026-12-05) */
-.tests{background:var(--paper2)}
+/* tests that run inside the assistant (Des, 2026-12-05: bigger, six, earlier) */
+.h-test{text-decoration:none;display:inline-flex;gap:8px;margin-top:22px;font-size:15.5px;color:var(--gold-soft);border-bottom:1px solid rgba(212,179,122,.45);padding-bottom:3px}
+html.hero-light .h-test{color:#86672f}
+.tests{background:var(--navy);color:#ece6da;position:relative;overflow:hidden}
+.tests::before{content:"";position:absolute;inset:auto -10% 55% auto;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(closest-side,rgba(212,179,122,.13),transparent);pointer-events:none}
+.tests .wrap{position:relative}
+.tests .kicker{color:var(--gold-soft)}
+.tests h2{color:#fff}.tests h2 em{color:var(--gold-soft)}
+.tests .lede{color:#d6d1c6;margin-top:22px}
+.t-top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,96px);align-items:center;margin-bottom:clamp(44px,5vw,64px)}
+.t-perks{list-style:none;display:flex;flex-wrap:wrap;gap:10px 26px;margin:28px 0 0;padding:0;font-size:15px;color:#efe9dd}
+.t-perks li{display:flex;align-items:center;gap:9px}
+.t-perks li::before{content:"✓";color:var(--gold-soft);font-size:14px}
+.t-demo{background:#fbf8f2;color:#0b1b33;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);border:1px solid rgba(212,179,122,.5);transform:rotate(1.2deg);max-width:440px;justify-self:end;width:100%}
+.td-h{display:flex;align-items:center;gap:12px;background:#0d1d36;color:#fff;padding:14px 18px}
+.td-h img{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold-soft)}
+.td-h b{display:block;font-weight:400;font-size:16px}.td-h i{font:italic 400 15px var(--serif);color:var(--gold-soft)}
+.td-b{padding:18px;display:grid;gap:10px}
+.td-m{margin:0;justify-self:start;background:#f3eee5;border:1px solid #e6ddcc;padding:11px 14px;font-size:15px}
+.td-m span{display:block;font:italic 500 14px var(--serif);color:#86672f}
+.td-c{margin:0;display:flex;gap:8px}
+.td-c i{font-style:normal;font-size:14.5px;padding:9px 16px;border:1px solid #c9b48a}
+.td-c i.on{background:#d4b37a;border-color:#d4b37a}
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tcard{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:10px;padding:30px 30px 28px;background:var(--paper);border:1px solid var(--line);border-top:2px solid var(--gold);cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
-.tcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(7,13,24,.45)}
-.tcard:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.tc-n{position:absolute;top:22px;right:26px;font:italic 400 34px/1 var(--serif);color:color-mix(in srgb,var(--gold) 55%,transparent)}
-.tcard small{font:italic 500 18px var(--serif);color:var(--gold)}
-.tcard b{font:300 clamp(23px,2vw,28px)/1.2 var(--sans);letter-spacing:-.015em;color:var(--ink);padding-right:40px}
-.tc-p{font-size:15.5px;line-height:1.6;color:var(--muted)}
+.tcard{all:unset;box-sizing:border-box;position:relative;display:flex;flex-direction:column;gap:10px;padding:32px 30px 28px;background:rgba(255,255,255,.04);border:1px solid rgba(212,179,122,.22);border-top:2px solid var(--gold-soft);color:#ece6da;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s,box-shadow .35s}
+.tcard:hover{transform:translateY(-4px);background:rgba(255,255,255,.08);box-shadow:0 26px 50px -28px rgba(0,0,0,.8)}
+.tcard:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+.tc-feat{background:#fbf8f2;color:#0b1b33;border-color:#fbf8f2;border-top-color:var(--gold)}
+.tc-feat:hover{background:#fff}
+.tc-tag{position:absolute;top:-13px;left:28px;background:var(--gold-soft);color:#0b1b33;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px}
+.tc-n{position:absolute;top:24px;right:26px;font:italic 400 36px/1 var(--serif);color:rgba(212,179,122,.6)}
+.tcard small{font:italic 500 18px var(--serif);color:var(--gold-soft);padding-right:48px}
+.tc-feat small{color:#86672f}
+.tcard b{font:300 clamp(23px,2vw,28px)/1.2 var(--sans);letter-spacing:-.015em;color:#fff;padding-right:40px}
+.tc-feat b{color:#0b1b33}
+.tc-p{font-size:15.5px;line-height:1.6;color:#cdc8bd}
+.tc-feat .tc-p{color:#4a5263}
 .tc-m{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
-.tc-m i{font-style:normal;font-size:13px;letter-spacing:.04em;padding:4px 10px;border:1px solid var(--line);color:var(--muted)}
-.tc-go{margin-top:auto;padding-top:16px;font-size:15px;color:var(--gold)}
+.tc-m i{font-style:normal;font-size:13px;letter-spacing:.04em;padding:4px 10px;border:1px solid rgba(212,179,122,.3);color:#d6d1c6}
+.tc-feat .tc-m i{border-color:#e0d6c3;color:#4a5263}
+.tc-go{margin-top:auto;padding-top:18px;font-size:15.5px;color:var(--gold-soft)}
+.tc-feat .tc-go{color:#86672f}
 .msg.b .qprog{display:block;font:italic 500 14px var(--serif);color:var(--gold);margin-bottom:2px}
-@media(max-width:1060px){.tgrid{grid-template-columns:1fr 1fr}.tgrid>:last-child{grid-column:1/-1}}
+@media(max-width:1060px){.tgrid{grid-template-columns:1fr 1fr}.t-top{grid-template-columns:1fr}.t-demo{justify-self:start;transform:none}}
 @media(max-width:760px){
-.tgrid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*var(--gutL));margin-right:calc(-1*var(--gutR));padding:2px var(--gutR) 6px var(--gutL);scroll-padding-inline:var(--gutL)}
+.t-top{margin-bottom:34px;gap:30px}.t-demo{display:none}
+.t-perks{gap:8px 18px;font-size:14px;margin-top:22px}
+.tgrid{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1*var(--gutL));margin-right:calc(-1*var(--gutR));padding:16px var(--gutR) 6px var(--gutL);scroll-padding-inline:var(--gutL)}
 .tgrid::-webkit-scrollbar{display:none}
 .tgrid>*{flex:0 0 84%;scroll-snap-align:start}
-.tcard{padding:24px 22px 22px}.tcard .tc-p{font-size:15px}
+.tcard{padding:26px 22px 22px}.tcard .tc-p{font-size:15px}
 .tests .lede{font-size:16px}
+.h-test{font-size:14.5px;margin-top:18px}
 }
 </style>
 
@@ -830,6 +862,7 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
       <a class="btn btn-gold arrow" href="#kontakti">Запази безплатна консултация</a>
       <a class="btn btn-line" href="#programi">Разгледай програмите</a>
     </div>
+    <a class="h-test arrow" href="#testove">Или проверете нивото си с безплатен тест </a>
     <div class="hctl" role="group" aria-roledescription="carousel" aria-label="Корица">
       <button type="button" class="hprev" aria-label="Предишна корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
       <button type="button" class="hnext" aria-label="Следваща корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
@@ -853,8 +886,30 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
   </div>
 </section>
 
-
-
+<section class="band tests" id="testove" aria-labelledby="h-tests">
+  <div class="wrap">
+    <div class="t-top rv">
+      <div class="t-intro">
+        <p class="kicker">Безплатни тестове</p>
+        <h2 id="h-tests">Шест теста, <em>резултат за минути</em></h2>
+        <p class="lede">Изберете тест и нашият асистент ще ви води въпрос по въпрос, направо в чата. В края получавате ориентировъчно ниво и съвет за следващата стъпка.</p>
+        <ul class="t-perks"><li>Без регистрация</li><li>Резултат веднага</li><li>Напълно безплатно</li></ul>
+      </div>
+      <div class="t-demo" aria-hidden="true">
+        <div class="td-h"><img src="assets/globe.png" alt="" width="40" height="40" loading="lazy"><p><b>Асистентът на ELE</b><i>Тест за ниво · въпрос 3 от 8</i></p></div>
+        <div class="td-b"><p class="td-m">✓ Вярно! Продължаваме.</p><p class="td-m"><span>Въпрос 3 от 8</span>There isn’t ___ milk left in the fridge.</p><p class="td-c"><i>some</i><i class="on">any</i><i>many</i></p></div>
+      </div>
+    </div>
+    <div class="tgrid rv">
+      <button type="button" class="tcard tc-feat" data-test="level"><span class="tc-n">01</span><span class="tc-tag">Най-търсен</span><small>Ученици 11+ и възрастни</small><b>Тест за ниво по английски</b><span class="tc-p">Осем въпроса по граматика и лексика, всеки малко по-труден от предишния. Показва нивото ви по CEFR.</span><span class="tc-m"><i>8 въпроса</i><i>3 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="kids"><span class="tc-n">02</span><small>Деца 7–10 г.</small><b>Малкият откривател</b><span class="tc-p">Пет забавни въпроса с думи и емоджи. Направете го заедно с детето.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="tiny"><span class="tc-n">03</span><small>За родители на деца 4–6 г.</small><b>Готово ли е детето за първи език?</b><span class="tc-p">Пет кратки въпроса за детето. Ще разберете кога и как е най-добре да започне.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="ready"><span class="tc-n">04</span><small>Преди изпит Cambridge</small><b>Готови ли сте за изпита?</b><span class="tc-p">Пет въпроса за четене, слушане, писане и говорене. Ще видите кое умение има нужда от още работа.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="lang"><span class="tc-n">05</span><small>Не сте сигурни откъде да започнете</small><b>Кой език е за вас?</b><span class="tc-p">Пет въпроса за целите и интересите ви. Асистентът ще предложи езика, който ви пасва най-добре.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+      <button type="button" class="tcard" data-test="eu"><span class="tc-n">06</span><small>Немски, испански или френски</small><b>Първа проверка по втори език</b><span class="tc-p">Изберете езика и отговорете на пет кратки въпроса. Ще разберете дали започвате от нулата.</span><span class="tc-m"><i>5 въпроса</i><i>2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
+    </div>
+  </div>
+</section>
 
 <section class="band diff" id="za-nas" aria-labelledby="h-diff">
   <div class="wrap">
@@ -964,20 +1019,6 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
       <li style="--i:7"><em>C2</em><b>Proficiency</b></li>
     </ol>
     <div class="bands" aria-hidden="true"><span>Деца</span><span>Ученици</span><span>Младежи и възрастни</span></div>
-  </div>
-</section>
-
-<section class="band tests" id="testove" aria-labelledby="h-tests">
-  <div class="wrap">
-    <div class="head rv">
-      <div><p class="kicker">Безплатни тестове</p><h2 id="h-tests">Проверете нивото си <em>за няколко минути</em></h2></div>
-      <p class="lede">Изберете тест и нашият асистент ще ви води въпрос по въпрос, направо тук, в чата. Без регистрация. В края получавате ориентировъчно ниво и съвет за следващата стъпка.</p>
-    </div>
-    <div class="tgrid rv">
-      <button type="button" class="tcard" data-test="kids"><span class="tc-n">01</span><small>Деца 7–10 г.</small><b>Малкият откривател</b><span class="tc-p">Пет забавни въпроса с картинки и думи. Подходящо да го направите заедно с детето.</span><span class="tc-m"><i>5 въпроса</i><i>около 2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="level"><span class="tc-n">02</span><small>Ученици 11+ и възрастни</small><b>Тест за ниво по английски</b><span class="tc-p">Осем въпроса по граматика и лексика, всеки малко по-труден от предишния. Показва нивото по CEFR.</span><span class="tc-m"><i>8 въпроса</i><i>около 3 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-      <button type="button" class="tcard" data-test="ready"><span class="tc-n">03</span><small>Преди изпит Cambridge</small><b>Готови ли сте за изпита?</b><span class="tc-p">Пет въпроса за четене, слушане, писане и говорене. Ще разберете кое умение има нужда от още малко работа.</span><span class="tc-m"><i>5 въпроса</i><i>около 2 мин.</i></span><span class="tc-go arrow">Започни теста </span></button>
-    </div>
   </div>
 </section>
 
@@ -1304,8 +1345,8 @@ const rec=()=>{
  say(['Благодаря! Ето какво бих препоръчал:',{html:`<small>${tag} · ${place}</small><strong>${title}</strong>${text}`,cls:'rcard'},'Най-добрата следваща стъпка е безплатна консултация. Да попълня формата с този избор?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Започни отначало',()=>ask.age()],['Друг въпрос',()=>opts(MENU)]]));
 };
 const book=(fill)=>{fill=fill||!!st.p;
- if(fill){form.elements.prog.value=st.p;form.elements.age.value=AGE[st.a];if(st.l)form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
- say([fill?'Готово, попълних програмата и възрастта. Остава само вашето име и телефон.':'Отварям формата за консултация. Отнема по‑малко от минута.'],()=>{setTimeout(()=>{close(false);sl('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form.elements.name.focus({preventScroll:true}),RM?0:800)},RM?0:700)});
+ if(fill){form.elements.prog.value=st.p;if(st.a!=null)form.elements.age.value=AGE[st.a];if(st.g!=null)form.elements.lang.value=LN[st.g];if(st.l)form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
+ say([fill?'Готово, попълних данните от теста във формата. Остава само вашето име и телефон.':'Отварям формата за консултация. Отнема по‑малко от минута.'],()=>{setTimeout(()=>{close(false);sl('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form.elements.name.focus({preventScroll:true}),RM?0:800)},RM?0:700)});
 };
 const KW=[[/тест|провер/i,()=>tests()],[/курс|програм|запиш|група|ниво|дете|детето|син|дъщер/i,()=>ask.age()],[/кога|започва|старт|септ|юли|лят/i,()=>ans('start')],[/cambridge|кеймбридж|изпит|сертиф|first|key|starters|movers|flyers|c1|c2|b2/i,()=>ans('exam')],[/цен|струва|такс|лв|евро|€|плащ/i,()=>ans('price')],[/адрес|къде|локац|софия|елин|телефон|имейл|карта/i,()=>ans('where')],[/подбир|избира|събесед/i,()=>ans('group')],[/човек|обад|свърж|директор|админ/i,()=>ans('human')]];
 sl('bot-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';add(esc(v),'u');const hit=KW.find(([r])=>r.test(v));if(hit)hit[1]();else say(['Не съм сигурен, че разбрах правилно. Мога да предам въпроса ви на екипа или да помогна с някоя от темите по-долу.'],()=>opts([['Говори с човек',()=>ans('human'),1],...MENU.slice(0,4)]))});
@@ -1320,18 +1361,45 @@ const T={
   intro:['Започваме теста за ниво. Осем въпроса, всеки малко по-труден от предишния.','Изберете отговора, който ви звучи правилно. Ако не сте сигурни, просто предположете.'],
   q:[['She ___ two brothers and a sister.',['have','has','is'],1],['We ___ to the seaside last summer.',['go','gone','went'],2],['There isn\'t ___ milk left in the fridge.',['some','any','many'],1],['If it rains tomorrow, we ___ at home.',['will stay','stayed','would stayed'],0],['I have been learning English ___ 2019.',['for','since','from'],1],['The report ___ by the time the meeting started.',['had been finished','has finished','was finishing'],0],['I\'d rather you ___ smoke in here.',['don\'t','didn\'t','won\'t'],1],['Hardly ___ the room when the phone rang.',['I had entered','had I entered','I entered'],1]],
   res:s=>[['A1','Начално ниво','Основите са на място. Следващата стъпка е увереност в ежедневното общуване.'],['A1','Начално ниво','Основите са на място. Следващата стъпка е увереност в ежедневното общуване.'],['A2','Flyers / Key','Общувате в ежедневни ситуации. Подходящо за първия сериозен сертификат.'],['A2','Key','Общувате в ежедневни ситуации. Подходящо за първия сериозен сертификат.'],['B1','Preliminary','Самостоятелност: четете, пишете и спорите на английски.'],['B1+','Preliminary / First','Стабилно B1, с първи крачки към B2.'],['B2','First','Отлично ниво. Сертификатът First отваря врати към университети.'],['C1','Advanced','Впечатляващо! Следва подготовка за Advanced.'],['C1+','Advanced / Proficiency','Изключителен резултат. Може да мислите за Proficiency.']][s]},
+ tiny:{name:'Готово ли е детето за първи език?',age:0,prog:'Годишна езикова програма',self:1,
+  intro:['Този тест е за родители на деца на 4–6 години. Пет кратки въпроса за детето ви.','Няма правилни и грешни отговори. Просто изберете най-близкото.'],
+  q:[['Обича ли детето песни, стихчета и игри с думи?',['Много','Понякога','Не особено'],0],['Може ли да се съсредоточи върху една игра 15–20 минути?',['Да','Почти','Още не'],0],['Чувства ли се спокойно в група с други деца?',['Да','След малко време','Предпочита да е само с нас'],0],['Знае ли вече думи на чужд език, например от песни или анимации?',['Да, няколко','Една-две','Не'],0],['Колко години е детето?',['6','5','4'],0]],
+  res:s=>s>=4?['Готово','Може да започне още тази есен','Детето е любопитно и спокойно в група. Подходяща е нашата програма с игри, песни и истории в малка група.']:s>=2?['Почти','Нежен старт','Чудесен момент за първа среща с езика. Започваме с кратки занимания и много игра, без натиск.']:['Първо игра','Стъпка по стъпка','Нека детето опознае езика чрез игра. На консултацията ще ви кажем кой е най-подходящият момент за старт.']},
+ lang:{name:'Кой език е за вас?',prog:'Годишна езикова програма',pick:1,
+  intro:['Да намерим вашия език! Пет въпроса за целите и интересите ви.','Изберете отговора, който ви звучи най-близко.'],
+  q:[['Каква е основната ви цел?',['Международна кариера','Учене или работа в Германия','Пътувания и нови приятели','Изкуство, кухня, култура'],[0,1,2,3]],['Коя дестинация ви привлича?',['Лондон или Ню Йорк','Берлин или Виена','Мадрид или Буенос Айрес','Париж или Монреал'],[0,1,2,3]],['Кой поздрав ви звучи най-приятно?',['Hello','Guten Tag','¡Hola!','Bonjour'],[0,1,2,3]],['Как учите най-добре?',['С филми и сериали','С ясна логика и правила','С разговори и музика','С книги и история'],[0,1,2,3]],['Владеете ли вече английски?',['Още не','Да, търся втори език'],[0,'x']]],
+  res:g=>[[LN[g],'Езикът на света','Отваря врати към образование и кариера навсякъде. Започваме от вашето ниво, с международен сертификат като цел.'],[LN[g],'Точност и възможности','Немският е ключ към университетите и работата в Германия, Австрия и Швейцария. Логичен и много удовлетворяващ.'],[LN[g],'Топлина и ритъм','Испанският се учи бързо и с удоволствие. Говорят го над 500 милиона души по света.'],[LN[g],'Елегантност и култура','Френският е езикът на изкуството, дипломацията и кухнята. Красив избор с много перспективи.']][g]},
+ eu:{name:'Първа проверка по втори език',prog:'Годишна езикова програма',
+  intro:['Бърза проверка по немски, испански или френски. Пет кратки въпроса.','Кой език да проверим?'],sub:[['Немски',1,'de'],['Испански',2,'es'],['Френски',3,'fr']]},
+ de:{name:'Първа проверка по немски',prog:'Годишна езикова програма',
+  q:[['Как е „благодаря“ на немски?',['Danke','Bitte','Hallo'],0],['Довършете: <b lang="de">Ich ___ Anna.</b>',['bin','bist','ist'],0],['Кое значи „куче“?',['die Katze','der Hund','das Haus'],1],['Довършете: <b lang="de">Wir ___ in Sofia.</b>',['wohnen','wohnt','wohne'],0],['Довършете: <b lang="de">Gestern ___ ich ins Kino gegangen.</b>',['habe','bin','war'],1]],res:s=>EU(s)},
+ es:{name:'Първа проверка по испански',prog:'Годишна езикова програма',
+  q:[['Как е „благодаря“ на испански?',['Gracias','Por favor','Hola'],0],['Довършете: <b lang="es">Yo ___ estudiante.</b>',['soy','eres','es'],0],['Кое значи „котка“?',['el perro','el gato','la casa'],1],['Довършете: <b lang="es">Nosotros ___ en Sofía.</b>',['vivimos','viven','vivo'],0],['Довършете: <b lang="es">Ayer ___ al cine.</b>',['voy','fui','iré'],1]],res:s=>EU(s)},
+ fr:{name:'Първа проверка по френски',prog:'Годишна езикова програма',
+  q:[['Как е „благодаря“ на френски?',['Merci','S’il vous plaît','Bonjour'],0],['Довършете: <b lang="fr">Je ___ Anna.</b>',['suis','es','est'],0],['Кое значи „котка“?',['le chien','le chat','la maison'],1],['Довършете: <b lang="fr">Nous ___ à Sofia.</b>',['habitons','habitez','habite'],0],['Довършете: <b lang="fr">Hier, je ___ allé au cinéma.</b>',['ai','suis','était'],1]],res:s=>EU(s)},
  ready:{name:'Готови ли сте за изпита?',age:2,prog:'Подготовка за международен изпит',self:1,
   intro:['Да проверим колко сте готови за изпита на Cambridge. Пет въпроса за четирите умения и за самия изпит.','Отговорете честно, тук няма оценки. 🙂'],
   q:[['Колко уверено четете текстове на нивото на изпита?',['Спокойно','Бавно, но разбирам','Трудно ми е'],0],['А слушането: разбирате ли записите от първия път?',['Почти винаги','Често ми трябва второ слушане','Губя се'],0],['Писането на есе или писмо в зададеното време?',['Справям се','Не ми стига времето','Не съм пробвал'],0],['Говорите ли свободно с непознат събеседник?',['Да','С малко притеснение','Много се притеснявам'],0],['Правили ли сте пробен изпит по формата?',['Да, повече от един','Един','Още не'],0]],
   res:(s,w)=>s>=4?['Готови','Почти на финала','Изглеждате готови за изпита. Един пробен тест при нас ще потвърди нивото и ще ви успокои.']:s>=2?['Почти','Още малко работа','Добра основа! Малко фокус върху <b>'+w+'</b> и пробен изпит ще направят голяма разлика.']:['Начало','Време е за план','Има какво да се подготви, особено <b>'+w+'</b>. Ще направим план стъпка по стъпка, без стрес.']}
 };
+const LN=['Английски','Немски','Испански','Френски'];
+const EU=s=>s<=1?['A0','От нулата','Започвате начисто, а това е най-хубавото: правилните навици още от първия урок.']:s<=3?['A1','Първи думи','Познавате основите. Ще ви поставим в група, която продължава точно оттам.']:['A1+','Уверено начало','Добра основа! Вероятно сте готови за ниво A2.'];
 const SK=['четенето','слушането','писането','говоренето','изпитната обстановка'];
-const runTest=k=>{const t=T[k];let i=0,s=0;const weak=[];
- const q=()=>{const x=t.q[i];say([{html:'<span class="qprog">Въпрос '+(i+1)+' от '+t.q.length+'</span>'+x[0],cls:''}],()=>opts(x[1].map((o,j)=>[o,()=>{const ok=j===x[2];if(ok)s++;else weak.push(SK[i]);i++;const fb=t.self?[]:[ok?'✓ Вярно!':'Почти. Верният отговор е „'+x[1][x[2]]+'“.'];if(i<t.q.length)say(fb,q);else say(fb,done)}])))};
- const done=()=>{const r=t.res(s,weak[0]||'практиката');st.a=t.age;st.p=t.prog;
-  say(['Готово! Ето резултата:',{html:'<small>'+t.name+(t.self?'':' · '+s+' от '+t.q.length+' верни')+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
- say(t.intro,()=>opts([['Да започваме!',q,1],['Друг тест',()=>tests()]]))};
-const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Тест за ниво (11+)',()=>runTest('level')],['Готови ли сте за Cambridge?',()=>runTest('ready')]]));
+const runTest=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
+ if(t.sub){say(t.intro,()=>opts(t.sub.map(([l,g,kk])=>[l,()=>{st.g=g;const u=T[kk];i=0;s=0;say(['Чудесно! Започваме.'],()=>runQ(kk))}])));return}
+ say(t.intro,()=>opts([['Да започваме!',()=>runQ(k),1],['Друг тест',()=>tests()]]))};
+const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
+ const q=()=>{const x=t.q[i];say([{html:'<span class="qprog">Въпрос '+(i+1)+' от '+t.q.length+'</span>'+x[0],cls:''}],()=>opts(x[1].map((o,j)=>[o,()=>{
+  let fb=[];
+  if(t.pick){const c=x[2][j];if(c==='x')tally[0]-=3;else tally[c]+=1}
+  else{const ok=j===x[2];if(ok)s++;else weak.push(SK[i]);if(!t.self)fb=[ok?'✓ Вярно!':'Почти. Верният отговор е „'+x[1][x[2]]+'“.']}
+  i++;say(fb,i<t.q.length?q:done)}])))};
+ const done=()=>{let r;if(t.pick){const g=tally.indexOf(Math.max(...tally));st.g=g;r=t.res(g)}else r=t.res(s,weak[0]||'практиката');
+  if(t.age!=null)st.a=t.age;st.p=t.prog;
+  const sc=t.self||t.pick?'':' · '+s+' от '+t.q.length+' верни';
+  say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
+ q()};
+const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Кой език е за вас?',()=>runTest('lang')],['Немски, испански, френски',()=>runTest('eu')]]));
 MENU.splice(1,0,['Тест за ниво',()=>tests()]);
 document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.test;const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],()=>runTest(k));else{add(esc(T[k].name),'u');runTest(k)}}));
 const open=()=>{clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
