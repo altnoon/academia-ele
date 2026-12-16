@@ -6,7 +6,7 @@
 <meta name="description" content="Академия ЕЛЕ: английски и испански за деца и ученици в София и Елин Пелин. Грижа за най-малките, подготовка за сертификатите на Cambridge, лятна практика.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8">
+<link rel="stylesheet" href="assets/site.css?v=9">
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link rel="icon" type="image/png" href="assets/globe.png">
 <meta name="theme-color" content="#10284a">
@@ -911,6 +911,40 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
 .tgrid>*{flex:0 0 72%;scroll-snap-align:start}
 .tests .lede{font-size:16px}
 }
+/* tighter vertical rhythm (Des, 2026-12-16): less scrolling, especially on phones */
+html body .band{padding-block:clamp(56px,6.4vw,96px)}
+html body .head,html body .diff-head{margin-bottom:clamp(28px,3.4vw,44px)}
+@media(min-width:761px){
+html body .site-footer{padding-top:clamp(48px,5vw,72px)}
+.ft-top{padding-bottom:clamp(36px,4vw,52px)}.ft-top::before{height:36px;margin-bottom:22px}
+.ft-say{font-size:clamp(32px,4vw,56px)}.ft-sub{margin-top:14px}.ft-cta{margin-top:22px}
+.ft{padding-top:32px}.ft>div:nth-child(2){padding-top:18px}.ft-base{margin-top:18px;padding-top:18px}
+.place{min-height:500px}
+.gal{grid-template-rows:240px 240px}
+.prog figure{aspect-ratio:2/1}
+.col-ph{aspect-ratio:16/9}
+}
+@media(max-width:760px){
+html body .band{padding-block:40px}
+html body .head,html body .diff-head{margin-bottom:20px;gap:10px}
+.who .lede,.places .lede,.gallery .lede,.reviews .lede,#programi .lede,.cta .lede{display:none}
+.diff .mission{font-size:17px;line-height:1.4}
+.prog figure{aspect-ratio:2/1}.prog ul{display:none}
+.founder .photo img{aspect-ratio:16/10}
+.founder .body p+p{display:none}
+.place img{aspect-ratio:16/9}.place p{display:none}
+.col-ph{aspect-ratio:16/9;margin-bottom:18px}
+.camb .lede{display:none}
+.cols{gap:28px}
+.gal img,.gal figure{max-height:240px}
+.cta dl{display:none}.cta .trust{margin-top:18px}.cta .qcard{display:none}
+form#lead .two{grid-template-columns:1fr 1fr;gap:12px}
+form#lead .two:first-of-type{grid-template-columns:1fr}
+form#lead .f-sub{display:none}
+form#lead .fld{margin-bottom:14px}
+.lp-how{display:none}
+.ft-top{padding-bottom:22px}.ft-top::before{display:none}
+}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
@@ -1281,7 +1315,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   <form class="bot-f" id="bot-f" autocomplete="off"><label class="sr" for="bot-in">Вашият въпрос</label><input id="bot-in" placeholder="Напишете въпрос…" enterkeyhint="send"><button type="submit" aria-label="Изпрати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 </div>
 
-<script src="assets/site.js?v=10"></script>
+<script src="assets/site.js?v=11"></script>
 <script>
 {
 const ICON={
@@ -1584,6 +1618,9 @@ addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Ели
   else li.forEach(e=>{const r=e.getBoundingClientRect();e.style.setProperty('--py',0);e.style.setProperty('--f',1);if(r.top<vh*.85&&r.bottom>0&&r.left<innerWidth*.8&&r.right>innerWidth*.2)e.classList.add('on')})};
  const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);ol.addEventListener('scroll',req,{passive:true});tick()})();
+
+/* phones: FAQ starts collapsed to save height */
+if(matchMedia('(max-width:760px)').matches)document.querySelectorAll('.faq details[open]').forEach(d=>d.open=false);
 </script>
 
 </html>

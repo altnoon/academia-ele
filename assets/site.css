@@ -201,3 +201,6 @@ html.site-light .site-footer .ft-nav a{color:var(--fm)}html.site-light .site-foo
 .ft-dl a{font-size:inherit}
 .ft>div:nth-child(3) .ft-dl a{color:inherit}
 }
+/* footer message block removed (Des, 2026-12-16) */
+html body .site-footer{padding-top:clamp(40px,4.4vw,64px)}
+.ft{border-top:0;padding-top:0}

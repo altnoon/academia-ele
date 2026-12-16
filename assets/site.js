@@ -93,7 +93,6 @@ if(f){
   f.className='site-footer';
   const st=a=>a.split(', ').slice(0,-1).join(', ');
   f.innerHTML=`<div class="wrap">
-  <div class="ft-top"><p class="ft-say">Различното място <em>за английски и испански</em></p><p class="ft-sub">От 2012 г. вдъхновяваме и изграждаме успешни млади хора в София и Елин Пелин.</p><a class="ft-cta" href="index.html#kontakti">Запази безплатна консултация<span aria-hidden="true">→</span></a></div>
   <div class="ft">
   <div>${brand}<div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
   <div><ul class="ft-nav">${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
