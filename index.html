@@ -961,6 +961,8 @@ html body .tests{background:var(--mist);color:var(--ink)}
 .tc-feat small{color:var(--gold-soft)}.tc-feat b{color:#fff}.tc-feat .tc-p{color:#d6d1c6}.tc-feat .tc-f i{color:#b9bdc6}.tc-feat .tc-go{color:var(--gold-soft)}
 .tc-feat:hover{background:var(--navy2)}
 html body .faq{background:var(--mist)!important}
+/* tests section hidden on phones (Des, 2026-12-16); the floating "Безплатен тест" button still opens the chooser */
+@media(max-width:760px){html body .tests{display:none}}
 /* tighter vertical rhythm (Des, 2026-12-16): less scrolling, especially on phones */
 html body .band{padding-block:clamp(56px,6.4vw,96px)}
 html body .head,html body .diff-head{margin-bottom:clamp(28px,3.4vw,44px)}
