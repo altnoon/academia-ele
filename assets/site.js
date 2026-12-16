@@ -91,15 +91,19 @@ if(h){
 const f=document.getElementById('site-footer');
 if(f){
   f.className='site-footer';
-  f.innerHTML=`<div class="wrap"><div class="ft">
+  const st=a=>a.split(', ').slice(0,-1).join(', ');
+  f.innerHTML=`<div class="wrap">
+  <div class="ft-top"><p class="ft-say">Различното място <em>за английски и испански</em></p><a class="ft-cta" href="index.html#kontakti">Запази безплатна консултация<span aria-hidden="true">→</span></a></div>
+  <div class="ft">
   <div>${brand}<p>Различното място. Академия за английски и испански в София и Елин Пелин, която от 2012 г. вдъхновява и изгражда успешни млади хора.</p><div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
-  <div><h4>Академията</h4><ul>${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-  <div><h4>Локации</h4><ul><li>${C.sofia}</li><li>${C.elin}</li></ul></div>
-  <div><h4>Свържете се с нас</h4><ul>
-   <li>Администрация: <a href="${tel(C.admin)}">${C.admin}</a></li>
-   <li>Директор: <a href="${tel(C.director)}">${C.director}</a></li>
-   <li><a href="mailto:${C.email}">${C.email}</a></li></ul></div>
+  <div><h4>Академията</h4><ul class="ft-nav">${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
+  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li></ul></div>
+  <div><h4>Свържете се с нас</h4><ul class="ft-dl">
+   <li><small>Администрация</small><a href="${tel(C.admin)}">${C.admin}</a></li>
+   <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>
+   <li><small>Имейл</small><a href="mailto:${C.email}">${C.email}</a></li></ul></div>
   </div>
+  <div class="ft-mark" aria-hidden="true">academia <i>ele</i></div>
   <div class="ft-base"><span>© ${new Date().getFullYear()} Academia ELE. Всички права запазени.</span><span>Подготовка за международните изпити на Cambridge</span></div></div>`;
 }
 
