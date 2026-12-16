@@ -808,6 +808,24 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 .lp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(20px,2.4vw,32px)}
 .lp-foot p{margin:0;font-size:15.5px;color:var(--muted)}
 @media(max-width:760px){.lp-how{display:block;font-size:15px}.lp-foot .btn{width:100%;justify-content:center}}
+/* languages path merged into the Cambridge section (Des, 2026-12-16) */
+.camb .lp{--ink:#efe9dd;--muted:#c5c9d1;--gold:#d6b475;--line:rgba(214,180,117,.22);--paper:#10284a}
+html.site-light .camb .lp{--ink:#10284a;--muted:#4c566a;--gold:#85662c;--line:rgba(133,102,44,.22);--paper:#fff}
+.camb .wrap.camb-lp{display:block;margin-top:clamp(32px,4vw,52px)}
+.camb ol.lp-path{margin:0;counter-reset:none}
+.camb .lp-path li{display:flex;grid-template-columns:none;gap:0;padding:18px 20px 20px;border-top:2px solid var(--gold);counter-increment:none}
+.camb .lp-path li::before{content:none}
+.camb .lp-path li b{color:var(--ink);font-weight:400}
+.camb .lp-path li span{color:var(--ink);font-size:14.5px}
+.camb .lp-path li .lp-cert i{color:var(--gold)}
+.camb .lp-how{color:var(--ink)}
+.camb .lp-foot .btn{flex:none;background:var(--gold-soft);color:#10284a}
+html.site-light .camb .lp-foot .btn{background:#10284a;color:#fff}
+.camb .lp-path li{flex-direction:column;align-items:stretch}
+.camb .lp-path li em{display:block}
+.camb .lp-path .lp-age{display:block;padding-bottom:14px;line-height:1.5}
+.camb2 .wrap.camb-how{margin-top:clamp(28px,3.4vw,44px)}
+@media(max-width:760px){.camb .lp-path li{display:flex;flex:0 0 76%;padding:16px;min-height:0}}
 /* how we start v4: alive on scroll (Des, 2026-12-16) - gold line fills as you scroll, steps light up in turn, photos unveil with soft parallax */
 @media(min-width:761px){
 .how li::before{background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)) 1px no-repeat,linear-gradient(var(--line),var(--line)) 48px 50%/100% 1px no-repeat;transition:color .5s}
@@ -1031,49 +1049,29 @@ form#lead .fld{margin-bottom:14px}
   </div>
 </section>
 
-<section class="band langs" id="ezici" aria-labelledby="h-langs">
-  <div class="wrap">
-    <div class="head rv">
-      <div><p class="kicker">Езици</p><h2 id="h-langs">Два езика, <em>ясен път до сертификата</em></h2></div>
-      <p class="lede">Четири стъпала от първите думи до свободата в езика. Всяко показва възрастта, какво може детето и сертификата, който получава.</p>
+<section class="band camb camb2" id="cambridge" aria-labelledby="h-camb">
+  <div class="wrap camb-top">
+    <div>
+      <div class="camb-partner"><img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async"><span><b>Platinum Partner</b>Cambridge English Qualifications</span></div>
+      <p class="kicker">Езици и международни сертификати</p>
+      <h2 id="h-camb">Два езика, ясен път <em>до сертификата</em></h2>
     </div>
+    <p class="lede">Вече 14 години водим децата от първите думи до изпитите на Cambridge. В нашето семейство няма ученик, който да не е успял да защити знанията си на международния подиум.</p>
+  </div>
+
+  <div class="wrap camb-lp" id="ezici">
     <div class="lp rv">
       <div class="lp-tabs" role="tablist" aria-label="Езици">
         <button type="button" role="tab" id="lt-en" aria-controls="lp-en" aria-selected="true"><i>EN</i>Английски</button>
         <button type="button" role="tab" id="lt-es" aria-controls="lp-es" aria-selected="false" tabindex="-1"><i>ES</i>Испански</button>
       </div>
       <div class="lp-panel" role="tabpanel" id="lp-en" aria-labelledby="lt-en" data-lang="Английски">
-        <div class="lp-steps"><p class="lp-how">Детето изкачва стъпалата според възрастта и темпото си. Всяко стъпало завършва с изпит на Cambridge и международен сертификат.</p><ol class="lp-path"><li><small class="lp-age">4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Първи думи</b><p>Разбира кратки указания, назовава цветове, числа и предмети, казва прости изречения.</p><span class="lp-cert"><i>Сертификат</i>Pre A1 Starters, A1 Movers</span></li><li><small class="lp-age">8–11 г. · 3.–5. клас</small><em>A2</em><b>Уверено общуване</b><p>Разказва за себе си и семейството, чете кратки текстове, пише бележки и писма.</p><span class="lp-cert"><i>Сертификат</i>A2 Flyers, A2 Key</span></li><li><small class="lp-age">11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Самостоятелност</b><p>Обяснява мнението си, спори с аргументи, чете книги и гледа филми на английски.</p><span class="lp-cert"><i>Сертификат</i>B1 Preliminary, B2 First</span></li><li><small class="lp-age">15+ г. · гимназия</small><em>C1 – C2</em><b>Свобода</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p><span class="lp-cert"><i>Сертификат</i>C1 Advanced, C2 Proficiency</span></li></ol><div class="lp-foot"><p>Откъде започва детето определяме на безплатно събеседване.</p><a class="btn arrow lp-go" href="#kontakti">Събеседване по английски </a></div></div>
+        <div class="lp-steps"><p class="lp-how">Четири стъпала, които детето изкачва според възрастта и темпото си. Всяко завършва с изпит на Cambridge и международен сертификат.</p><ol class="lp-path"><li><small class="lp-age">4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Първи думи</b><p>Разбира кратки указания, назовава цветове, числа и предмети, казва прости изречения.</p><span class="lp-cert"><i>Сертификат</i>Pre A1 Starters, A1 Movers</span></li><li><small class="lp-age">8–11 г. · 3.–5. клас</small><em>A2</em><b>Уверено общуване</b><p>Разказва за себе си и семейството, чете кратки текстове, пише бележки и писма.</p><span class="lp-cert"><i>Сертификат</i>A2 Flyers, A2 Key</span></li><li><small class="lp-age">11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Самостоятелност</b><p>Обяснява мнението си, спори с аргументи, чете книги и гледа филми на английски.</p><span class="lp-cert"><i>Сертификат</i>B1 Preliminary, B2 First</span></li><li><small class="lp-age">15+ г. · гимназия</small><em>C1 – C2</em><b>Свобода</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p><span class="lp-cert"><i>Сертификат</i>C1 Advanced, C2 Proficiency</span></li></ol><div class="lp-foot"><p>Откъде започва детето определяме на безплатно събеседване.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Събеседване по английски </a></div></div>
       </div>
       <div class="lp-panel" role="tabpanel" id="lp-es" aria-labelledby="lt-es" data-lang="Испански" hidden>
-        <div class="lp-steps"><p class="lp-how">Испанският често е втори език, затова децата започват малко по-късно. Всяко стъпало завършва с международен сертификат.</p><ol class="lp-path"><li><small class="lp-age">6–10 г.</small><em>A1</em><b>Първи думи</b><p>Поздравява и се представя, знае числа, цветове и ежедневни думи.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A1 escolar</span></span></li><li><small class="lp-age">10–13 г.</small><em>A2</em><b>Уверено общуване</b><p>Говори за училище, семейство и хобита, разбира кратки разговори.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A2/B1 escolar</span></span></li><li><small class="lp-age">13–16 г.</small><em>B1 – B2</em><b>Самостоятелност</b><p>Изразява мнение, чете и пише по-дълги текстове.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE B1, B2</span></span></li><li><small class="lp-age">16+ г.</small><em>C1 – C2</em><b>Свобода</b><p>Общува свободно, учи и работи на испански.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE C1, C2</span></span></li></ol><div class="lp-foot"><p>Откъде започва детето определяме на безплатно събеседване.</p><a class="btn arrow lp-go" href="#kontakti">Събеседване по испански </a></div></div>
+        <div class="lp-steps"><p class="lp-how">Испанският често е втори език, затова децата започват малко по-късно. Всяко от четирите стъпала завършва с международен сертификат.</p><ol class="lp-path"><li><small class="lp-age">6–10 г.</small><em>A1</em><b>Първи думи</b><p>Поздравява и се представя, знае числа, цветове и ежедневни думи.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A1 escolar</span></span></li><li><small class="lp-age">10–13 г.</small><em>A2</em><b>Уверено общуване</b><p>Говори за училище, семейство и хобита, разбира кратки разговори.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A2/B1 escolar</span></span></li><li><small class="lp-age">13–16 г.</small><em>B1 – B2</em><b>Самостоятелност</b><p>Изразява мнение, чете и пише по-дълги текстове.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE B1, B2</span></span></li><li><small class="lp-age">16+ г.</small><em>C1 – C2</em><b>Свобода</b><p>Общува свободно, учи и работи на испански.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE C1, C2</span></span></li></ol><div class="lp-foot"><p>Откъде започва детето определяме на безплатно събеседване.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Събеседване по испански </a></div></div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="band camb camb2" id="cambridge" aria-labelledby="h-camb">
-  <div class="wrap camb-top">
-    <div>
-      <div class="camb-partner"><img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async"><span><b>Platinum Partner</b>Cambridge English Qualifications</span></div>
-      <p class="kicker">Международни сертификати</p>
-      <h2 id="h-camb">Целта е сертификат? Подготвяме ви <em>стъпка по стъпка</em></h2>
-    </div>
-    <p class="lede">Вече 14 години подготвяме деца, младежи и възрастни за изпитите на Cambridge, от първата дума до C2. В нашето семейство няма ученик, който да не е успял да защити знанията си на международния подиум.</p>
-  </div>
-
-  <div class="wrap ladder">
-    <ol class="steps">
-      <li style="--i:0"><em>Pre A1</em><b>Starters</b></li>
-      <li style="--i:1"><em>A1</em><b>Movers</b></li>
-      <li style="--i:2"><em>A2</em><b>Flyers</b></li>
-      <li style="--i:3"><em>A2</em><b>Key</b></li>
-      <li style="--i:4"><em>B1</em><b>Preliminary</b></li>
-      <li style="--i:5"><em>B2</em><b>First</b></li>
-      <li style="--i:6"><em>C1</em><b>Advanced</b></li>
-      <li style="--i:7"><em>C2</em><b>Proficiency</b></li>
-    </ol>
-    <div class="bands" aria-hidden="true"><span>Деца</span><span>Ученици</span><span>Младежи и възрастни</span></div>
   </div>
 
   <div class="wrap camb-how">
