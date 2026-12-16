@@ -1021,6 +1021,31 @@ html body .camb{background:var(--paper);color:var(--ink)}
 @media(max-width:760px){.h-rate{margin-top:20px;font-size:14px}}
 /* Cambridge-only section: language tabs off (Des, 2026-12-16) */
 .lp-tabs[hidden]{display:none!important}
+/* Cambridge exam path, option A (Des picked 2026-12-16) */
+.camb .camb-partner{display:none}
+.camb .wrap.camb-path{display:block;margin-top:clamp(36px,5vw,60px)}
+.cpa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.cpa::before{content:"";position:absolute;left:0;right:0;top:44px;height:1px;background:linear-gradient(90deg,rgba(133,102,44,.28),#85662c)}
+.cpa>div{position:relative;padding-right:28px}
+.cpa>div::before{content:"";position:absolute;top:39px;left:0;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid #85662c}
+.cpa>div:last-child::before{background:#85662c}
+.cpa small{display:block;height:44px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cpa em{display:block;font:italic 400 17px var(--serif);color:#85662c;margin-top:26px}
+.cpa b{display:block;font:400 clamp(20px,2vw,26px)/1.2 var(--sans);color:var(--ink);margin:4px 0 8px}
+.cpa p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.cpa-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:clamp(28px,4vw,48px)}
+.cpa-foot p{margin:0;font-size:14.5px;color:var(--ink)}
+.cpa-foot p i{font:italic 400 17px var(--serif);color:#85662c;margin:0 6px 0 14px}.cpa-foot p i:first-child{margin-left:0}
+.cpa-foot .btn{background:#10284a;color:#fff}
+@media(max-width:900px){
+.cpa{display:block;border-left:1px solid rgba(133,102,44,.3);margin-left:5px}
+.cpa::before{display:none}
+.cpa>div{padding:0 0 24px 24px}.cpa>div:last-child{padding-bottom:0}
+.cpa>div::before{top:4px;left:-6px}
+.cpa small{height:auto}.cpa em{margin-top:4px}.cpa b{font-size:20px;margin-bottom:4px}
+.cpa-foot p span::after{content:"\A";white-space:pre}.cpa-foot p i{margin-left:0}
+.cpa-foot .btn{width:100%;justify-content:center}
+}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
@@ -1116,27 +1141,14 @@ html body .camb{background:var(--paper);color:var(--ink)}
     <p class="lede">Вече 14 години водим децата от първите думи до изпитите на Cambridge.</p>
   </div>
 
-  <div class="wrap camb-lp" id="ezici">
-    <div class="lp rv">
-      <div class="lp-tabs" role="tablist" aria-label="Езици" hidden>
-        <button type="button" role="tab" id="lt-en" aria-controls="lp-en" aria-selected="true"><i>EN</i>Английски</button>
-        <button type="button" role="tab" id="lt-es" aria-controls="lp-es" aria-selected="false" tabindex="-1"><i>ES</i>Испански</button>
-      </div>
-      <div class="lp-panel" role="tabpanel" id="lp-en" aria-labelledby="lt-en" data-lang="Английски">
-        <div class="lp-steps"><ol class="lp-path"><li><small class="lp-age">4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Първи думи</b><p>Разбира кратки указания, назовава цветове, числа и предмети, казва прости изречения.</p><span class="lp-cert"><i>Изпити</i>Pre A1 Starters, A1 Movers</span></li><li><small class="lp-age">8–11 г. · 3.–5. клас</small><em>A2</em><b>Уверено общуване</b><p>Разказва за себе си и семейството, чете кратки текстове, пише бележки и писма.</p><span class="lp-cert"><i>Изпити</i>A2 Flyers, A2 Key</span></li><li><small class="lp-age">11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Самостоятелност</b><p>Обяснява мнението си, спори с аргументи, чете книги и гледа филми на английски.</p><span class="lp-cert"><i>Изпити</i>B1 Preliminary, B2 First</span></li><li><small class="lp-age">15+ г. · гимназия</small><em>C1 – C2</em><b>Свобода</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p><span class="lp-cert"><i>Изпити</i>C1 Advanced, C2 Proficiency</span></li></ol><div class="lp-foot"><p>Нивото, от което започва детето, определяме заедно на безплатна консултация.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Запази консултация за Cambridge </a></div></div>
-      </div>
-      <div class="lp-panel" role="tabpanel" id="lp-es" aria-labelledby="lt-es" data-lang="Испански" hidden>
-        <div class="lp-steps"><ol class="lp-path"><li><small class="lp-age">6–10 г.</small><em>A1</em><b>Първи думи</b><p>Поздравява и се представя, знае числа, цветове и ежедневни думи.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A1 escolar</span></span></li><li><small class="lp-age">10–13 г.</small><em>A2</em><b>Уверено общуване</b><p>Говори за училище, семейство и хобита, разбира кратки разговори.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A2/B1 escolar</span></span></li><li><small class="lp-age">13–16 г.</small><em>B1 – B2</em><b>Самостоятелност</b><p>Изразява мнение, чете и пише по-дълги текстове.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE B1, B2</span></span></li><li><small class="lp-age">16+ г.</small><em>C1 – C2</em><b>Свобода</b><p>Общува свободно, учи и работи на испански.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE C1, C2</span></span></li></ol><div class="lp-foot"><p>Нивото, от което започва детето, определяме заедно на безплатна консултация.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Запази консултация за испански </a></div></div>
-      </div>
+  <div class="wrap camb-path rv" id="ezici" data-lang="Английски">
+    <div class="cpa" role="list">
+      <div role="listitem"><small>4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Starters, Movers</b><p>Разбира кратки указания, назовава цветове, числа и предмети.</p></div>
+      <div role="listitem"><small>8–11 г. · 3.–5. клас</small><em>A2</em><b>Flyers, Key</b><p>Разказва за себе си, чете кратки текстове, пише бележки и писма.</p></div>
+      <div role="listitem"><small>11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Preliminary, First</b><p>Обяснява мнението си, чете книги и гледа филми на английски.</p></div>
+      <div role="listitem"><small>15+ г. · гимназия</small><em>C1 – C2</em><b>Advanced, Proficiency</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p></div>
     </div>
-  </div>
-
-  <div class="wrap camb-how">
-    <ol class="csteps">
-      <li><div><b>Работа по формата на изпита</b><span>Задачите в час следват структурата на съответното ниво от самото начало.</span></div></li>
-      <li><div><b>Пробни тестове</b><span>Детето свиква с изпитната обстановка и влиза в залата спокойно.</span></div></li>
-      <li><div><b>Сертификат за завършено ниво</b><span>Получава го всяко дете, положило успешно изпит при нас в края на годината.</span></div></li>
-    </ol>
+    <div class="cpa-foot"><p><i>I</i><span>Работа по формата на изпита</span> <i>II</i><span>Пробни тестове</span> <i>III</i><span>Сертификат за завършено ниво</span></p><a class="btn arrow lp-go" href="#kontakti">Запази консултация за Cambridge</a></div>
   </div>
 </section>
 
