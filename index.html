@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bg" data-theme="light">
+<html lang="bg" data-theme="dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Академия ЕЛЕ · Английски и испански за деца</title>
@@ -1063,6 +1063,27 @@ html body .camb{background:#10284a;color:#efe9dd}
 .cpa-foot .btn{background:#d6b475;color:#10284a}
 @media(max-width:900px){.cpa{border-left-color:rgba(214,180,117,.35)}}
 :root{--alt:#efe9dc;--mist:#e3eaf2}
+/* Cambridge logo back and prominent (Des, 2026-12-16 19:49) */
+.camb .camb-partner{display:flex;margin-bottom:clamp(28px,3.4vw,44px);padding-bottom:clamp(22px,2.6vw,32px);border-bottom-color:rgba(214,180,117,.28)}
+.camb .camb-partner img{height:clamp(44px,4.6vw,64px);filter:none;opacity:1}
+.camb .camb-partner span{color:#d9d3c6;border-left-color:rgba(214,180,117,.4);font-size:15.5px}
+.camb .camb-partner b{color:#d6b475;font-size:12.5px}
+/* whole site dark navy again, sections told apart by tone + gold hairlines (Des, 2026-12-16 19:50) */
+:root{--d0:#081425;--d1:#0c1c34;--d2:#10284a;--d3:#16335c;--alt:var(--d3);--mist:var(--d1)}
+html body{background:var(--d1)}
+html body #za-nas,html body #lokacii,html body .gallery,html body .faq{background:var(--d1)!important}
+html body #programi,html body .founder,html body .how{background:var(--d3)!important}
+html body .tests,html body .reviews{background:var(--d0)!important}
+html body .camb{background:var(--d2)}
+html body .site-footer{background-color:var(--d0)}
+main>section+section{border-top:1px solid rgba(214,180,117,.16)}
+html body .gallery{border-top:0}
+html body .tests{color:var(--ink)}
+.tcard{background:rgba(255,255,255,.04);border-color:rgba(214,180,117,.18);border-top-color:var(--gold-soft);color:var(--ink)}
+.tcard:hover{background:rgba(255,255,255,.07);box-shadow:none}
+.tcard small,.tc-go{color:var(--gold-soft)}.tcard b{color:#fff}.tc-p{color:#c5c9d1}.tc-f i{color:#9aa1ae}
+.tc-feat{background:var(--d3);border-color:rgba(214,180,117,.4)}
+.tc-feat:hover{background:#1b3b69}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
