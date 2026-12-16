@@ -996,6 +996,29 @@ form#lead .f-sub{display:none}
 form#lead .fld{margin-bottom:14px}
 .ft-top{padding-bottom:22px}.ft-top::before{display:none}
 }
+/* Cambridge section light (Des, 2026-12-16) */
+html body .camb{background:var(--paper);color:var(--ink)}
+.camb .kicker,.camb li::before,#h-camb em{color:var(--gold)!important}
+.camb h2{color:var(--ink)}
+.camb .lede,.camb li span{color:var(--muted)}
+.camb li b{color:var(--ink)}
+.camb li{border-top-color:rgba(133,102,44,.25)}
+.camb-partner{border-bottom-color:rgba(133,102,44,.22)}
+.camb-partner img{filter:brightness(0);opacity:.75}
+.camb-partner span{color:#455066;border-left-color:rgba(133,102,44,.3)}
+.camb-partner b{color:#85662c}
+.camb .lp{--ink:#10284a;--muted:#4c566a;--gold:#85662c;--line:rgba(133,102,44,.22);--paper:#fff}
+.camb .lp-path li{box-shadow:0 1px 0 rgba(16,40,74,.06),0 18px 40px -30px rgba(16,40,74,.35)}
+.camb .lp-path li span{color:var(--muted)}
+.camb .lp-foot .btn{background:#10284a;color:#fff}
+@media(max-width:760px){.camb ol:not(.steps)>li{border-color:rgba(133,102,44,.25);border-top-color:#85662c;background:#fff}}
+/* Google rating under the hero buttons (Des, 2026-12-16) */
+.h-rate{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:26px 0 0;font-size:15px;letter-spacing:.02em;color:#efe9dd;text-decoration:none}
+.h-rate i{font-style:normal;color:#d6b475;letter-spacing:.18em;font-size:15px}
+.h-rate b{font:italic 500 21px/1 var(--serif);color:#fff}
+.h-rate span{color:#d9d3c6}
+.h-rate:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.h-rate{margin-top:20px;font-size:14px}}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
@@ -1013,6 +1036,7 @@ form#lead .fld{margin-bottom:14px}
       <a class="btn btn-gold arrow" href="#kontakti">Запази безплатна консултация</a>
       <a class="btn btn-line" href="#programi">Разгледай програмите</a>
     </div>
+    <a class="h-rate" href="#otzivi" aria-label="Оценка 5,0 от 5 в Google от 140 отзива на родители"><i aria-hidden="true">★★★★★</i><b>5,0</b><span>в Google · 140 отзива на родители</span></a>
     <div class="hctl" role="group" aria-roledescription="carousel" aria-label="Корица">
       <button type="button" class="hprev" aria-label="Предишна корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
       <button type="button" class="hnext" aria-label="Следваща корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
@@ -1231,7 +1255,7 @@ form#lead .fld{margin-bottom:14px}
     </div>
   </div>
 </section>
-<section class="band reviews" style="background:var(--paper2)" aria-labelledby="h-rev">
+<section class="band reviews" id="otzivi" style="background:var(--paper2)" aria-labelledby="h-rev">
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Отзиви</p><h2 id="h-rev">Какво споделят <em>родителите</em></h2></div>
