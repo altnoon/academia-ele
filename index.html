@@ -1084,6 +1084,16 @@ html body .tests{color:var(--ink)}
 .tcard small,.tc-go{color:var(--gold-soft)}.tcard b{color:#fff}.tc-p{color:#c5c9d1}.tc-f i{color:#9aa1ae}
 .tc-feat{background:var(--d3);border-color:rgba(214,180,117,.4)}
 .tc-feat:hover{background:#1b3b69}
+/* Cambridge section header v3: heading left, partner plaque right (Des, 2026-12-16 19:52) */
+.camb2 .wrap.camb-hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(32px,6vw,96px)}
+.camb2 .camb-hd .lede{margin-top:18px;max-width:44ch}
+.camb-plq{position:relative;padding:clamp(28px,3.4vw,44px) clamp(24px,3vw,40px);text-align:center;border:1px solid rgba(214,180,117,.45);background:linear-gradient(160deg,rgba(214,180,117,.1),rgba(214,180,117,0) 60%)}
+.camb-plq::before{content:"";position:absolute;inset:6px;border:1px solid rgba(214,180,117,.18);pointer-events:none}
+.camb-plq img{width:min(100%,340px);height:auto;display:block;margin:0 auto}
+.camb-plq p{margin:22px 0 0;padding-top:20px;border-top:1px solid rgba(214,180,117,.3)}
+.camb-plq b{display:block;font:500 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#d6b475}
+.camb-plq span{display:block;margin-top:8px;font:italic 400 19px/1.3 var(--serif);color:#efe9dd}
+@media(max-width:900px){.camb2 .wrap.camb-hd{grid-template-columns:1fr;gap:28px}.camb-plq{order:-1;padding:24px 20px}.camb-plq img{width:min(100%,280px)}.camb-plq p{margin-top:16px;padding-top:14px}}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
@@ -1170,13 +1180,16 @@ html body .tests{color:var(--ink)}
 </section>
 
 <section class="band camb camb2" id="cambridge" aria-labelledby="h-camb">
-  <div class="wrap camb-top">
+  <div class="wrap camb-top camb-hd">
     <div>
-      <div class="camb-partner"><img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async"><span><b>Platinum Partner</b>Cambridge English Qualifications</span></div>
       <p class="kicker">Изпити на Cambridge</p>
       <h2 id="h-camb">Ясен път до <em>сертификата на Cambridge</em></h2>
+      <p class="lede">Вече 14 години водим децата от първите думи до изпитите на Cambridge.</p>
     </div>
-    <p class="lede">Вече 14 години водим децата от първите думи до изпитите на Cambridge.</p>
+    <div class="camb-plq">
+      <img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async">
+      <p><b>Platinum Partner</b><span>Cambridge English Qualifications</span></p>
+    </div>
   </div>
 
   <div class="wrap camb-path rv" id="ezici" data-lang="Английски">
