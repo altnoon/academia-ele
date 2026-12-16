@@ -789,6 +789,21 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 :root[data-theme=dark] .how-cta .btn{background:var(--gold-soft);color:#10284a}
 @media(min-width:761px) and (max-width:1060px){.how li:nth-child(2n)::before{width:100%;margin-right:0;background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}}
 @media(max-width:760px){.how-cta{display:none}}
+/* language path v2: explained for parents (Des, 2026-12-16) */
+.lp-panel{grid-template-columns:1fr;gap:clamp(28px,3.4vw,44px)}
+@media(min-width:1061px){.lp-meta{display:grid;grid-template-columns:auto 1fr auto;gap:0 clamp(32px,4vw,64px);align-items:center}.lp-meta dl{margin:0;display:flex;gap:clamp(28px,3vw,48px)}.lp-meta .lp-go{margin:0}.lp-word{font-size:clamp(56px,5.6vw,80px)}}
+.lp-how{margin:0 0 clamp(18px,2vw,26px);max-width:60em;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.lp-how b{font-weight:500;color:var(--ink)}
+.lp-path{align-items:end}
+.lp-path li{justify-content:flex-start;gap:0;padding:18px 20px 20px;min-height:calc(262px + var(--k)*30px)}
+.lp-path .lp-age{margin-bottom:auto;padding-bottom:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lp-path em{font-size:24px}
+.lp-path b{margin:6px 0 0}
+.lp-path p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.lp-path .lp-cert{display:block;margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-size:14.5px;color:var(--ink)}
+.lp-cert i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+@media(max-width:1060px){.lp-path li{min-height:calc(290px + var(--k)*24px)}}
+@media(max-width:760px){.lp-path li{flex:0 0 76%;min-height:0;padding:16px}.lp-path{align-items:stretch}.lp-how{font-size:14.5px}}
 /* how we start v4: alive on scroll (Des, 2026-12-16) - gold line fills as you scroll, steps light up in turn, photos unveil with soft parallax */
 @media(min-width:761px){
 .how li::before{background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)) 1px no-repeat,linear-gradient(var(--line),var(--line)) 48px 50%/100% 1px no-repeat;transition:color .5s}
@@ -983,7 +998,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Езици</p><h2 id="h-langs">Два езика, <em>ясен път до сертификата</em></h2></div>
-      <p class="lede">Английски и испански, от първите думи на най-малките до международния сертификат. Изберете език, за да видите етапите.</p>
+      <p class="lede">Четири стъпала от първите думи до свободата в езика. За всяко виждате на каква възраст обикновено е детето, какво може и кой сертификат получава.</p>
     </div>
     <div class="lp rv">
       <div class="lp-tabs" role="tablist" aria-label="Езици">
@@ -992,11 +1007,11 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
       </div>
       <div class="lp-panel" role="tabpanel" id="lp-en" aria-labelledby="lt-en" data-lang="Английски">
         <div class="lp-meta"><p class="lp-word" lang="en">Hello</p><dl><div><dt>Сертификати</dt><dd>Cambridge English</dd></div><div><dt>За кого</dt><dd>Деца от 4 години, ученици и младежи</dd></div></dl><a class="btn arrow lp-go" href="#kontakti">Събеседване по английски </a></div>
-        <ol class="lp-path"><li><em>Pre A1 – A1</em><b>Първи думи</b><span>Starters, Movers</span></li><li><em>A2</em><b>Уверено общуване</b><span>Flyers, Key</span></li><li><em>B1 – B2</em><b>Самостоятелност</b><span>Preliminary, First</span></li><li><em>C1 – C2</em><b>Свобода</b><span>Advanced, Proficiency</span></li></ol>
+        <div class="lp-steps"><p class="lp-how"><b>Как работи.</b> Детето изкачва стъпалата според възрастта и темпото си. Всяко стъпало завършва с изпит на Cambridge и сертификат, а началното ниво определяме на безплатното събеседване.</p><ol class="lp-path"><li><small class="lp-age">4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Първи думи</b><p>Разбира кратки указания, назовава цветове, числа и предмети, казва прости изречения.</p><span class="lp-cert"><i>Сертификат</i>Pre A1 Starters, A1 Movers</span></li><li><small class="lp-age">8–11 г. · 3.–5. клас</small><em>A2</em><b>Уверено общуване</b><p>Разказва за себе си и семейството, чете кратки текстове, пише бележки и писма.</p><span class="lp-cert"><i>Сертификат</i>A2 Flyers, A2 Key</span></li><li><small class="lp-age">11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Самостоятелност</b><p>Обяснява мнението си, спори с аргументи, чете книги и гледа филми на английски.</p><span class="lp-cert"><i>Сертификат</i>B1 Preliminary, B2 First</span></li><li><small class="lp-age">15+ г. · гимназия</small><em>C1 – C2</em><b>Свобода</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p><span class="lp-cert"><i>Сертификат</i>C1 Advanced, C2 Proficiency</span></li></ol></div>
       </div>
       <div class="lp-panel" role="tabpanel" id="lp-es" aria-labelledby="lt-es" data-lang="Испански" hidden>
         <div class="lp-meta"><p class="lp-word" lang="es">Hola</p><dl><div><dt>Сертификати</dt><dd><span class="ph">DELE</span></dd></div><div><dt>За кого</dt><dd><span class="ph">Деца и ученици</span></dd></div></dl><a class="btn arrow lp-go" href="#kontakti">Събеседване по испански </a></div>
-        <ol class="lp-path"><li><em>A1</em><b>Първи думи</b><span>DELE A1 escolar</span></li><li><em>A2</em><b>Уверено общуване</b><span>DELE A2/B1 escolar</span></li><li><em>B1 – B2</em><b>Самостоятелност</b><span>DELE B1, B2</span></li><li><em>C1 – C2</em><b>Свобода</b><span>DELE C1, C2</span></li></ol>
+        <div class="lp-steps"><p class="lp-how"><b>Как работи.</b> Испанският често е втори език, затова децата започват малко по-късно. Всяко стъпало завършва с международен сертификат, а началното ниво определяме на безплатното събеседване.</p><ol class="lp-path"><li><small class="lp-age">6–10 г.</small><em>A1</em><b>Първи думи</b><p>Поздравява и се представя, знае числа, цветове и ежедневни думи.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A1 escolar</span></span></li><li><small class="lp-age">10–13 г.</small><em>A2</em><b>Уверено общуване</b><p>Говори за училище, семейство и хобита, разбира кратки разговори.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A2/B1 escolar</span></span></li><li><small class="lp-age">13–16 г.</small><em>B1 – B2</em><b>Самостоятелност</b><p>Изразява мнение, чете и пише по-дълги текстове.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE B1, B2</span></span></li><li><small class="lp-age">16+ г.</small><em>C1 – C2</em><b>Свобода</b><p>Общува свободно, учи и работи на испански.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE C1, C2</span></span></li></ol></div>
       </div>
     </div>
   </div>
