@@ -92,7 +92,7 @@ const f=document.getElementById('site-footer');
 if(f){
   f.className='site-footer';
   f.innerHTML=`<div class="wrap"><div class="ft">
-  <div>${brand}<p>Различното място. Английски и испански за деца и ученици в София и Елин Пелин, която от 2012 г. вдъхновява и изгражда успешни млади хора.</p><div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
+  <div>${brand}<p>Различното място. Академия за английски и испански в София и Елин Пелин, която от 2012 г. вдъхновява и изгражда успешни млади хора.</p><div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
   <div><h4>Академията</h4><ul>${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
   <div><h4>Локации</h4><ul><li>${C.sofia}</li><li>${C.elin}</li></ul></div>
   <div><h4>Свържете се с нас</h4><ul>
