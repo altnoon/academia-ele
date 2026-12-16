@@ -102,7 +102,7 @@ if(f){
    <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>
    <li><small>Имейл</small><a href="mailto:${C.email}">${C.email}</a></li></ul></div>
   </div>
-  <div class="ft-base"><span>© ${new Date().getFullYear()} Academia ELE. Всички права запазени.</span><span>Подготовка за международните изпити на Cambridge</span></div></div>`;
+  <div class="ft-base"><span>© ${new Date().getFullYear()} Academia ELE. Всички права запазени.</span><span>Подготовка за международните изпити на Cambridge</span><span class="ft-by">Built with 🫀 by <a href="https://alternoon.com" target="_blank" rel="noopener">alternoon</a></span></div></div>`;
 }
 
 /* quick contact bar on phones + back to top */
