@@ -209,3 +209,5 @@ html body .site-footer{padding-top:clamp(40px,4.4vw,64px)}
 /* agency credit */
 .ft-base .ft-by{display:inline!important}.ft-by a{color:inherit;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}.ft-by a:hover{color:#fff}
 .ft-base{justify-content:flex-start;gap:6px 28px}.ft-base span:nth-child(2){display:none}
+.ft-base{justify-content:center;text-align:center}
+@media(max-width:760px){.ft-base{align-items:center}}
