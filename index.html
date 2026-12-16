@@ -933,6 +933,13 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
 .tgrid>*{flex:0 0 72%;scroll-snap-align:start}
 .tests .lede{font-size:16px}
 }
+/* section rhythm (Des, 2026-12-16): no two neighbours share a background */
+:root{--alt:light-dark(#f3efe6,#111f38)}
+html body #programi,html body .who,html body .gallery,html body .faq{background:var(--alt)!important}
+html body #za-nas,html body .founder,html body #lokacii,html body .reviews,html body .how{background:var(--paper)!important}
+html body .tests{background:#183157}
+html body .site-footer{background-color:#0b1d38}
+html.site-light body .tests,html.site-light body .site-footer{background:revert-layer}
 /* tighter vertical rhythm (Des, 2026-12-16): less scrolling, especially on phones */
 html body .band{padding-block:clamp(56px,6.4vw,96px)}
 html body .head,html body .diff-head{margin-bottom:clamp(28px,3.4vw,44px)}
