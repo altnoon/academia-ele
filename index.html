@@ -789,6 +789,26 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 :root[data-theme=dark] .how-cta .btn{background:var(--gold-soft);color:#10284a}
 @media(min-width:761px) and (max-width:1060px){.how li:nth-child(2n)::before{width:100%;margin-right:0;background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}}
 @media(max-width:760px){.how-cta{display:none}}
+/* how we start v4: alive on scroll (Des, 2026-12-16) - gold line fills as you scroll, steps light up in turn, photos unveil with soft parallax */
+@media(min-width:761px){
+.how li::before{background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)) 1px no-repeat,linear-gradient(var(--line),var(--line)) 48px 50%/100% 1px no-repeat;transition:color .5s}
+.how li:last-child::before{background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)*.6) 1px no-repeat,linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}
+.how li.on::before,.how li:hover::before{color:#10284a;background:radial-gradient(circle at 24px 50%,var(--gold-soft) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)) 1px no-repeat,linear-gradient(var(--line),var(--line)) 48px 50%/100% 1px no-repeat}
+.how li.on:last-child::before,.how li:last-child:hover::before{background:radial-gradient(circle at 24px 50%,var(--gold-soft) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)*.6) 1px no-repeat,linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}
+}
+@media(min-width:761px) and (max-width:1060px){.how li:nth-child(2n)::before,.how li.on:nth-child(2n)::before{width:100%;margin-right:0}}
+.how-js li figure{clip-path:inset(9% 9% 9% 9%);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
+.how-js li.on figure{clip-path:inset(0 0 0 0)}
+.how-js li figure img,.how-js li:hover figure img{transform:translateY(calc(var(--py,0)*1px)) scale(calc(1.12 + var(--z,0)));filter:saturate(.35) brightness(.94);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
+.how-js li:hover figure img{--z:.05}
+.how-js li.on figure img{filter:none}
+.how-js li b,.how-js li p{opacity:.28;transform:translateY(12px);transition:opacity .8s .2s,transform .9s .2s cubic-bezier(.2,.7,.2,1)}
+.how-js li p{transition-delay:.32s}
+.how-js li.on b,.how-js li.on p{opacity:1;transform:none}
+.how-js li.on::before{animation:hpulse 1s cubic-bezier(.2,.7,.2,1)}
+@keyframes hpulse{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.how-js li figure,.how-js li figure img,.how-js li b,.how-js li p{transition:none;animation:none}}
+
 /* chat launcher: stronger gold ring around the avatar (Des, 2026-12-05) */
 .bot-fab{border:2px solid var(--gold-soft);box-shadow:0 14px 40px -12px rgba(7,13,24,.55),0 0 0 4px rgba(214,180,117,.25)}
 .bot-fab .av{border:2px solid var(--gold-soft)}
@@ -1537,6 +1557,18 @@ addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Ели
   if(b.dataset.k!=null){lock=true;const ok=+b.dataset.k===Q[i][2];if(ok)score++;b.classList.add(ok?'ok':'no');if(!ok)box.querySelector('[data-k="'+Q[i][2]+'"]').classList.add('ok');
    setTimeout(()=>{lock=false;i++;i<Q.length?ask():done()},RM?250:650)}});
 })();
+
+/* how we start: scroll-driven timeline (Des, 2026-12-16) */
+(()=>{const sec=document.querySelector('.how'),ol=sec&&sec.querySelector('ol');if(!ol||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const li=[...ol.children],wide=matchMedia('(min-width:761px)');sec.classList.add('how-js');let raf=0;
+ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const tick=()=>{raf=0;const vh=innerHeight;
+  if(wide.matches){const r=ol.getBoundingClientRect(),p=cl((vh*.82-r.top)/(vh*.62),0,1),n=li.length;
+   li.forEach((e,i)=>{e.style.setProperty('--f',cl(p*n-i,0,1).toFixed(3));e.classList.toggle('on',p>0&&p*n>=i);
+    const f=e.querySelector('figure').getBoundingClientRect();e.style.setProperty('--py',cl(((f.top+f.height/2)-vh/2)/vh*-34,-16,16).toFixed(1))})}
+  else li.forEach(e=>{const r=e.getBoundingClientRect();e.style.setProperty('--py',0);e.style.setProperty('--f',1);if(r.top<vh*.85&&r.bottom>0&&r.left<innerWidth*.8&&r.right>innerWidth*.2)e.classList.add('on')})};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);ol.addEventListener('scroll',req,{passive:true});tick()})();
 </script>
 
 </html>
