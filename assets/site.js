@@ -23,7 +23,7 @@ const IC={
   ig:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>',
   up:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
 };
-const brand=`<a class="brand" href="index.html" aria-label="Academia ELE, начало"><img src="assets/globe.png" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Академия за чужди езици</small></span></a>`;
+const brand=`<a class="brand" href="index.html" aria-label="Academia ELE, начало"><img src="assets/globe.png" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Английски и испански за деца</small></span></a>`;
 const LOCSW=`<div class="locsw" role="group" aria-label="Изберете локация"><button type="button" data-loc="sofia">София</button><button type="button" data-loc="ep">Елин Пелин</button></div>`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -92,7 +92,7 @@ const f=document.getElementById('site-footer');
 if(f){
   f.className='site-footer';
   f.innerHTML=`<div class="wrap"><div class="ft">
-  <div>${brand}<p>Различното място. Академия за чужди езици в София и Елин Пелин, която от 2012 г. вдъхновява и изгражда успешни млади хора.</p><div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
+  <div>${brand}<p>Различното място. Английски и испански за деца и ученици в София и Елин Пелин, която от 2012 г. вдъхновява и изгражда успешни млади хора.</p><div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
   <div><h4>Академията</h4><ul>${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
   <div><h4>Локации</h4><ul><li>${C.sofia}</li><li>${C.elin}</li></ul></div>
   <div><h4>Свържете се с нас</h4><ul>
