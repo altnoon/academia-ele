@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="bg">
+<html lang="bg" data-theme="light">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Академия ЕЛЕ · Английски и испански за деца</title>
 <meta name="description" content="Академия ЕЛЕ: английски и испански за деца и ученици в София и Елин Пелин. Грижа за най-малките, подготовка за сертификатите на Cambridge, лятна практика.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link rel="icon" type="image/png" href="assets/globe.png">
 <meta name="theme-color" content="#10284a">
@@ -937,9 +937,30 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
 :root{--alt:light-dark(#f3efe6,#111f38)}
 html body #programi,html body .who,html body .gallery,html body .faq{background:var(--alt)!important}
 html body #za-nas,html body .founder,html body #lokacii,html body .reviews,html body .how{background:var(--paper)!important}
-html body .tests{background:#183157}
 html body .site-footer{background-color:#0b1d38}
 html.site-light body .tests,html.site-light body .site-footer{background:revert-layer}
+/* lighter page (Des, 2026-12-16): less text, fewer accents */
+h2 em{font:inherit;font-style:normal;letter-spacing:inherit;color:inherit!important}
+#h-camb em,#h-cta em{font:italic 400 1.06em/1 var(--serif);color:var(--gold)!important}
+.col-ph::before,.camb .photo::before{display:none}
+.founder .body p+p,.prog ul,.reviews .lede,.how .lede{display:none}
+.gallery .head{display:none}
+html body .gallery{padding-top:0}
+html body #lokacii{padding-bottom:clamp(20px,2.4vw,32px)}
+html body #lokacii,html body .gallery{background:var(--alt)!important}
+/* always light + softer palette (Des, 2026-12-16): sand, mist and paper, navy only for Cambridge, contact and footer */
+:root{--mist:#e9eef4}
+html body .tests{background:var(--mist);color:var(--ink)}
+.tests .kicker{color:var(--gold)}
+.tests h2{color:var(--ink)}
+.tests .lede{color:var(--muted)}
+.tcard{background:#fff;border-color:rgba(16,40,74,.1);border-top-color:var(--gold-soft);color:var(--ink)}
+.tcard:hover{background:#fff;box-shadow:0 18px 36px -24px rgba(16,40,74,.35)}
+.tcard small{color:var(--gold)}.tcard b{color:var(--ink)}.tc-p{color:var(--muted)}.tc-f i{color:#6b7181}.tc-go{color:var(--gold)}
+.tc-feat{background:var(--navy);border-color:var(--navy);border-top-color:var(--gold-soft)}
+.tc-feat small{color:var(--gold-soft)}.tc-feat b{color:#fff}.tc-feat .tc-p{color:#d6d1c6}.tc-feat .tc-f i{color:#b9bdc6}.tc-feat .tc-go{color:var(--gold-soft)}
+.tc-feat:hover{background:var(--navy2)}
+html body .faq{background:var(--mist)!important}
 /* tighter vertical rhythm (Des, 2026-12-16): less scrolling, especially on phones */
 html body .band{padding-block:clamp(56px,6.4vw,96px)}
 html body .head,html body .diff-head{margin-bottom:clamp(28px,3.4vw,44px)}
@@ -985,7 +1006,7 @@ form#lead .fld{margin-bottom:14px}
   <div class="hero-in">
     <p class="badge"><i aria-hidden="true"></i>Записванията за 2026/27 са отворени <b>· старт 15 септември</b></p>
     <h1 id="h-hero">Различното място за <em>английски и испански</em></h1>
-    <p class="sub">Английски и испански за деца и ученици, с подготовка за сертификатите на Cambridge. Грижим се за най-малките и развиваме уменията им стъпка по стъпка, в спокойна и вдъхновяваща среда. В София и Елин Пелин.</p>
+    <p class="sub">Английски и испански за деца и ученици, с грижа за най-малките и подготовка за сертификатите на Cambridge. В София и Елин Пелин.</p>
     <div class="acts">
       <a class="btn btn-gold arrow" href="#kontakti">Запази безплатна консултация</a>
       <a class="btn btn-line" href="#programi">Разгледай програмите</a>
@@ -1029,7 +1050,7 @@ form#lead .fld{margin-bottom:14px}
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Програми</p><h2 id="h-prog">Запазете място за <em>новата учебна година</em></h2></div>
-      <p class="lede">Авторски програми, които развиват функционална грамотност, логическо мислене и обща култура. Всички занятия се провеждат на английски или испански, а новите ученици се приемат през цялата година.</p>
+      <p class="lede">Авторски програми на английски и испански. Приемаме нови ученици през цялата година.</p>
     </div>
     <div class="progs rv">
       <a class="prog" href="#kontakti" data-prog="Годишна езикова програма">
@@ -1063,7 +1084,7 @@ form#lead .fld{margin-bottom:14px}
       <p class="kicker">Езици и международни сертификати</p>
       <h2 id="h-camb">Два езика, ясен път <em>до сертификата</em></h2>
     </div>
-    <p class="lede">Вече 14 години водим децата от първите думи до изпитите на Cambridge. В нашето семейство няма ученик, който да не е успял да защити знанията си на международния подиум.</p>
+    <p class="lede">Вече 14 години водим децата от първите думи до изпитите на Cambridge.</p>
   </div>
 
   <div class="wrap camb-lp" id="ezici">
@@ -1073,10 +1094,10 @@ form#lead .fld{margin-bottom:14px}
         <button type="button" role="tab" id="lt-es" aria-controls="lp-es" aria-selected="false" tabindex="-1"><i>ES</i>Испански</button>
       </div>
       <div class="lp-panel" role="tabpanel" id="lp-en" aria-labelledby="lt-en" data-lang="Английски">
-        <div class="lp-steps"><p class="lp-how">Четири стъпала, които детето изкачва според възрастта и темпото си. Всяко завършва с изпит на Cambridge и международен сертификат.</p><ol class="lp-path"><li><small class="lp-age">4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Първи думи</b><p>Разбира кратки указания, назовава цветове, числа и предмети, казва прости изречения.</p><span class="lp-cert"><i>Сертификат</i>Pre A1 Starters, A1 Movers</span></li><li><small class="lp-age">8–11 г. · 3.–5. клас</small><em>A2</em><b>Уверено общуване</b><p>Разказва за себе си и семейството, чете кратки текстове, пише бележки и писма.</p><span class="lp-cert"><i>Сертификат</i>A2 Flyers, A2 Key</span></li><li><small class="lp-age">11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Самостоятелност</b><p>Обяснява мнението си, спори с аргументи, чете книги и гледа филми на английски.</p><span class="lp-cert"><i>Сертификат</i>B1 Preliminary, B2 First</span></li><li><small class="lp-age">15+ г. · гимназия</small><em>C1 – C2</em><b>Свобода</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p><span class="lp-cert"><i>Сертификат</i>C1 Advanced, C2 Proficiency</span></li></ol><div class="lp-foot"><p>Нивото, от което започва детето, определяме заедно на безплатна консултация.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Запази консултация за английски </a></div></div>
+        <div class="lp-steps"><ol class="lp-path"><li><small class="lp-age">4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Първи думи</b><p>Разбира кратки указания, назовава цветове, числа и предмети, казва прости изречения.</p><span class="lp-cert"><i>Сертификат</i>Pre A1 Starters, A1 Movers</span></li><li><small class="lp-age">8–11 г. · 3.–5. клас</small><em>A2</em><b>Уверено общуване</b><p>Разказва за себе си и семейството, чете кратки текстове, пише бележки и писма.</p><span class="lp-cert"><i>Сертификат</i>A2 Flyers, A2 Key</span></li><li><small class="lp-age">11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Самостоятелност</b><p>Обяснява мнението си, спори с аргументи, чете книги и гледа филми на английски.</p><span class="lp-cert"><i>Сертификат</i>B1 Preliminary, B2 First</span></li><li><small class="lp-age">15+ г. · гимназия</small><em>C1 – C2</em><b>Свобода</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p><span class="lp-cert"><i>Сертификат</i>C1 Advanced, C2 Proficiency</span></li></ol><div class="lp-foot"><p>Нивото, от което започва детето, определяме заедно на безплатна консултация.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Запази консултация за английски </a></div></div>
       </div>
       <div class="lp-panel" role="tabpanel" id="lp-es" aria-labelledby="lt-es" data-lang="Испански" hidden>
-        <div class="lp-steps"><p class="lp-how">Испанският често е втори език, затова децата започват малко по-късно. Всяко от четирите стъпала завършва с международен сертификат.</p><ol class="lp-path"><li><small class="lp-age">6–10 г.</small><em>A1</em><b>Първи думи</b><p>Поздравява и се представя, знае числа, цветове и ежедневни думи.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A1 escolar</span></span></li><li><small class="lp-age">10–13 г.</small><em>A2</em><b>Уверено общуване</b><p>Говори за училище, семейство и хобита, разбира кратки разговори.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A2/B1 escolar</span></span></li><li><small class="lp-age">13–16 г.</small><em>B1 – B2</em><b>Самостоятелност</b><p>Изразява мнение, чете и пише по-дълги текстове.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE B1, B2</span></span></li><li><small class="lp-age">16+ г.</small><em>C1 – C2</em><b>Свобода</b><p>Общува свободно, учи и работи на испански.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE C1, C2</span></span></li></ol><div class="lp-foot"><p>Нивото, от което започва детето, определяме заедно на безплатна консултация.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Запази консултация за испански </a></div></div>
+        <div class="lp-steps"><ol class="lp-path"><li><small class="lp-age">6–10 г.</small><em>A1</em><b>Първи думи</b><p>Поздравява и се представя, знае числа, цветове и ежедневни думи.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A1 escolar</span></span></li><li><small class="lp-age">10–13 г.</small><em>A2</em><b>Уверено общуване</b><p>Говори за училище, семейство и хобита, разбира кратки разговори.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE A2/B1 escolar</span></span></li><li><small class="lp-age">13–16 г.</small><em>B1 – B2</em><b>Самостоятелност</b><p>Изразява мнение, чете и пише по-дълги текстове.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE B1, B2</span></span></li><li><small class="lp-age">16+ г.</small><em>C1 – C2</em><b>Свобода</b><p>Общува свободно, учи и работи на испански.</p><span class="lp-cert"><i>Сертификат</i><span class="ph">DELE C1, C2</span></span></li></ol><div class="lp-foot"><p>Нивото, от което започва детето, определяме заедно на безплатна консултация.</p><a class="btn btn-gold arrow lp-go" href="#kontakti">Запази консултация за испански </a></div></div>
       </div>
     </div>
   </div>
@@ -1094,7 +1115,7 @@ form#lead .fld{margin-bottom:14px}
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Безплатни тестове</p><h2 id="h-tests">Шест теста, <em>резултат за минути</em></h2></div>
-      <div><p class="lede">Изберете тест и асистентът ще ви води въпрос по въпрос, направо в чата. Без регистрация, резултатът е веднага.</p></div>
+      <div><p class="lede">Изберете тест и асистентът ще ви води въпрос по въпрос. Без регистрация.</p></div>
     </div>
     <div class="tgrid rv">
       <button type="button" class="tcard tc-feat" data-test="level"><small>Ученици 11+ и възрастни</small><b>Ниво по английски</b><span class="tc-p">Граматика и лексика, нивото ви по CEFR.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>8 въпроса · 3 мин.</i></span></button>
@@ -1122,7 +1143,8 @@ form#lead .fld{margin-bottom:14px}
   </div>
 </section>
 
-<section class="band who" aria-labelledby="h-who">
+<!-- Hidden (Des, 2026-12-16, lighter page): overlaps with Програми; remove "hidden" to bring back -->
+<section hidden class="band who" aria-labelledby="h-who">
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">За кого</p><h2 id="h-who">Растем заедно <em>от първите думи</em></h2></div>
@@ -1175,7 +1197,7 @@ form#lead .fld{margin-bottom:14px}
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Пространства</p><h2 id="h-places">Две места, всяко <em>със свой характер</em></h2></div>
-      <p class="lede">Създадохме пространства, които предразполагат децата, мотивират ги да учат и да постигат академични успехи.</p>
+      <p class="lede">Две места в София и Елин Пелин, създадени да предразполагат децата.</p>
     </div>
     <div class="grid">
       <article class="place">
@@ -1270,7 +1292,7 @@ form#lead .fld{margin-bottom:14px}
     <div>
       <p class="kicker">Стани част от Различното място</p>
       <h2 id="h-cta">Запазете час за <em>безплатна консултация</em></h2>
-      <p class="lede">Разкажете ни за детето си. Ще ви поканим на среща, ще се запознаем и заедно ще изберем най-подходящата група.</p>
+      <p class="lede">Разкажете ни за детето си и заедно ще изберем най-подходящата група.</p>
       <dl>
         <dt>Администрация</dt><dd><a href="tel:+359897090575">0897 09 05 75</a></dd>
         <dt>Директор</dt><dd><a href="tel:+359879596969">0879 59 69 69</a></dd>
