@@ -1,18 +1,26 @@
 <!doctype html>
-<html lang="bg">
+<html lang="bg" data-theme="dark">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Академия ЕЛЕ · Различното място за чужди езици</title>
-<meta name="description" content="Академия ЕЛЕ: академия за чужди езици в София и Елин Пелин. Програми за деца и ученици, подготовка за международните изпити на Cambridge, лятна практика.">
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+gtag('js',new Date());gtag('config','G-ZR5FE5YLG3');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR5FE5YLG3"></script>
+<script src="assets/consent.js?v=2" defer></script>
+<title>Академия ЕЛЕ · Английски и испански за деца</title>
+<meta name="description" content="Академия ЕЛЕ: английски и испански за деца и ученици в София и Елин Пелин. Грижа за най-малките, подготовка за сертификатите на Cambridge, лятна практика.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap&subset=cyrillic" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
 <link rel="icon" type="image/png" href="assets/globe.png">
 <meta name="theme-color" content="#10284a">
-<meta property="og:title" content="Академия ЕЛЕ · Различното място за чужди езици">
-<meta property="og:description" content="Академия за чужди езици в София и Елин Пелин. Подготовка за Cambridge, малки групи, безплатна консултация.">
-<meta property="og:image" content="assets/hero.webp">
+<meta property="og:title" content="Академия ЕЛЕ · Английски и испански за деца">
+<meta property="og:description" content="Английски и испански за деца и ученици в София и Елин Пелин. Подготовка за Cambridge, малки групи, безплатна консултация.">
+<meta property="og:image" content="https://academiaele.eu/assets/hero.webp">
+<link rel="canonical" href="https://academiaele.eu/">
 <style>
 /* home page only; the shared look and the design plan live in assets/site.css */
 /* v2.0: enrolment badge, proof band, course finder, teachers, Cambridge ladder, how we start, quotes by the form */
@@ -137,10 +145,10 @@
 .figs{border-block:1px solid var(--line)}
 .figs .wrap{padding-left:var(--gutL);padding-right:var(--gutR);max-width:calc(1280px + 10vw)}
 .figs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fig{padding:44px 28px;border-left:1px solid var(--line)}
+.fig{padding:22px 24px;border-left:1px solid var(--line)}
 .fig:first-child{border-left:0;padding-left:0}
-.fig b{display:block;font:300 clamp(34px,3.6vw,54px)/1.05 var(--sans);letter-spacing:-.03em;color:var(--ink);overflow-wrap:anywhere}
-.fig span{display:block;margin-top:10px;font-size:15px;color:var(--muted);max-width:18em}
+.fig b{display:block;font:italic 400 clamp(22px,1.9vw,28px)/1.15 var(--serif);letter-spacing:0;color:var(--ink);overflow-wrap:anywhere}
+.fig span{display:block;margin-top:4px;font-size:13px;letter-spacing:.02em;color:var(--muted);max-width:20em}
 
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 80px;align-items:end;margin-bottom:56px}
 .progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
@@ -258,6 +266,10 @@ input[aria-invalid=true]{border-bottom-color:#a23b28!important}
 .done svg{color:#9a7a43}
 .done p{color:#455066}
 .done:focus{outline:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-fail{margin:4px 0 12px;font-size:14px;color:#a23b28}
+.f-fail a{color:inherit;font-weight:600}
+form#lead button[aria-busy=true]{opacity:.6;pointer-events:none}
 form label{display:grid;gap:6px;font-size:14px;color:#4b5263;font-weight:400}
 form input,form select{font:400 16px var(--sans);padding:13px 0;border:0;border-bottom:1px solid #c9bfae;border-radius:0;background:transparent;color:#10284a;width:100%}
 form input:focus,form select:focus{outline:none;border-bottom-color:#10284a}
@@ -301,7 +313,7 @@ form small{font-size:13px;color:#6a6f7c}
 }
 @media(max-width:760px){
 .figs .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
-.fig{padding:28px 16px}.fig:nth-child(odd){border-left:0;padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}
+.fig{padding:16px 14px}.fig:nth-child(odd){border-left:0;padding-left:0}.fig:nth-child(n+3){border-top:1px solid var(--line)}
 .progs,.places .grid,.reviews .grid{grid-template-columns:1fr}
 .cards{gap:10px}.card div{padding:14px 14px 16px}.card h3{font-size:17px}
 .cols{grid-template-columns:1fr;gap:56px}.col{display:flex}.col-ph{margin:0 0 24px}
@@ -789,6 +801,63 @@ html.site-light .camb-partner img{filter:brightness(0);opacity:.75}html.site-lig
 :root[data-theme=dark] .how-cta .btn{background:var(--gold-soft);color:#10284a}
 @media(min-width:761px) and (max-width:1060px){.how li:nth-child(2n)::before{width:100%;margin-right:0;background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}}
 @media(max-width:760px){.how-cta{display:none}}
+/* language path v2: explained for parents (Des, 2026-12-16) */
+.lp-panel{grid-template-columns:1fr;gap:clamp(28px,3.4vw,44px)}
+@media(min-width:1061px){.lp-meta{display:grid;grid-template-columns:auto 1fr auto;gap:0 clamp(32px,4vw,64px);align-items:center}.lp-meta dl{margin:0;display:flex;gap:clamp(28px,3vw,48px)}.lp-meta .lp-go{margin:0}.lp-word{font-size:clamp(56px,5.6vw,80px)}}
+.lp-how{margin:0 0 clamp(18px,2vw,26px);max-width:60em;font-size:15.5px;line-height:1.6;color:var(--muted)}
+.lp-how b{font-weight:500;color:var(--ink)}
+.lp-path{align-items:end}
+.lp-path li{justify-content:flex-start;gap:0;padding:18px 20px 20px;min-height:calc(262px + var(--k)*30px)}
+.lp-path .lp-age{margin-bottom:auto;padding-bottom:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lp-path em{font-size:24px}
+.lp-path b{margin:6px 0 0}
+.lp-path p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
+.lp-path .lp-cert{display:block;margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);font-size:14.5px;color:var(--ink)}
+.lp-cert i{display:block;font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+@media(max-width:1060px){.lp-path li{min-height:calc(290px + var(--k)*24px)}}
+@media(max-width:760px){.lp-path li{flex:0 0 76%;min-height:0;padding:16px}.lp-path{align-items:stretch}.lp-how{font-size:14.5px}}
+.lp-how{font-size:16.5px;color:var(--ink);max-width:46em}
+.lp-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:clamp(20px,2.4vw,32px)}
+.lp-foot p{margin:0;font-size:15.5px;color:var(--muted)}
+@media(max-width:760px){.lp-how{display:block;font-size:15px}.lp-foot .btn{width:100%;justify-content:center}}
+/* languages path merged into the Cambridge section (Des, 2026-12-16) */
+.camb .lp{--ink:#efe9dd;--muted:#c5c9d1;--gold:#d6b475;--line:rgba(214,180,117,.22);--paper:#10284a}
+html.site-light .camb .lp{--ink:#10284a;--muted:#4c566a;--gold:#85662c;--line:rgba(133,102,44,.22);--paper:#fff}
+.camb .wrap.camb-lp{display:block;margin-top:clamp(32px,4vw,52px)}
+.camb ol.lp-path{margin:0;counter-reset:none}
+.camb .lp-path li{display:flex;grid-template-columns:none;gap:0;padding:18px 20px 20px;border-top:2px solid var(--gold);counter-increment:none}
+.camb .lp-path li::before{content:none}
+.camb .lp-path li b{color:var(--ink);font-weight:400}
+.camb .lp-path li span{color:var(--ink);font-size:14.5px}
+.camb .lp-path li .lp-cert i{color:var(--gold)}
+.camb .lp-how{color:var(--ink)}
+.camb .lp-foot .btn{flex:none;background:var(--gold-soft);color:#10284a}
+html.site-light .camb .lp-foot .btn{background:#10284a;color:#fff}
+.camb .lp-path li{flex-direction:column;align-items:stretch}
+.camb .lp-path li em{display:block}
+.camb .lp-path .lp-age{display:block;padding-bottom:14px;line-height:1.5}
+.camb2 .wrap.camb-how{margin-top:clamp(28px,3.4vw,44px)}
+@media(max-width:760px){.camb .lp-path li{display:flex;flex:0 0 76%;padding:16px;min-height:0}}
+/* how we start v4: alive on scroll (Des, 2026-12-16) - gold line fills as you scroll, steps light up in turn, photos unveil with soft parallax */
+@media(min-width:761px){
+.how li::before{background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)) 1px no-repeat,linear-gradient(var(--line),var(--line)) 48px 50%/100% 1px no-repeat;transition:color .5s}
+.how li:last-child::before{background:radial-gradient(circle at 24px 50%,var(--paper) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)*.6) 1px no-repeat,linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}
+.how li.on::before,.how li:hover::before{color:#10284a;background:radial-gradient(circle at 24px 50%,var(--gold-soft) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)) 1px no-repeat,linear-gradient(var(--line),var(--line)) 48px 50%/100% 1px no-repeat}
+.how li.on:last-child::before,.how li:last-child:hover::before{background:radial-gradient(circle at 24px 50%,var(--gold-soft) 22.5px,var(--gold) 23px 24px,transparent 24.5px),linear-gradient(var(--gold),var(--gold)) 48px 50%/calc((100% - 48px)*var(--f,1)*.6) 1px no-repeat,linear-gradient(90deg,var(--line),transparent) 48px 50%/calc(100% - 48px) 1px no-repeat}
+}
+@media(min-width:761px) and (max-width:1060px){.how li:nth-child(2n)::before,.how li.on:nth-child(2n)::before{width:100%;margin-right:0}}
+.how-js li figure{clip-path:inset(9% 9% 9% 9% round var(--r-l,0px));transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
+.how-js li.on figure{clip-path:inset(0 0 0 0 round var(--r-l,0px))}
+.how-js li figure img,.how-js li:hover figure img{transform:translateY(calc(var(--py,0)*1px)) scale(calc(1.12 + var(--z,0)));filter:saturate(.35) brightness(.94);transition:transform .7s cubic-bezier(.2,.7,.2,1),filter 1.2s ease}
+.how-js li:hover figure img{--z:.05}
+.how-js li.on figure img{filter:none}
+.how-js li b,.how-js li p{opacity:.28;transform:translateY(12px);transition:opacity .8s .2s,transform .9s .2s cubic-bezier(.2,.7,.2,1)}
+.how-js li p{transition-delay:.32s}
+.how-js li.on b,.how-js li.on p{opacity:1;transform:none}
+.how-js li.on::before{animation:hpulse 1s cubic-bezier(.2,.7,.2,1)}
+@keyframes hpulse{0%{transform:scale(.92)}55%{transform:scale(1.03)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.how-js li figure,.how-js li figure img,.how-js li b,.how-js li p{transition:none;animation:none}}
+
 /* chat launcher: stronger gold ring around the avatar (Des, 2026-12-05) */
 .bot-fab{border:2px solid var(--gold-soft);box-shadow:0 14px 40px -12px rgba(7,13,24,.55),0 0 0 4px rgba(214,180,117,.25)}
 .bot-fab .av{border:2px solid var(--gold-soft)}
@@ -876,6 +945,175 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
 .tgrid>*{flex:0 0 72%;scroll-snap-align:start}
 .tests .lede{font-size:16px}
 }
+/* section rhythm (Des, 2026-12-16): no two neighbours share a background */
+:root{--alt:light-dark(#f3efe6,#111f38)}
+html body #programi,html body .who,html body .gallery,html body .faq{background:var(--alt)!important}
+html body #za-nas,html body .founder,html body #lokacii,html body .reviews,html body .how{background:var(--paper)!important}
+html body .site-footer{background-color:#0b1d38}
+html.site-light body .tests,html.site-light body .site-footer{background:revert-layer}
+/* lighter page (Des, 2026-12-16): less text, fewer accents */
+h2 em{font:inherit;font-style:normal;letter-spacing:inherit;color:inherit!important}
+#h-camb em,#h-cta em{font:italic 400 1.06em/1 var(--serif);color:var(--gold)!important}
+.col-ph::before,.camb .photo::before{display:none}
+.founder .body p+p,.prog ul,.reviews .lede,.how .lede{display:none}
+.gallery .head{display:none}
+html body .gallery{padding-top:0}
+html body #lokacii{padding-bottom:clamp(20px,2.4vw,32px)}
+html body #lokacii,html body .gallery{background:var(--alt)!important}
+/* always light + softer palette (Des, 2026-12-16): sand, mist and paper, navy only for Cambridge, contact and footer */
+:root{--mist:#e9eef4}
+html body .tests{background:var(--mist);color:var(--ink)}
+.tests .kicker{color:var(--gold)}
+.tests h2{color:var(--ink)}
+.tests .lede{color:var(--muted)}
+.tcard{background:#fff;border-color:rgba(16,40,74,.1);border-top-color:var(--gold-soft);color:var(--ink)}
+.tcard:hover{background:#fff;box-shadow:0 18px 36px -24px rgba(16,40,74,.35)}
+.tcard small{color:var(--gold)}.tcard b{color:var(--ink)}.tc-p{color:var(--muted)}.tc-f i{color:#6b7181}.tc-go{color:var(--gold)}
+.tc-feat{background:var(--navy);border-color:var(--navy);border-top-color:var(--gold-soft)}
+.tc-feat small{color:var(--gold-soft)}.tc-feat b{color:#fff}.tc-feat .tc-p{color:#d6d1c6}.tc-feat .tc-f i{color:#b9bdc6}.tc-feat .tc-go{color:var(--gold-soft)}
+.tc-feat:hover{background:var(--navy2)}
+html body .faq{background:var(--mist)!important}
+/* tests section hidden on phones (Des, 2026-12-16); the floating "Безплатен тест" button still opens the chooser */
+@media(max-width:760px){html body .tests{display:none}}
+/* tighter vertical rhythm (Des, 2026-12-16): less scrolling, especially on phones */
+html body .band{padding-block:clamp(56px,6.4vw,96px)}
+html body .head,html body .diff-head{margin-bottom:clamp(28px,3.4vw,44px)}
+@media(min-width:761px){
+html body .site-footer{padding-top:clamp(48px,5vw,72px)}
+.ft-top{padding-bottom:clamp(36px,4vw,52px)}.ft-top::before{height:36px;margin-bottom:22px}
+.ft-say{font-size:clamp(32px,4vw,56px)}.ft-sub{margin-top:14px}.ft-cta{margin-top:22px}
+.ft{padding-top:32px}.ft>div:nth-child(2){padding-top:18px}.ft-base{margin-top:18px;padding-top:18px}
+.place{min-height:500px}
+.gal{grid-template-rows:240px 240px}
+.prog figure{aspect-ratio:2/1}
+.col-ph{aspect-ratio:16/9}
+}
+@media(max-width:760px){
+html body .band{padding-block:40px}
+html body .head,html body .diff-head{margin-bottom:20px;gap:10px}
+.who .lede,.places .lede,.gallery .lede,.reviews .lede,#programi .lede,.cta .lede{display:none}
+.diff .mission{font-size:17px;line-height:1.4}
+.prog figure{aspect-ratio:2/1}.prog ul{display:none}
+.founder .photo img{aspect-ratio:16/10}
+.founder .body p+p{display:none}
+.place img{aspect-ratio:16/9}.place p{display:none}
+.col-ph{aspect-ratio:16/9;margin-bottom:18px}
+.camb .lede{display:none}
+.cols{gap:28px}
+.gal img,.gal figure{max-height:240px}
+.cta dl{display:none}.cta .trust{margin-top:18px}.cta .qcard{display:none}
+form#lead .two{grid-template-columns:1fr 1fr;gap:12px}
+form#lead .two:first-of-type{grid-template-columns:1fr}
+form#lead .f-sub{display:none}
+form#lead .fld{margin-bottom:14px}
+.ft-top{padding-bottom:22px}.ft-top::before{display:none}
+}
+/* Cambridge section light (Des, 2026-12-16) */
+html body .camb{background:var(--paper);color:var(--ink)}
+.camb .kicker,.camb li::before,#h-camb em{color:var(--gold)!important}
+.camb h2{color:var(--ink)}
+.camb .lede,.camb li span{color:var(--muted)}
+.camb li b{color:var(--ink)}
+.camb li{border-top-color:rgba(133,102,44,.25)}
+.camb-partner{border-bottom-color:rgba(133,102,44,.22)}
+.camb-partner img{filter:brightness(0);opacity:.75}
+.camb-partner span{color:#455066;border-left-color:rgba(133,102,44,.3)}
+.camb-partner b{color:#85662c}
+.camb .lp{--ink:#10284a;--muted:#4c566a;--gold:#85662c;--line:rgba(133,102,44,.22);--paper:#fff}
+.camb .lp-path li{box-shadow:0 1px 0 rgba(16,40,74,.06),0 18px 40px -30px rgba(16,40,74,.35)}
+.camb .lp-path li span{color:var(--muted)}
+.camb .lp-foot .btn{background:#10284a;color:#fff}
+@media(max-width:760px){.camb ol:not(.steps)>li{border-color:rgba(133,102,44,.25);border-top-color:#85662c;background:#fff}}
+/* Google rating under the hero buttons (Des, 2026-12-16) */
+.h-rate{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 12px;margin:26px 0 0;font-size:15px;letter-spacing:.02em;color:#efe9dd;text-decoration:none}
+.h-rate i{font-style:normal;color:#d6b475;letter-spacing:.18em;font-size:15px}
+.h-rate b{font:italic 500 21px/1 var(--serif);color:#fff}
+.h-rate span{color:#d9d3c6}
+.h-rate:hover span{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.h-rate{margin-top:20px;font-size:14px}}
+/* Cambridge-only section: language tabs off (Des, 2026-12-16) */
+.lp-tabs[hidden]{display:none!important}
+/* Cambridge exam path, option A (Des picked 2026-12-16) */
+.camb .camb-partner{display:none}
+.camb .wrap.camb-path{display:block;margin-top:clamp(36px,5vw,60px)}
+.cpa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.cpa::before{content:"";position:absolute;left:0;right:0;top:44px;height:1px;background:linear-gradient(90deg,rgba(133,102,44,.28),#85662c)}
+.cpa>div{position:relative;padding-right:28px}
+.cpa>div::before{content:"";position:absolute;top:39px;left:0;width:11px;height:11px;border-radius:50%;background:var(--paper);border:1px solid #85662c}
+.cpa>div:last-child::before{background:#85662c}
+.cpa small{display:block;height:44px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cpa em{display:block;font:italic 400 17px var(--serif);color:#85662c;margin-top:26px}
+.cpa b{display:block;font:400 clamp(20px,2vw,26px)/1.2 var(--sans);color:var(--ink);margin:4px 0 8px}
+.cpa p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.cpa-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 32px;margin-top:clamp(28px,4vw,48px)}
+.cpa-foot p{margin:0;font-size:14.5px;color:var(--ink)}
+.cpa-foot p i{font:italic 400 17px var(--serif);color:#85662c;margin:0 6px 0 14px}.cpa-foot p i:first-child{margin-left:0}
+.cpa-foot .btn{background:#10284a;color:#fff}
+@media(max-width:900px){
+.cpa{display:block;border-left:1px solid rgba(133,102,44,.3);margin-left:5px}
+.cpa::before{display:none}
+.cpa>div{padding:0 0 24px 24px}.cpa>div:last-child{padding-bottom:0}
+.cpa>div::before{top:4px;left:-6px}
+.cpa small{height:auto}.cpa em{margin-top:4px}.cpa b{font-size:20px;margin-bottom:4px}
+.cpa-foot p span::after{content:"\A";white-space:pre}.cpa-foot p i{margin-left:0}
+.cpa-foot .btn{width:100%;justify-content:center}
+}
+/* Cambridge back on navy, sections more distinct (Des, 2026-12-16 19:49) */
+html body .camb{background:#10284a;color:#efe9dd}
+.camb h2{color:#fff}
+.camb .kicker,#h-camb em{color:#d6b475!important}
+.camb .kicker::before{background:#d6b475}
+.camb .lede{color:#d6d1c6}
+.cpa::before{background:linear-gradient(90deg,rgba(214,180,117,.3),#d6b475)}
+.cpa>div::before{background:#10284a;border-color:#d6b475}
+.cpa>div:last-child::before{background:#d6b475}
+.cpa small{color:#b9c0cc}
+.cpa em,.cpa-foot p i{color:#d6b475}
+.cpa b{color:#fff}
+.cpa p{color:#c5c9d1}
+.cpa-foot p{color:#efe9dd}
+.cpa-foot .btn{background:#d6b475;color:#10284a}
+@media(max-width:900px){.cpa{border-left-color:rgba(214,180,117,.35)}}
+:root{--alt:#efe9dc;--mist:#e3eaf2}
+/* Cambridge logo back and prominent (Des, 2026-12-16 19:49) */
+.camb .camb-partner{display:flex;margin-bottom:clamp(28px,3.4vw,44px);padding-bottom:clamp(22px,2.6vw,32px);border-bottom-color:rgba(214,180,117,.28)}
+.camb .camb-partner img{height:clamp(44px,4.6vw,64px);filter:none;opacity:1}
+.camb .camb-partner span{color:#d9d3c6;border-left-color:rgba(214,180,117,.4);font-size:15.5px}
+.camb .camb-partner b{color:#d6b475;font-size:12.5px}
+/* whole site dark navy again, sections told apart by tone + gold hairlines (Des, 2026-12-16 19:50) */
+:root{--d0:#081425;--d1:#0c1c34;--d2:#10284a;--d3:#16335c;--alt:var(--d3);--mist:var(--d1)}
+html body{background:var(--d1)}
+html body #za-nas,html body #lokacii,html body .gallery,html body .faq{background:var(--d1)!important}
+html body #programi,html body .founder,html body .how{background:var(--d3)!important}
+html body .tests,html body .reviews{background:var(--d0)!important}
+html body .camb{background:var(--d2)}
+html body .site-footer{background-color:var(--d0)}
+main>section+section{border-top:1px solid rgba(214,180,117,.16)}
+html body .gallery{border-top:0}
+html body .tests{color:var(--ink)}
+.tcard{background:rgba(255,255,255,.04);border-color:rgba(214,180,117,.18);border-top-color:var(--gold-soft);color:var(--ink)}
+.tcard:hover{background:rgba(255,255,255,.07);box-shadow:none}
+.tcard small,.tc-go{color:var(--gold-soft)}.tcard b{color:#fff}.tc-p{color:#c5c9d1}.tc-f i{color:#9aa1ae}
+.tc-feat{background:var(--d3);border-color:rgba(214,180,117,.4)}
+.tc-feat:hover{background:#1b3b69}
+/* Cambridge section header v3: heading left, partner plaque right (Des, 2026-12-16 19:52) */
+.camb2 .wrap.camb-hd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(32px,6vw,96px)}
+.camb2 .camb-hd .lede{margin-top:18px;max-width:44ch}
+.camb-plq{position:relative;padding:clamp(28px,3.4vw,44px) clamp(24px,3vw,40px);text-align:center;border:1px solid rgba(214,180,117,.45);background:linear-gradient(160deg,rgba(214,180,117,.1),rgba(214,180,117,0) 60%)}
+.camb-plq::before{content:"";position:absolute;inset:6px;border:1px solid rgba(214,180,117,.18);pointer-events:none}
+.camb-plq img{width:min(100%,340px);height:auto;display:block;margin:0 auto}
+.camb-plq p{margin:22px 0 0;padding-top:20px;border-top:1px solid rgba(214,180,117,.3)}
+.camb-plq b{display:block;font:500 13px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:#d6b475}
+.camb-plq span{display:block;margin-top:8px;font:italic 400 19px/1.3 var(--serif);color:#efe9dd}
+@media(max-width:900px){.camb2 .wrap.camb-hd{grid-template-columns:1fr;gap:28px}.camb-plq{order:-1;padding:24px 20px}.camb-plq img{width:min(100%,280px)}.camb-plq p{margin-top:16px;padding-top:14px}}
+/* all four path dots identical (Des, 2026-12-16 20:06) */
+.cpa>div:last-child::before{background:#10284a}
+/* small labels in Jost capitals instead of italic Cormorant (Des picked A, 2026-12-17) */
+html body .kicker,html body .tcard small,html body .prog .tag,html body .place small,html body .cta dt,html body .marks>span,html body .gal figcaption,html body .bot-h small,html body .msg.rcard small,html body .ti-in small,html body .ti-t em,html body .msg.b .qprog,html body .brand small{font-family:var(--sans);font-style:normal;font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:12px;line-height:1.4}
+html body .kicker{font-size:12.5px;letter-spacing:.2em}
+html body .tcard small,html body .ti-t em,html body .msg.b .qprog,html body .cta dt{font-size:11px;letter-spacing:.14em}
+html body .brand small{font-size:9.5px;letter-spacing:.14em;margin-top:5px}
+html body .cpa em{font:500 13px/1.3 var(--sans);letter-spacing:.14em}
 </style>
 
 <a class="skip" href="#main">Към съдържанието</a>
@@ -887,12 +1125,13 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   <div class="h-art" aria-hidden="true"><img class="b5" src="assets/cv-ledge.webp" width="2321" height="971" alt="" loading="lazy" decoding="async"><div class="tile t-rate"><b>5,0</b><i>★★★★★</i><small>140 отзива на родители в Google</small></div></div>
   <div class="hero-in">
     <p class="badge"><i aria-hidden="true"></i>Записванията за 2026/27 са отворени <b>· старт 15 септември</b></p>
-    <h1 id="h-hero">Различното място за <em>чужди езици</em></h1>
-    <p class="sub">Академия за чужди езици за деца, ученици и възрастни. Спокойна и вдъхновяваща среда, международни сертификати и общност, която остава за цял живот. В София и Елин Пелин.</p>
+    <h1 id="h-hero">Различното място за <em>английски и испански</em></h1>
+    <p class="sub">Английски и испански за деца и ученици, с грижа за най-малките и подготовка за сертификатите на Cambridge. В София и Елин Пелин.</p>
     <div class="acts">
       <a class="btn btn-gold arrow" href="#kontakti">Запази безплатна консултация</a>
       <a class="btn btn-line" href="#programi">Разгледай програмите</a>
     </div>
+    <a class="h-rate" href="#otzivi" aria-label="Оценка 5,0 от 5 в Google от 140 отзива на родители"><i aria-hidden="true">★★★★★</i><b>5,0</b><span>в Google · 140 отзива на родители</span></a>
     <div class="hctl" role="group" aria-roledescription="carousel" aria-label="Корица">
       <button type="button" class="hprev" aria-label="Предишна корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
       <button type="button" class="hnext" aria-label="Следваща корица"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
@@ -907,7 +1146,8 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   </div>
 </section>
 
-<section class="figs" aria-label="Академия ЕЛЕ в цифри">
+<!-- Hidden (Des, 2026-12-16): redundant with the hero strip, Cambridge and contact; remove "hidden" to bring back -->
+<section hidden class="figs" aria-label="Академия ЕЛЕ в цифри">
   <div class="wrap">
     <div class="fig"><b>от 2012</b><span>вдъхновяваме и изграждаме успешни млади хора</span></div>
     <div class="fig"><b>5,0 ★</b><span>140 отзива на родители в Google</span></div>
@@ -932,7 +1172,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Програми</p><h2 id="h-prog">Запазете място за <em>новата учебна година</em></h2></div>
-      <p class="lede">Авторски програми, които развиват функционална грамотност, логическо мислене и обща култура. Всички занятия се провеждат на чужд език, а новите ученици се приемат през цялата година.</p>
+      <p class="lede">Авторски програми на английски и испански. Приемаме нови ученици през цялата година.</p>
     </div>
     <div class="progs rv">
       <a class="prog" href="#kontakti" data-prog="Годишна езикова програма">
@@ -959,69 +1199,27 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   </div>
 </section>
 
-<section class="band langs" id="ezici" aria-labelledby="h-langs">
-  <div class="wrap">
-    <div class="head rv">
-      <div><p class="kicker">Езици</p><h2 id="h-langs">Изберете език, <em>ние ще начертаем пътя</em></h2></div>
-      <p class="lede">Всеки език има свой път, от първите думи до международния сертификат. Изберете език, за да видите етапите.</p>
-    </div>
-    <div class="lp rv">
-      <div class="lp-tabs" role="tablist" aria-label="Езици">
-        <button type="button" role="tab" id="lt-en" aria-controls="lp-en" aria-selected="true"><i>EN</i>Английски</button>
-        <button type="button" role="tab" id="lt-de" aria-controls="lp-de" aria-selected="false" tabindex="-1"><i>DE</i>Немски</button>
-        <button type="button" role="tab" id="lt-es" aria-controls="lp-es" aria-selected="false" tabindex="-1"><i>ES</i>Испански</button>
-        <button type="button" role="tab" id="lt-fr" aria-controls="lp-fr" aria-selected="false" tabindex="-1"><i>FR</i>Френски</button>
-      </div>
-      <div class="lp-panel" role="tabpanel" id="lp-en" aria-labelledby="lt-en" data-lang="Английски">
-        <div class="lp-meta"><p class="lp-word" lang="en">Hello</p><dl><div><dt>Сертификати</dt><dd>Cambridge English</dd></div><div><dt>За кого</dt><dd>Деца, ученици и възрастни</dd></div></dl><a class="btn arrow lp-go" href="#kontakti">Събеседване по английски </a></div>
-        <ol class="lp-path"><li><em>Pre A1 – A1</em><b>Първи думи</b><span>Starters, Movers</span></li><li><em>A2</em><b>Уверено общуване</b><span>Flyers, Key</span></li><li><em>B1 – B2</em><b>Самостоятелност</b><span>Preliminary, First</span></li><li><em>C1 – C2</em><b>Свобода</b><span>Advanced, Proficiency</span></li></ol>
-      </div>
-      <div class="lp-panel" role="tabpanel" id="lp-de" aria-labelledby="lt-de" data-lang="Немски" hidden>
-        <div class="lp-meta"><p class="lp-word" lang="de">Hallo</p><dl><div><dt>Сертификати</dt><dd><span class="ph">Goethe-Zertifikat</span></dd></div><div><dt>За кого</dt><dd><span class="ph">Ученици и възрастни</span></dd></div></dl><a class="btn arrow lp-go" href="#kontakti">Събеседване по немски </a></div>
-        <ol class="lp-path"><li><em>A1</em><b>Първи думи</b><span>Fit in Deutsch 1</span></li><li><em>A2</em><b>Уверено общуване</b><span>Fit in Deutsch 2</span></li><li><em>B1 – B2</em><b>Самостоятелност</b><span>Goethe B1, B2</span></li><li><em>C1 – C2</em><b>Свобода</b><span>Goethe C1, C2</span></li></ol>
-      </div>
-      <div class="lp-panel" role="tabpanel" id="lp-es" aria-labelledby="lt-es" data-lang="Испански" hidden>
-        <div class="lp-meta"><p class="lp-word" lang="es">Hola</p><dl><div><dt>Сертификати</dt><dd><span class="ph">DELE</span></dd></div><div><dt>За кого</dt><dd><span class="ph">Ученици и възрастни</span></dd></div></dl><a class="btn arrow lp-go" href="#kontakti">Събеседване по испански </a></div>
-        <ol class="lp-path"><li><em>A1</em><b>Първи думи</b><span>DELE A1 escolar</span></li><li><em>A2</em><b>Уверено общуване</b><span>DELE A2/B1 escolar</span></li><li><em>B1 – B2</em><b>Самостоятелност</b><span>DELE B1, B2</span></li><li><em>C1 – C2</em><b>Свобода</b><span>DELE C1, C2</span></li></ol>
-      </div>
-      <div class="lp-panel" role="tabpanel" id="lp-fr" aria-labelledby="lt-fr" data-lang="Френски" hidden>
-        <div class="lp-meta"><p class="lp-word" lang="fr">Bonjour</p><dl><div><dt>Сертификати</dt><dd><span class="ph">DELF и DALF</span></dd></div><div><dt>За кого</dt><dd><span class="ph">Ученици и възрастни</span></dd></div></dl><a class="btn arrow lp-go" href="#kontakti">Събеседване по френски </a></div>
-        <ol class="lp-path"><li><em>A1</em><b>Първи думи</b><span>DELF Prim A1</span></li><li><em>A2</em><b>Уверено общуване</b><span>DELF junior A2</span></li><li><em>B1 – B2</em><b>Самостоятелност</b><span>DELF B1, B2</span></li><li><em>C1 – C2</em><b>Свобода</b><span>DALF C1, C2</span></li></ol>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band camb camb2" id="cambridge" aria-labelledby="h-camb">
-  <div class="wrap camb-top">
+  <div class="wrap camb-top camb-hd">
     <div>
-      <div class="camb-partner"><img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async"><span><b>Platinum Partner</b>Cambridge English Qualifications</span></div>
-      <p class="kicker">Международни сертификати</p>
-      <h2 id="h-camb">Целта е сертификат? Подготвяме ви <em>стъпка по стъпка</em></h2>
+      <p class="kicker">Изпити на Cambridge</p>
+      <h2 id="h-camb">Ясен път до <em>сертификата на Cambridge</em></h2>
+      <p class="lede">Вече 14 години водим децата от първите думи до изпитите на Cambridge.</p>
     </div>
-    <p class="lede">Вече 14 години подготвяме деца, младежи и възрастни за изпитите на Cambridge, от първата дума до C2. В нашето семейство няма ученик, който да не е успял да защити знанията си на международния подиум.</p>
+    <div class="camb-plq">
+      <img src="assets/logo-cambridge.png" width="561" height="96" alt="Cambridge University Press &amp; Assessment" loading="lazy" decoding="async">
+      <p><b>Platinum Partner</b><span>Cambridge English Qualifications</span></p>
+    </div>
   </div>
 
-  <div class="wrap ladder">
-    <ol class="steps">
-      <li style="--i:0"><em>Pre A1</em><b>Starters</b></li>
-      <li style="--i:1"><em>A1</em><b>Movers</b></li>
-      <li style="--i:2"><em>A2</em><b>Flyers</b></li>
-      <li style="--i:3"><em>A2</em><b>Key</b></li>
-      <li style="--i:4"><em>B1</em><b>Preliminary</b></li>
-      <li style="--i:5"><em>B2</em><b>First</b></li>
-      <li style="--i:6"><em>C1</em><b>Advanced</b></li>
-      <li style="--i:7"><em>C2</em><b>Proficiency</b></li>
-    </ol>
-    <div class="bands" aria-hidden="true"><span>Деца</span><span>Ученици</span><span>Младежи и възрастни</span></div>
-  </div>
-
-  <div class="wrap camb-how">
-    <ol class="csteps">
-      <li><div><b>Работа по формата на изпита</b><span>Задачите в час следват структурата на съответното ниво от самото начало.</span></div></li>
-      <li><div><b>Пробни тестове</b><span>Детето свиква с изпитната обстановка и влиза в залата спокойно.</span></div></li>
-      <li><div><b>Сертификат за завършено ниво</b><span>Получава го всяко дете, положило успешно изпит при нас в края на годината.</span></div></li>
-    </ol>
+  <div class="wrap camb-path rv" id="ezici" data-lang="Английски">
+    <div class="cpa" role="list">
+      <div role="listitem"><small>4–8 г. · градина, 1.–2. клас</small><em>Pre A1 – A1</em><b>Starters, Movers</b><p>Разбира кратки указания, назовава цветове, числа и предмети.</p></div>
+      <div role="listitem"><small>8–11 г. · 3.–5. клас</small><em>A2</em><b>Flyers, Key</b><p>Разказва за себе си, чете кратки текстове, пише бележки и писма.</p></div>
+      <div role="listitem"><small>11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Preliminary, First</b><p>Обяснява мнението си, чете книги и гледа филми на английски.</p></div>
+      <div role="listitem"><small>15+ г. · гимназия</small><em>C1 – C2</em><b>Advanced, Proficiency</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p></div>
+    </div>
+    <div class="cpa-foot"><p><i>I</i><span>Работа по формата на изпита</span> <i>II</i><span>Пробни тестове</span> <i>III</i><span>Сертификат за завършено ниво</span></p><a class="btn arrow lp-go" href="#kontakti">Запази консултация за Cambridge</a></div>
   </div>
 </section>
 
@@ -1029,15 +1227,15 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Безплатни тестове</p><h2 id="h-tests">Шест теста, <em>резултат за минути</em></h2></div>
-      <div><p class="lede">Изберете тест и асистентът ще ви води въпрос по въпрос, направо в чата. Без регистрация, резултатът е веднага.</p></div>
+      <div><p class="lede">Изберете тест и асистентът ще ви води въпрос по въпрос. Без регистрация.</p></div>
     </div>
     <div class="tgrid rv">
       <button type="button" class="tcard tc-feat" data-test="level"><small>Ученици 11+ и възрастни</small><b>Ниво по английски</b><span class="tc-p">Граматика и лексика, нивото ви по CEFR.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>8 въпроса · 3 мин.</i></span></button>
       <button type="button" class="tcard" data-test="kids"><small>Деца 7–10 г.</small><b>Малкият откривател</b><span class="tc-p">Забавни въпроси с думи и емоджи.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
       <button type="button" class="tcard" data-test="tiny"><small>Родители на деца 4–6 г.</small><b>Готово ли е за първи език?</b><span class="tc-p">Кога и как детето да започне.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
       <button type="button" class="tcard" data-test="ready"><small>Преди изпит Cambridge</small><b>Готови ли сте за изпита?</b><span class="tc-p">Кое умение има нужда от още работа.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
-      <button type="button" class="tcard" data-test="lang"><small>Не знаете откъде да започнете</small><b>Кой език е за вас?</b><span class="tc-p">Езикът, който пасва на целите ви.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
-      <button type="button" class="tcard" data-test="eu"><small>Немски, испански, френски</small><b>Първа проверка по втори език</b><span class="tc-p">Започвате ли от нулата?</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
+      <button type="button" class="tcard" data-test="lang"><small>Родители, които избират</small><b>Английски или испански?</b><span class="tc-p">Езикът, който пасва на детето.</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
+      <button type="button" class="tcard" data-test="es"><small>Испански от нулата</small><b>Първа проверка по испански</b><span class="tc-p">Откъде да започне детето?</span><span class="tc-f"><span class="tc-go arrow">Започни </span><i>5 въпроса · 2 мин.</i></span></button>
     </div>
   </div>
 </section>
@@ -1057,16 +1255,17 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   </div>
 </section>
 
-<section class="band who" aria-labelledby="h-who">
+<!-- Hidden (Des, 2026-12-16, lighter page): overlaps with Програми; remove "hidden" to bring back -->
+<section hidden class="band who" aria-labelledby="h-who">
   <div class="wrap">
     <div class="head rv">
-      <div><p class="kicker">За кого</p><h2 id="h-who">Обучение за всяка възраст <em>и всяка цел</em></h2></div>
+      <div><p class="kicker">За кого</p><h2 id="h-who">Растем заедно <em>от първите думи</em></h2></div>
       <p class="lede">Продължителността на часовете и натоварването са съобразени с възрастта и социалното развитие на всяко дете.</p>
     </div>
     <div class="cols rv">
       <article class="col">
         <figure class="col-ph"><img src="assets/who-kids.webp" width="1050" height="552" decoding="async" loading="lazy" alt="Децата от лятната практика на поляната пред палатка"></figure>
-        <h3>Най-малките</h3><p>Ранно детско развитие на чужд език, чрез игра, изкуство и истории.</p>
+        <h3>Най-малките</h3><p>Грижа и внимание още от първите думи. Английски и испански чрез игра, изкуство и истории.</p>
         <ul><li>Програми за ранно развитие</li><li>Лятна практика за мислещи деца</li></ul>
         <a class="col-go arrow" href="#programi">Към програмите </a></article>
       <article class="col">
@@ -1076,14 +1275,15 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
         <a class="col-go arrow" href="#programi">Към програмите </a></article>
       <article class="col">
         <figure class="col-ph"><img src="assets/classroom.webp" width="951" height="1098" decoding="async" loading="lazy" style="object-position:50% 60%" alt="Учебна зала с дълги дървени маси и надпис Today a reader, tomorrow a leader"></figure>
-        <h3>Младежи и възрастни</h3><p>Международен сертификат, практика и среда, в която растеш заедно с другите.</p>
+        <h3>Младежи</h3><p>Международен сертификат, практика и среда, в която растеш заедно с другите.</p>
         <ul><li>Подготовка за международни изпити</li><li>Стажантска програма</li><li>Academia ELE Elite Camps</li></ul>
         <a class="col-go arrow" href="#programi">Към програмите </a></article>
     </div>
   </div>
 </section>
 
-<section class="band camps" id="lageri" aria-labelledby="h-camps">
+<!-- Hidden for now (Des, 2026-12-16): remove "hidden" to bring back -->
+<section hidden class="band camps" id="lageri" aria-labelledby="h-camps">
   <div class="wrap">
     <div class="camps-txt">
       <p class="kicker">Academia ELE Elite Camps</p>
@@ -1109,7 +1309,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Пространства</p><h2 id="h-places">Две места, всяко <em>със свой характер</em></h2></div>
-      <p class="lede">Създадохме пространства, които предразполагат децата, мотивират ги да учат и да постигат академични успехи.</p>
+      <p class="lede">Две места в София и Елин Пелин, създадени да предразполагат децата.</p>
     </div>
     <div class="grid">
       <article class="place">
@@ -1140,7 +1340,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
     </div>
   </div>
 </section>
-<section class="band reviews" style="background:var(--paper2)" aria-labelledby="h-rev">
+<section class="band reviews" id="otzivi" style="background:var(--paper2)" aria-labelledby="h-rev">
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Отзиви</p><h2 id="h-rev">Какво споделят <em>родителите</em></h2></div>
@@ -1154,7 +1354,8 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   </div>
 </section>
 
-<section class="band life" id="novini" aria-labelledby="h-life">
+<!-- Hidden for now (Des, 2026-12-16): remove "hidden" to bring back -->
+<section hidden class="band life" id="novini" aria-labelledby="h-life">
   <div class="wrap">
     <div class="head rv">
       <div><p class="kicker">Новини и събития</p><h2 id="h-life">Какво предстои <em>в академията</em></h2></div>
@@ -1203,7 +1404,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
     <div>
       <p class="kicker">Стани част от Различното място</p>
       <h2 id="h-cta">Запазете час за <em>безплатна консултация</em></h2>
-      <p class="lede">Разкажете ни за детето си. Ще ви поканим на среща, ще се запознаем и заедно ще изберем най-подходящата група.</p>
+      <p class="lede">Разкажете ни за детето си и заедно ще изберем най-подходящата група.</p>
       <dl>
         <dt>Администрация</dt><dd><a href="tel:+359897090575">0897 09 05 75</a></dd>
         <dt>Директор</dt><dd><a href="tel:+359879596969">0879 59 69 69</a></dd>
@@ -1216,7 +1417,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
         <figure class="qcard" id="qcard"><blockquote id="q-text"></blockquote><figcaption><span id="q-who"></span><span class="qdots" id="q-dots"></span></figcaption></figure>
       </div>
     </div>
-    <form id="lead" novalidate aria-describedby="f-note">
+    <form id="lead" action="/api/contact" method="post" novalidate>
       <div id="f-body">
       <h3>Заявка за консултация</h3>
       <p class="f-sub">Отнема по-малко от минута. Ще ви се обадим в рамките на един работен ден.</p>
@@ -1229,15 +1430,16 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
         <div class="fld"><label for="f-place">Локация</label><select id="f-place" name="place"><option>София, ул. „Слатинска“</option><option>Елин Пелин</option></select></div>
       </div>
       <div class="two">
-        <div class="fld"><label for="f-lang">Език</label><select id="f-lang" name="lang"><option>Английски</option><option>Немски</option><option>Испански</option><option>Френски</option></select></div>
+        <div class="fld"><label for="f-lang">Език</label><select id="f-lang" name="lang"><option>Английски</option><option>Испански</option></select></div>
         <div class="fld"><label for="f-prog">Програма</label><select id="f-prog" name="prog"><option>Годишна езикова програма</option><option>Лятна практика (юли)</option><option>Academia ELE Elite Camps</option><option>Подготовка за международен изпит</option><option>Все още не знам</option></select></div>
       </div>
       <div class="fld"><span class="lbl" id="l-time">Удобно време за обаждане</span><div class="chips" role="radiogroup" aria-labelledby="l-time"><label><input type="radio" name="time" value="сутрин" checked><span>Сутрин</span></label><label><input type="radio" name="time" value="обед"><span>Обед</span></label><label><input type="radio" name="time" value="следобед"><span>Следобед</span></label></div></div>
       <label class="consent" for="f-ok"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><span>Съгласен/на съм Академия ЕЛЕ да се свърже с мен по повод заявката.</span></label><span class="err" id="e-ok"></span>
-      <button class="btn arrow" type="submit">Изпрати заявка </button>
+      <div class="hp" aria-hidden="true"><label for="f-web">Уебсайт</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="note">
+      <p class="f-fail" id="f-fail" role="alert" hidden></p>
+      <button class="btn arrow" type="submit" id="f-send">Изпрати заявка </button>
       </div>
-      <div id="f-done" class="done" hidden tabindex="-1" aria-live="polite"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="22"/><path d="M15 25l6 6 12-13"/></svg><h3>Благодарим, <span id="f-who"></span>!</h3><p>Във версията на живо заявката ще стигне директно до екипа ни. Дотогава можете да ни се обадите на <a href="tel:+359897090575">0897 09 05 75</a>.</p><button type="button" class="btn btn-line" id="f-again">Нова заявка</button></div>
-      <small id="f-note">Предварителен преглед: формата все още не е свързана и не изпраща данни.</small>
+      <div id="f-done" class="done" hidden tabindex="-1" aria-live="polite"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="22"/><path d="M15 25l6 6 12-13"/></svg><h3>Благодарим, <span id="f-who"></span>!</h3><p id="f-msg">Заявката ви е при нас. Ще ви се обадим в рамките на един работен ден. Ако бързате, звънете на <a href="tel:+359897090575">0897 09 05 75</a>.</p><button type="button" class="btn btn-line" id="f-again">Нова заявка</button></div>
     </form>
   </div>
 </section>
@@ -1254,7 +1456,7 @@ html.scrolled:not(.at-contact):not(.at-tests):not(.bot-open) .test-fab{opacity:1
   <form class="bot-f" id="bot-f" autocomplete="off"><label class="sr" for="bot-in">Вашият въпрос</label><input id="bot-in" placeholder="Напишете въпрос…" enterkeyhint="send"><button type="submit" aria-label="Изпрати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 </div>
 
-<script src="assets/site.js?v=6"></script>
+<script src="assets/site.js?v=12"></script>
 <script>
 {
 const ICON={
@@ -1305,13 +1507,29 @@ const check=()=>{
 /* clear an error as soon as the field becomes valid, so the layout settles before the next click */
 {const v={name:()=>form.elements.name.value.trim().length>=2,phone:()=>form.elements.phone.value.replace(/\D/g,'').length>=9,ok:()=>form.elements.ok.checked},e={name:'e-name',phone:'e-phone',ok:'e-ok'};
 for(const k in v)form.elements[k].addEventListener(k==='ok'?'change':'input',()=>{if(form.dataset.tried&&v[k]())setErr(form.elements[k],e[k],'')})}
-form.addEventListener('submit',e=>{
-  e.preventDefault();form.dataset.tried='1';
+const fShown=Date.now(),fail=document.getElementById('f-fail'),send=document.getElementById('f-send'),msg=document.getElementById('f-msg'),MSG=msg.innerHTML;
+const MAIL='academia_ele@abv.bg',TELA='<a href="tel:+359897090575">0897 09 05 75</a>';
+const LBL={name:'Име',phone:'Телефон',age:'Възраст на детето',place:'Локация',lang:'Език',prog:'Програма',time:'Удобно време за обаждане',note:'От чат асистента'};
+const mailto=d=>'mailto:'+MAIL+'?subject='+encodeURIComponent('Заявка за консултация: '+d.name)+'&body='+encodeURIComponent('Здравейте,\n\nБих искал/а безплатна консултация.\n\n'+Object.keys(LBL).filter(k=>d[k]).map(k=>LBL[k]+': '+d[k]).join('\n')+'\n');
+const showDone=html=>{document.getElementById('f-who').textContent=form.elements.name.value.trim().split(' ')[0];msg.innerHTML=html;body.hidden=true;done.hidden=false;done.focus()};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();form.dataset.tried='1';fail.hidden=true;
   const bad=check();if(bad){bad.focus();return}
-  document.getElementById('f-who').textContent=form.elements.name.value.trim().split(' ')[0];
-  body.hidden=true;done.hidden=false;done.focus();
+  const d={};for(const k of Object.keys(LBL))d[k]=(form.elements[k]&&form.elements[k].value||'').trim();
+  d.ok=form.elements.ok.checked;d.website=form.elements.website.value;d.t=Date.now()-fShown;
+  send.setAttribute('aria-busy','true');send.disabled=true;
+  let r=null,j={};
+  try{r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});j=await r.json().catch(()=>({}))}catch(_){}
+  send.removeAttribute('aria-busy');send.disabled=false;
+  if(r&&r.ok&&j.ok){showDone(MSG);if(window.gtag)gtag('event','generate_lead',{form:'consultation',lang:d.lang,place:d.place});return}
+  if(!r||j.fallback||r.status===404||r.status>=500){
+    /* sending isn't switched on (or failed): hand the request to the visitor's email app so it isn't lost */
+    const href=mailto(d);
+    showDone('Остава една стъпка: натиснете „Изпрати“ в имейла, който отворихме с данните ви. Ако не се е отворил, <a href="'+href.replace(/"/g,'&quot;')+'">изпратете заявката по имейл</a> или звънете на '+TELA+'.');
+    location.href=href;return}
+  fail.innerHTML='Нещо не се получи. Проверете данните и опитайте отново или звънете на '+TELA+'.';fail.hidden=false;
 });
-document.getElementById('f-again').addEventListener('click',()=>{form.reset();delete form.dataset.tried;done.hidden=true;body.hidden=false;form.elements.name.focus()});
+document.getElementById('f-again').addEventListener('click',()=>{form.reset();form.elements.note.value='';delete form.dataset.tried;fail.hidden=true;done.hidden=true;body.hidden=false;form.elements.name.focus()});
 document.querySelectorAll('[data-prog]').forEach(a=>a.addEventListener('click',()=>{form.elements.prog.value=a.dataset.prog}));
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
@@ -1344,6 +1562,7 @@ const A={
  exam:['Да, подготвяме за всички нива на Cambridge English: от Pre A1 Starters до C2 Proficiency.','Работим по формата на изпита от първия час и правим пробни тестове. Децата, положили успешно изпит при нас, получават сертификат за завършено ниво.'],
  price:['Първата лична консултация е <b>безплатна</b> и без ангажимент.','Таксата за обучение зависи от програмата и групата. Ще ви я кажем на консултацията или по телефона: '+TEL+'.'],
  where:['Имаме две локации:<br><b>София</b>, ул. „Слатинска“, бл. 44<br><b>Елин Пелин</b>, ул. „Никола Вапцаров“ 1','<a href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9" target="_blank" rel="noopener">Карта София</a> · <a href="https://maps.app.goo.gl/LG52ah4YMriBTDnVA" target="_blank" rel="noopener">Карта Елин Пелин</a>','Администрация: '+TEL+'<br>Имейл: <a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a>'],
+ langs:['Преподаваме <b>английски</b> и <b>испански</b> на деца и ученици, от 4-годишна възраст нататък.','По английски подготвяме за всички изпити на Cambridge English, от Pre A1 Starters до C2 Proficiency.'],
  group:['Преди да изберем група, провеждаме лично събеседване. Освен нивото гледаме социалната зрялост и интересите на детето.'],
  human:['С удоволствие ще ви свържа с екипа. Обадете се на '+TEL+' или оставете телефон и ние ще ви потърсим в рамките на един работен ден.']
 };
@@ -1363,13 +1582,14 @@ const rec=()=>{
  else if(a===4){tag='Курсове за възрастни';title='Език за работа, пътуване и сертификат';text='Малка група, с цел, която избирате заедно с преподавателя.';st.p='Годишна езикова програма'}
  else{tag='Годишна програма · 15 септември до края на юни';title='Годишна езикова програма';text='Групи според възрастта, нивото и интересите, с натоварване, съобразено с развитието на детето.';st.p='Годишна езикова програма'}
  const place=st.l==='ep'?'Елин Пелин':'София';
+ if(form.elements.note)form.elements.note.value='Препоръка: '+title;
  say(['Благодаря! Ето какво бих препоръчал:',{html:`<small>${tag} · ${place}</small><strong>${title}</strong>${text}`,cls:'rcard'},'Най-добрата следваща стъпка е безплатна консултация. Да попълня формата с този избор?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Започни отначало',()=>ask.age()],['Друг въпрос',()=>opts(MENU)]]));
 };
 const book=(fill)=>{fill=fill||!!st.p;
- if(fill){form.elements.prog.value=st.p;if(st.a!=null)form.elements.age.value=AGE[st.a];if(st.g!=null)form.elements.lang.value=LN[st.g];if(st.l)form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
+ if(fill){form.elements.prog.value=st.p;if(st.a!=null)form.elements.age.value=AGE[st.a];if(typeof st.g==='number')form.elements.lang.value=LN[st.g];if(st.l)form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
  say([fill?'Готово, попълних данните от теста във формата. Остава само вашето име и телефон.':'Отварям формата за консултация. Отнема по‑малко от минута.'],()=>{setTimeout(()=>{close(false);sl('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form.elements.name.focus({preventScroll:true}),RM?0:800)},RM?0:700)});
 };
-const KW=[[/тест|провер/i,()=>tests()],[/курс|програм|запиш|група|ниво|дете|детето|син|дъщер/i,()=>ask.age()],[/кога|започва|старт|септ|юли|лят/i,()=>ans('start')],[/cambridge|кеймбридж|изпит|сертиф|first|key|starters|movers|flyers|c1|c2|b2/i,()=>ans('exam')],[/цен|струва|такс|лв|евро|€|плащ/i,()=>ans('price')],[/адрес|къде|локац|софия|елин|телефон|имейл|карта/i,()=>ans('where')],[/подбир|избира|събесед/i,()=>ans('group')],[/човек|обад|свърж|директор|админ/i,()=>ans('human')]];
+const KW=[[/тест|провер/i,()=>tests()],[/курс|програм|запиш|група|ниво|дете|детето|син|дъщер/i,()=>ask.age()],[/кога|започва|старт|септ|юли|лят/i,()=>ans('start')],[/cambridge|кеймбридж|изпит|сертиф|first|key|starters|movers|flyers|c1|c2|b2/i,()=>ans('exam')],[/цен|струва|такс|лв|евро|€|плащ/i,()=>ans('price')],[/адрес|къде|локац|софия|елин|телефон|имейл|карта/i,()=>ans('where')],[/език|англ|испан|немск|френск/i,()=>ans('langs')],[/подбир|избира|събесед/i,()=>ans('group')],[/човек|обад|свърж|директор|админ/i,()=>ans('human')]];
 sl('bot-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';add(esc(v),'u');const hit=KW.find(([r])=>r.test(v));if(hit)hit[1]();else say(['Не съм сигурен, че разбрах правилно. Мога да предам въпроса ви на екипа или да помогна с някоя от темите по-долу.'],()=>opts([['Говори с човек',()=>ans('human'),1],...MENU.slice(0,4)]))});
 
 /* tests inside the assistant */
@@ -1386,24 +1606,19 @@ const T={
   intro:['Този тест е за родители на деца на 4–6 години. Пет кратки въпроса за детето ви.','Няма правилни и грешни отговори. Просто изберете най-близкото.'],
   q:[['Обича ли детето песни, стихчета и игри с думи?',['Много','Понякога','Не особено'],0],['Може ли да се съсредоточи върху една игра 15–20 минути?',['Да','Почти','Още не'],0],['Чувства ли се спокойно в група с други деца?',['Да','След малко време','Предпочита да е само с нас'],0],['Знае ли вече думи на чужд език, например от песни или анимации?',['Да, няколко','Една-две','Не'],0],['Колко години е детето?',['6','5','4'],0]],
   res:s=>s>=4?['Готово','Може да започне още тази есен','Детето е любопитно и спокойно в група. Подходяща е нашата програма с игри, песни и истории в малка група.']:s>=2?['Почти','Нежен старт','Чудесен момент за първа среща с езика. Започваме с кратки занимания и много игра, без натиск.']:['Първо игра','Стъпка по стъпка','Нека детето опознае езика чрез игра. На консултацията ще ви кажем кой е най-подходящият момент за старт.']},
- lang:{name:'Кой език е за вас?',prog:'Годишна езикова програма',pick:1,
-  intro:['Да намерим вашия език! Пет въпроса за целите и интересите ви.','Изберете отговора, който ви звучи най-близко.'],
-  q:[['Каква е основната ви цел?',['Международна кариера','Учене или работа в Германия','Пътувания и нови приятели','Изкуство, кухня, култура'],[0,1,2,3]],['Коя дестинация ви привлича?',['Лондон или Ню Йорк','Берлин или Виена','Мадрид или Буенос Айрес','Париж или Монреал'],[0,1,2,3]],['Кой поздрав ви звучи най-приятно?',['Hello','Guten Tag','¡Hola!','Bonjour'],[0,1,2,3]],['Как учите най-добре?',['С филми и сериали','С ясна логика и правила','С разговори и музика','С книги и история'],[0,1,2,3]],['Владеете ли вече английски?',['Още не','Да, търся втори език'],[0,'x']]],
-  res:g=>[[LN[g],'Езикът на света','Отваря врати към образование и кариера навсякъде. Започваме от вашето ниво, с международен сертификат като цел.'],[LN[g],'Точност и възможности','Немският е ключ към университетите и работата в Германия, Австрия и Швейцария. Логичен и много удовлетворяващ.'],[LN[g],'Топлина и ритъм','Испанският се учи бързо и с удоволствие. Говорят го над 500 милиона души по света.'],[LN[g],'Елегантност и култура','Френският е езикът на изкуството, дипломацията и кухнята. Красив избор с много перспективи.']][g]},
- eu:{name:'Първа проверка по втори език',prog:'Годишна езикова програма',
-  intro:['Бърза проверка по немски, испански или френски. Пет кратки въпроса.','Кой език да проверим?'],sub:[['Немски',1,'de'],['Испански',2,'es'],['Френски',3,'fr']]},
- de:{name:'Първа проверка по немски',prog:'Годишна езикова програма',
-  q:[['Как е „благодаря“ на немски?',['Danke','Bitte','Hallo'],0],['Довършете: <b lang="de">Ich ___ Anna.</b>',['bin','bist','ist'],0],['Кое значи „куче“?',['die Katze','der Hund','das Haus'],1],['Довършете: <b lang="de">Wir ___ in Sofia.</b>',['wohnen','wohnt','wohne'],0],['Довършете: <b lang="de">Gestern ___ ich ins Kino gegangen.</b>',['habe','bin','war'],1]],res:s=>EU(s)},
- es:{name:'Първа проверка по испански',prog:'Годишна езикова програма',
+ lang:{name:'Английски или испански?',prog:'Годишна езикова програма',pick:1,
+  intro:['Да изберем езика! Пет кратки въпроса за детето и целите ви.','Изберете отговора, който ви звучи най-близко.'],
+  q:[['Каква е основната цел?',['Сертификат Cambridge и бъдещо образование','Втори език и нови хоризонти'],[0,1]],['Учи ли детето вече английски?',['Още не','Да, търсим втори език'],[0,'x']],['Коя дестинация ви привлича?',['Лондон или Ню Йорк','Мадрид или Буенос Айрес'],[0,1]],['Кой поздрав звучи най-приятно?',['Hello','¡Hola!'],[0,1]],['Как учи детето най-добре?',['С книжки, филми и истории','С песни, танци и разговори'],[0,1]]],
+  res:g=>[[LN[g],'Езикът на света','Отваря врати към образование навсякъде. Започваме от нивото на детето, с Cambridge сертификат като цел.'],[LN[g],'Топлина и ритъм','Испанският се учи бързо и с удоволствие и е чудесен втори език. Говорят го над 500 милиона души по света.']][g]},
+ es:{name:'Първа проверка по испански',prog:'Годишна езикова програма',g:1,
+  intro:['Бърза проверка по испански. Пет кратки въпроса, които може да направите заедно с детето.','Ако не знаете отговора, просто предположете. Готови ли сте?'],
   q:[['Как е „благодаря“ на испански?',['Gracias','Por favor','Hola'],0],['Довършете: <b lang="es">Yo ___ estudiante.</b>',['soy','eres','es'],0],['Кое значи „котка“?',['el perro','el gato','la casa'],1],['Довършете: <b lang="es">Nosotros ___ en Sofía.</b>',['vivimos','viven','vivo'],0],['Довършете: <b lang="es">Ayer ___ al cine.</b>',['voy','fui','iré'],1]],res:s=>EU(s)},
- fr:{name:'Първа проверка по френски',prog:'Годишна езикова програма',
-  q:[['Как е „благодаря“ на френски?',['Merci','S’il vous plaît','Bonjour'],0],['Довършете: <b lang="fr">Je ___ Anna.</b>',['suis','es','est'],0],['Кое значи „котка“?',['le chien','le chat','la maison'],1],['Довършете: <b lang="fr">Nous ___ à Sofia.</b>',['habitons','habitez','habite'],0],['Довършете: <b lang="fr">Hier, je ___ allé au cinéma.</b>',['ai','suis','était'],1]],res:s=>EU(s)},
  ready:{name:'Готови ли сте за изпита?',age:2,prog:'Подготовка за международен изпит',self:1,
   intro:['Да проверим колко сте готови за изпита на Cambridge. Пет въпроса за четирите умения и за самия изпит.','Отговорете честно, тук няма оценки. 🙂'],
   q:[['Колко уверено четете текстове на нивото на изпита?',['Спокойно','Бавно, но разбирам','Трудно ми е'],0],['А слушането: разбирате ли записите от първия път?',['Почти винаги','Често ми трябва второ слушане','Губя се'],0],['Писането на есе или писмо в зададеното време?',['Справям се','Не ми стига времето','Не съм пробвал'],0],['Говорите ли свободно с непознат събеседник?',['Да','С малко притеснение','Много се притеснявам'],0],['Правили ли сте пробен изпит по формата?',['Да, повече от един','Един','Още не'],0]],
   res:(s,w)=>s>=4?['Готови','Почти на финала','Изглеждате готови за изпита. Един пробен тест при нас ще потвърди нивото и ще ви успокои.']:s>=2?['Почти','Още малко работа','Добра основа! Малко фокус върху <b>'+w+'</b> и пробен изпит ще направят голяма разлика.']:['Начало','Време е за план','Има какво да се подготви, особено <b>'+w+'</b>. Ще направим план стъпка по стъпка, без стрес.']}
 };
-const LN=['Английски','Немски','Испански','Френски'];
+const LN=['Английски','Испански'];
 const EU=s=>s<=1?['A0','От нулата','Започвате начисто, а това е най-хубавото: правилните навици още от първия урок.']:s<=3?['A1','Първи думи','Познавате основите. Ще ви поставим в група, която продължава точно оттам.']:['A1+','Уверено начало','Добра основа! Вероятно сте готови за ниво A2.'];
 const SK=['четенето','слушането','писането','говоренето','изпитната обстановка'];
 const runTest=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
@@ -1416,11 +1631,12 @@ const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
   else{const ok=j===x[2];if(ok)s++;else weak.push(SK[i]);if(!t.self)fb=[ok?'✓ Вярно!':'Почти. Верният отговор е „'+x[1][x[2]]+'“.']}
   i++;say(fb,i<t.q.length?q:done)}])))};
  const done=()=>{let r;if(t.pick){const g=tally.indexOf(Math.max(...tally));st.g=g;r=t.res(g)}else r=t.res(s,weak[0]||'практиката');
-  if(t.age!=null)st.a=t.age;st.p=t.prog;
+  if(t.age!=null)st.a=t.age;if(t.g!=null)st.g=t.g;st.p=t.prog;
   const sc=t.self||t.pick?'':' · '+s+' от '+t.q.length+' верни';
-  say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
+  if(form.elements.note)form.elements.note.value=t.name+sc+': '+r[0]+' · '+r[1];
+ say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
  q()};
-const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Кой език е за вас?',()=>runTest('lang')],['Немски, испански, френски',()=>runTest('eu')]]));
+const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Английски или испански?',()=>runTest('lang')],['Първа проверка по испански',()=>runTest('es')]]));
 MENU.splice(1,0,['Тест за ниво',()=>tests()]);
 if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.classList.toggle('at-tests',on.size>0)});['testove','site-footer'].forEach(id=>sl(id)&&io.observe(sl(id)))}
 /* test chooser pop-up: opens automatically once per visitor (~7s after scrolling past the cover, or 15s), and from the floating button */
@@ -1430,8 +1646,8 @@ if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObser
   ['kids','Деца 7–10 г.','Малкият откривател','Пет забавни въпроса с думи и емоджи. Направете го заедно с детето.','5 въпроса · 2 мин.'],
   ['tiny','Родители на деца 4–6 г.','Готово ли е за първи език?','Пет въпроса за детето ви. Ще разберете кога и как е най-добре да започне.','5 въпроса · 2 мин.'],
   ['ready','Преди изпит Cambridge','Готови ли сте за изпита?','Самооценка на четене, слушане, писане и говорене. Ще видите кое умение има нужда от работа.','5 въпроса · 2 мин.'],
-  ['lang','Не знаете откъде да започнете','Кой език е за вас?','Въпроси за целите и интересите ви. Асистентът предлага английски, немски, испански или френски.','5 въпроса · 2 мин.'],
-  ['eu','Немски, испански, френски','Първа проверка по втори език','Изберете езика и отговорете на пет кратки въпроса. Ще разберете дали започвате от нулата.','5 въпроса · 2 мин.']];
+  ['lang','Родители, които избират','Английски или испански?','Пет въпроса за детето и целите ви. Асистентът ще предложи по-подходящия език.','5 въпроса · 2 мин.'],
+  ['es','Испански от нулата','Първа проверка по испански','Пет кратки въпроса, които може да направите заедно с детето. Ще разберете откъде да започне.','5 въпроса · 2 мин.']];
  const blocked=()=>!box.hidden||root.classList.contains('at-contact')||root.classList.contains('lock')||sl('tinv');
  const inv=(auto)=>{if(sl('tinv')||!box.hidden)return;if(auto){if(done||blocked())return}
   done=true;try{localStorage.setItem('ele-tinv2','1')}catch(e){}
@@ -1549,6 +1765,21 @@ addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Ели
   if(b.dataset.k!=null){lock=true;const ok=+b.dataset.k===Q[i][2];if(ok)score++;b.classList.add(ok?'ok':'no');if(!ok)box.querySelector('[data-k="'+Q[i][2]+'"]').classList.add('ok');
    setTimeout(()=>{lock=false;i++;i<Q.length?ask():done()},RM?250:650)}});
 })();
+
+/* how we start: scroll-driven timeline (Des, 2026-12-16) */
+(()=>{const sec=document.querySelector('.how'),ol=sec&&sec.querySelector('ol');if(!ol||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const li=[...ol.children],wide=matchMedia('(min-width:761px)');sec.classList.add('how-js');let raf=0;
+ const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const tick=()=>{raf=0;const vh=innerHeight;
+  if(wide.matches){const r=ol.getBoundingClientRect(),p=cl((vh*.82-r.top)/(vh*.62),0,1),n=li.length;
+   li.forEach((e,i)=>{e.style.setProperty('--f',cl(p*n-i,0,1).toFixed(3));e.classList.toggle('on',p>0&&p*n>=i);
+    const f=e.querySelector('figure').getBoundingClientRect();e.style.setProperty('--py',cl(((f.top+f.height/2)-vh/2)/vh*-34,-16,16).toFixed(1))})}
+  else li.forEach(e=>{const r=e.getBoundingClientRect();e.style.setProperty('--py',0);e.style.setProperty('--f',1);if(r.top<vh*.85&&r.bottom>0&&r.left<innerWidth*.8&&r.right>innerWidth*.2)e.classList.add('on')})};
+ const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);ol.addEventListener('scroll',req,{passive:true});tick()})();
+
+/* phones: FAQ starts collapsed to save height */
+if(matchMedia('(max-width:760px)').matches)document.querySelectorAll('.faq details[open]').forEach(d=>d.open=false);
 </script>
 
 </html>
