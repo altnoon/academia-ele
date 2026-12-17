@@ -1,4 +1,4 @@
-/* Google Analytics 4 (G-RFB26F2VH8) with Consent Mode v2.
+/* Google Analytics 4 (G-ZR5FE5YLG3) with Consent Mode v2.
    Nothing is stored until the visitor accepts: analytics_storage stays "denied"
    by default, and GA only sends cookieless pings. Choice is kept in localStorage. */
 (function () {
