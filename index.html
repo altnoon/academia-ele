@@ -266,6 +266,10 @@ input[aria-invalid=true]{border-bottom-color:#a23b28!important}
 .done svg{color:#9a7a43}
 .done p{color:#455066}
 .done:focus{outline:none}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f-fail{margin:4px 0 12px;font-size:14px;color:#a23b28}
+.f-fail a{color:inherit;font-weight:600}
+form#lead button[aria-busy=true]{opacity:.6;pointer-events:none}
 form label{display:grid;gap:6px;font-size:14px;color:#4b5263;font-weight:400}
 form input,form select{font:400 16px var(--sans);padding:13px 0;border:0;border-bottom:1px solid #c9bfae;border-radius:0;background:transparent;color:#10284a;width:100%}
 form input:focus,form select:focus{outline:none;border-bottom-color:#10284a}
@@ -1413,7 +1417,7 @@ html body .cpa em{font:500 13px/1.3 var(--sans);letter-spacing:.14em}
         <figure class="qcard" id="qcard"><blockquote id="q-text"></blockquote><figcaption><span id="q-who"></span><span class="qdots" id="q-dots"></span></figcaption></figure>
       </div>
     </div>
-    <form id="lead" novalidate aria-describedby="f-note">
+    <form id="lead" action="/api/contact" method="post" novalidate>
       <div id="f-body">
       <h3>Заявка за консултация</h3>
       <p class="f-sub">Отнема по-малко от минута. Ще ви се обадим в рамките на един работен ден.</p>
@@ -1431,10 +1435,11 @@ html body .cpa em{font:500 13px/1.3 var(--sans);letter-spacing:.14em}
       </div>
       <div class="fld"><span class="lbl" id="l-time">Удобно време за обаждане</span><div class="chips" role="radiogroup" aria-labelledby="l-time"><label><input type="radio" name="time" value="сутрин" checked><span>Сутрин</span></label><label><input type="radio" name="time" value="обед"><span>Обед</span></label><label><input type="radio" name="time" value="следобед"><span>Следобед</span></label></div></div>
       <label class="consent" for="f-ok"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><span>Съгласен/на съм Академия ЕЛЕ да се свърже с мен по повод заявката.</span></label><span class="err" id="e-ok"></span>
-      <button class="btn arrow" type="submit">Изпрати заявка </button>
+      <div class="hp" aria-hidden="true"><label for="f-web">Уебсайт</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="note">
+      <p class="f-fail" id="f-fail" role="alert" hidden></p>
+      <button class="btn arrow" type="submit" id="f-send">Изпрати заявка </button>
       </div>
-      <div id="f-done" class="done" hidden tabindex="-1" aria-live="polite"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="22"/><path d="M15 25l6 6 12-13"/></svg><h3>Благодарим, <span id="f-who"></span>!</h3><p>Във версията на живо заявката ще стигне директно до екипа ни. Дотогава можете да ни се обадите на <a href="tel:+359897090575">0897 09 05 75</a>.</p><button type="button" class="btn btn-line" id="f-again">Нова заявка</button></div>
-      <small id="f-note">Предварителен преглед: формата все още не е свързана и не изпраща данни.</small>
+      <div id="f-done" class="done" hidden tabindex="-1" aria-live="polite"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="22"/><path d="M15 25l6 6 12-13"/></svg><h3>Благодарим, <span id="f-who"></span>!</h3><p id="f-msg">Заявката ви е при нас. Ще ви се обадим в рамките на един работен ден. Ако бързате, звънете на <a href="tel:+359897090575">0897 09 05 75</a>.</p><button type="button" class="btn btn-line" id="f-again">Нова заявка</button></div>
     </form>
   </div>
 </section>
@@ -1502,13 +1507,29 @@ const check=()=>{
 /* clear an error as soon as the field becomes valid, so the layout settles before the next click */
 {const v={name:()=>form.elements.name.value.trim().length>=2,phone:()=>form.elements.phone.value.replace(/\D/g,'').length>=9,ok:()=>form.elements.ok.checked},e={name:'e-name',phone:'e-phone',ok:'e-ok'};
 for(const k in v)form.elements[k].addEventListener(k==='ok'?'change':'input',()=>{if(form.dataset.tried&&v[k]())setErr(form.elements[k],e[k],'')})}
-form.addEventListener('submit',e=>{
-  e.preventDefault();form.dataset.tried='1';
+const fShown=Date.now(),fail=document.getElementById('f-fail'),send=document.getElementById('f-send'),msg=document.getElementById('f-msg'),MSG=msg.innerHTML;
+const MAIL='academia_ele@abv.bg',TELA='<a href="tel:+359897090575">0897 09 05 75</a>';
+const LBL={name:'Име',phone:'Телефон',age:'Възраст на детето',place:'Локация',lang:'Език',prog:'Програма',time:'Удобно време за обаждане',note:'От чат асистента'};
+const mailto=d=>'mailto:'+MAIL+'?subject='+encodeURIComponent('Заявка за консултация: '+d.name)+'&body='+encodeURIComponent('Здравейте,\n\nБих искал/а безплатна консултация.\n\n'+Object.keys(LBL).filter(k=>d[k]).map(k=>LBL[k]+': '+d[k]).join('\n')+'\n');
+const showDone=html=>{document.getElementById('f-who').textContent=form.elements.name.value.trim().split(' ')[0];msg.innerHTML=html;body.hidden=true;done.hidden=false;done.focus()};
+form.addEventListener('submit',async e=>{
+  e.preventDefault();form.dataset.tried='1';fail.hidden=true;
   const bad=check();if(bad){bad.focus();return}
-  document.getElementById('f-who').textContent=form.elements.name.value.trim().split(' ')[0];
-  body.hidden=true;done.hidden=false;done.focus();
+  const d={};for(const k of Object.keys(LBL))d[k]=(form.elements[k]&&form.elements[k].value||'').trim();
+  d.ok=form.elements.ok.checked;d.website=form.elements.website.value;d.t=Date.now()-fShown;
+  send.setAttribute('aria-busy','true');send.disabled=true;
+  let r=null,j={};
+  try{r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});j=await r.json().catch(()=>({}))}catch(_){}
+  send.removeAttribute('aria-busy');send.disabled=false;
+  if(r&&r.ok&&j.ok){showDone(MSG);if(window.gtag)gtag('event','generate_lead',{form:'consultation',lang:d.lang,place:d.place});return}
+  if(!r||j.fallback||r.status===404||r.status>=500){
+    /* sending isn't switched on (or failed): hand the request to the visitor's email app so it isn't lost */
+    const href=mailto(d);
+    showDone('Остава една стъпка: натиснете „Изпрати“ в имейла, който отворихме с данните ви. Ако не се е отворил, <a href="'+href.replace(/"/g,'&quot;')+'">изпратете заявката по имейл</a> или звънете на '+TELA+'.');
+    location.href=href;return}
+  fail.innerHTML='Нещо не се получи. Проверете данните и опитайте отново или звънете на '+TELA+'.';fail.hidden=false;
 });
-document.getElementById('f-again').addEventListener('click',()=>{form.reset();delete form.dataset.tried;done.hidden=true;body.hidden=false;form.elements.name.focus()});
+document.getElementById('f-again').addEventListener('click',()=>{form.reset();form.elements.note.value='';delete form.dataset.tried;fail.hidden=true;done.hidden=true;body.hidden=false;form.elements.name.focus()});
 document.querySelectorAll('[data-prog]').forEach(a=>a.addEventListener('click',()=>{form.elements.prog.value=a.dataset.prog}));
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
@@ -1561,6 +1582,7 @@ const rec=()=>{
  else if(a===4){tag='Курсове за възрастни';title='Език за работа, пътуване и сертификат';text='Малка група, с цел, която избирате заедно с преподавателя.';st.p='Годишна езикова програма'}
  else{tag='Годишна програма · 15 септември до края на юни';title='Годишна езикова програма';text='Групи според възрастта, нивото и интересите, с натоварване, съобразено с развитието на детето.';st.p='Годишна езикова програма'}
  const place=st.l==='ep'?'Елин Пелин':'София';
+ if(form.elements.note)form.elements.note.value='Препоръка: '+title;
  say(['Благодаря! Ето какво бих препоръчал:',{html:`<small>${tag} · ${place}</small><strong>${title}</strong>${text}`,cls:'rcard'},'Най-добрата следваща стъпка е безплатна консултация. Да попълня формата с този избор?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Започни отначало',()=>ask.age()],['Друг въпрос',()=>opts(MENU)]]));
 };
 const book=(fill)=>{fill=fill||!!st.p;
@@ -1611,7 +1633,8 @@ const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
  const done=()=>{let r;if(t.pick){const g=tally.indexOf(Math.max(...tally));st.g=g;r=t.res(g)}else r=t.res(s,weak[0]||'практиката');
   if(t.age!=null)st.a=t.age;if(t.g!=null)st.g=t.g;st.p=t.prog;
   const sc=t.self||t.pick?'':' · '+s+' от '+t.q.length+' верни';
-  say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
+  if(form.elements.note)form.elements.note.value=t.name+sc+': '+r[0]+' · '+r[1];
+ say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
  q()};
 const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Английски или испански?',()=>runTest('lang')],['Първа проверка по испански',()=>runTest('es')]]));
 MENU.splice(1,0,['Тест за ниво',()=>tests()]);
