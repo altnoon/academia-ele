@@ -211,3 +211,16 @@ html body .site-footer{padding-top:clamp(40px,4.4vw,64px)}
 .ft-base{justify-content:flex-start;gap:6px 28px}.ft-base span:nth-child(2){display:none}
 .ft-base{justify-content:center;text-align:center}
 @media(max-width:760px){.ft-base{align-items:center}}
+/* phone footer v4: one clean label/value list, no dot separators (Des, 2026-12-17) */
+@media(max-width:760px){
+.ft{gap:0}
+.ft>div:first-child{flex-wrap:nowrap;margin-bottom:14px}
+html body .ft .brand small{font-size:8.5px;letter-spacing:.1em}
+.ft>div:nth-child(n+3) ul{display:block}
+.ft>div:nth-child(n+3) .ft-dl li{display:grid;grid-template-columns:8.6em 1fr;align-items:baseline;padding:5px 0;font-size:14.5px;line-height:1.45;color:inherit}
+.ft>div:nth-child(n+3) .ft-dl li::after{content:none}
+.ft>div:nth-child(n+3) .ft-dl small{display:block!important;font-size:12.5px;color:var(--fm)}
+.ft>div:nth-child(n+3) .ft-dl small::after{content:none}
+.ft>div:nth-child(n+3) .ft-dl a{color:var(--fi)}
+.ft-base{margin-top:18px;padding-top:16px;gap:4px}
+}
