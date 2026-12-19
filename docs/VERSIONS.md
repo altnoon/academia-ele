@@ -30,7 +30,7 @@ Behind the page:
 
 ## Open at the v1 freeze
 
-- PRs #6 (logo in test chooser), #7 (brass consent checkbox), #10 (SEO markup) are open against `main`.
+- PRs #6 (logo in test chooser), #7 (brass consent checkbox), #10 (SEO markup) were open against `main`; merged into `v2` instead on 2026-12-19 (they will close when v2 goes to main).
 - `RESEND_API_KEY` not set yet, so the form uses the email fallback.
 - Real stats (students, pass rate) not provided.
 - Likely v2 work: dedicated Cambridge page, Elin Pelin page, Spanish for kids, self-hosted fonts, share image.
