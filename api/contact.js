@@ -5,15 +5,18 @@
 //   CONTACT_TO      who receives requests (comma-separated), default academia_ele@abv.bg
 //   CONTACT_FROM    sender, must be on a domain verified in Resend,
 //                   default "Academia ELE <forma@academiaele.eu>"
+//   SHEET_URL       optional; Apps Script web app that adds each request as a row
+//                   to the "ELE заявки от сайта" Google Sheet
+//   SHEET_TOKEN     shared secret the Apps Script checks
 
 const TO = (process.env.CONTACT_TO || 'academia_ele@abv.bg').split(',').map(s => s.trim()).filter(Boolean);
 const FROM = process.env.CONTACT_FROM || 'Academia ELE <forma@academiaele.eu>';
 
 const FIELDS = {
   name: 'Име', phone: 'Телефон', age: 'Възраст на детето', place: 'Локация',
-  lang: 'Език', prog: 'Програма', time: 'Удобно време за обаждане', note: 'От чат асистента'
+  lang: 'Език', prog: 'Програма', time: 'Удобно време за обаждане', note: 'От чат асистента', src: 'Откъде дойде'
 };
-const LIMIT = { name: 100, phone: 40, age: 60, place: 80, lang: 40, prog: 80, time: 20, note: 300 };
+const LIMIT = { name: 100, phone: 40, age: 60, place: 80, lang: 40, prog: 80, time: 20, note: 300, src: 120 };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, n);
@@ -41,6 +44,27 @@ function emailText(d, when) {
     '\n\nacademiaele.eu';
 }
 
+// Adds the request to the Google Sheet. Never blocks or breaks the reply to the visitor.
+async function saveToSheet(d, mailed) {
+  const url = process.env.SHEET_URL, token = process.env.SHEET_TOKEN;
+  if (!url || !token) return;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 6000);
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...d, mailed, token }),
+      redirect: 'follow',
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if (!r.ok) console.error('Sheet error', r.status);
+  } catch (e) {
+    console.error('Sheet request failed', e && e.name);
+  }
+}
+
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); return res.status(405).json({ ok: false }); }
@@ -64,7 +88,10 @@ module.exports = async (req, res) => {
   }
 
   const key = process.env.RESEND_API_KEY;
-  if (!key) return res.status(503).json({ ok: false, fallback: true });
+  if (!key) {
+    await saveToSheet(d, 'не (няма ключ за Resend, отворен е имейл)');
+    return res.status(503).json({ ok: false, fallback: true });
+  }
 
   const when = new Date().toLocaleString('bg-BG', { timeZone: 'Europe/Sofia', dateStyle: 'long', timeStyle: 'short' });
   try {
@@ -82,11 +109,14 @@ module.exports = async (req, res) => {
     });
     if (!r.ok) {
       console.error('Resend error', r.status, await r.text().catch(() => ''));
+      await saveToSheet(d, 'не (грешка при изпращане)');
       return res.status(502).json({ ok: false, fallback: true });
     }
+    await saveToSheet(d, 'да');
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('Resend request failed', e);
+    await saveToSheet(d, 'не (грешка при изпращане)');
     return res.status(502).json({ ok: false, fallback: true });
   }
 };

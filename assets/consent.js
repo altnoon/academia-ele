@@ -1,4 +1,4 @@
-/* Google Analytics 4 (G-ZR5FE5YLG3) with Consent Mode v2.
+/* Google Analytics 4 (G-ZR5FE5YLG3) with Consent Mode v2, plus Microsoft Clarity after consent.
    Nothing is stored until the visitor accepts: analytics_storage stays "denied"
    by default, and GA only sends cookieless pings. Choice is kept in localStorage. */
 (function () {
@@ -10,6 +10,19 @@
     gtag('consent', 'update', {
       analytics_storage: granted ? 'granted' : 'denied'
     });
+    if (granted) clarity();
+  }
+
+  /* Microsoft Clarity (heatmaps, session replays), project zvbprode2w.
+     Loaded only after the visitor accepts; it masks form fields by default. */
+  function clarity() {
+    if (window.clarity) return;
+    (function (c, l, a, r, i, t, y) {
+      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+    })(window, document, 'clarity', 'script', 'zvbprode2w');
+    window.clarity('consent');
   }
 
   if (choice === 'yes') { update(true); return; }
