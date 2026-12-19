@@ -6,7 +6,7 @@ const NAV=[
   {id:'home',label:'Начало',href:'index.html',sec:'main'},
   {id:'about',label:'За нас',href:'index.html#za-nas',sec:'za-nas'},
   {id:'programs',label:'Програми',href:'index.html#programi',sec:'programi'},
-  {id:'cambridge',label:'Cambridge',href:'index.html#cambridge',sec:'cambridge'},
+  {id:'cambridge',label:'Cambridge',href:'cambridge',sec:'cambridge'},
   {id:'places',label:'Локации',href:'index.html#lokacii',sec:'lokacii'},
   {id:'contact',label:'Контакти',href:'index.html#kontakti',sec:'kontakti'}
 ];
@@ -23,7 +23,7 @@ const IC={
   ig:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>',
   up:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
 };
-const brand=`<a class="brand" href="index.html" aria-label="Academia ELE, начало"><img src="assets/globe.png" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Английски и испански за деца</small></span></a>`;
+const brand=`<a class="brand" href="index.html" aria-label="Academia ELE, начало"><img src="assets/globe-s.webp" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Английски и испански за деца</small></span></a>`;
 const LOCSW=`<div class="locsw" role="group" aria-label="Изберете локация"><button type="button" data-loc="sofia">София</button><button type="button" data-loc="ep">Елин Пелин</button></div>`;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -96,7 +96,7 @@ if(f){
   <div class="ft">
   <div>${brand}<div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
   <div><ul class="ft-nav">${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li></ul></div>
+  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li><li><small>Страница</small><a href="elin-pelin">Академията в Елин Пелин</a></li></ul></div>
   <div><h4>Свържете се с нас</h4><ul class="ft-dl">
    <li><small>Администрация</small><a href="${tel(C.admin)}">${C.admin}</a></li>
    <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>
