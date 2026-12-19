@@ -17,7 +17,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/jost-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=2">
+<link rel="stylesheet" href="assets/ele.css?v=3">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -48,7 +48,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <p class="kicker">Español para niños</p>
       <h1 id="h-page">Испански <em>за деца и ученици</em></h1>
       <p class="sub">Топъл, мелодичен и лесен за започване език, който го говорят над 500 милиона души. В Академия ЕЛЕ в София и Елин Пелин децата учат испански от 4 години, в малки групи и с много разговор.</p>
-      <div class="acts"><a class="btn btn-gold arrow" href="index.html#kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="tel:+359897090575">Обади се: 0897 09 05 75</a></div>
+      <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="tel:+359897090575">Обади се: 0897 09 05 75</a></div>
     </div>
     <figure><img src="assets/r-montessori.webp" width="1000" height="667" alt="Светлата Монтесори зала на Академия ЕЛЕ с дълги маси и книги" fetchpriority="high" decoding="async"></figure>
   </div>
@@ -102,13 +102,13 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <p class="kicker" style="justify-content:center;color:var(--gold-soft)">Първа стъпка</p>
     <h2 id="h-end">¡Hola! Елате <em>да се запознаем</em></h2>
     <p class="lede">Безплатна лична консултация в София или Елин Пелин, без ангажимент.</p>
-    <div class="acts"><a class="btn btn-gold arrow" href="index.html#kontakti">Запази консултация</a><a class="btn btn-line" href="cambridge">Английски и Cambridge</a></div>
+    <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази консултация</a><a class="btn btn-line" href="cambridge">Английски и Cambridge</a></div>
   </div>
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=14"></script>
+<script src="assets/site.js?v=15"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
- if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'ispanski'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'ispanski'});else if(h.indexOf('#kontakti')>-1)ev('consult_click',{from:w||'button',page:'ispanski'})});
+ if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'ispanski'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'ispanski'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'ispanski'})});
 </script>
