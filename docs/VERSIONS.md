@@ -34,3 +34,9 @@ Behind the page:
 - `RESEND_API_KEY` not set yet, so the form uses the email fallback.
 - Real stats (students, pass rate) not provided.
 - Likely v2 work: dedicated Cambridge page, Elin Pelin page, Spanish for kids, self-hosted fonts, share image.
+
+## v2 changes
+
+- New pages `cambridge.html` (/cambridge: levels, ages, prep, FAQ) and `elin-pelin.html` (/elin-pelin). Linked from the nav (Cambridge), the home Cambridge and Elin Pelin blocks, and the footer. In the sitemap.
+- Placeholders (`.ph`) on /cambridge for the pass rate and the number of certified students.
+- Speed: page CSS moved from `index.html` to `assets/ele.css` (shared by all pages); fonts self-hosted in `assets/fonts` (Cyrillic + Latin, no Google Fonts); smaller image variants (`*-400.webp`, `globe-s.webp`, logo `.webp`).
