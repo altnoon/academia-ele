@@ -1261,16 +1261,13 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .tour-play:hover .tp-i,.tour-play:focus-visible .tp-i{transform:scale(1.07);background:#e2c48b}
 .tour-play .tp-t{position:absolute;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);text-align:left;font:400 clamp(22px,2.4vw,32px)/1.1 var(--serif)}
 .tour-play .tp-t small{display:block;margin-top:8px;font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d6b475}
-.tour-fs{position:absolute;z-index:3;border:0;margin:0;cursor:pointer;color:#efe9dd;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);display:none;align-items:center;gap:9px;padding:10px 16px 10px 13px;border-radius:999px;background:rgba(11,27,50,.6);backdrop-filter:blur(6px);font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
-.tour-fs:before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #d6b475}
-.tour-fs:hover,.tour-fs:focus-visible{background:rgba(11,27,50,.85)}
-/* desktop autoplay preview: keep a clear "watch" cue on top of the moving picture */
-.tour.playing:not(.manual) .tour-play{background:linear-gradient(0deg,rgba(11,27,50,.35),rgba(11,27,50,0) 40%)}
-.tour.playing:not(.manual) .tp-i,.tour.playing:not(.manual) .tp-t{opacity:0;transform:scale(.9);pointer-events:none}
-.tour.playing:not(.manual) .tour-fs{display:flex}
-.tour .tp-i,.tour .tp-t{transition:opacity .5s ease,transform .5s ease}
-.tour.manual.playing .tour-play,.tour.manual.playing .tour-chip{opacity:0;pointer-events:none}
-@media (max-width:760px){.tour{margin:0 calc(-1*var(--gutR,20px)) 14px calc(-1*var(--gutL,20px))}.tour-play .tp-i{width:72px;height:72px;margin:-36px 0 0 -36px}.tour-play .tp-i:after{left:29px;top:23px;border-width:13px 0 13px 20px}.tour-play .tp-i:before{inset:-9px}}
+/* minimal player (Des 2026-12-19): no controls bar; tap/click toggles play and pause */
+.tour .tp-i,.tour .tp-t,.tour-chip{transition:opacity .5s ease,transform .5s ease}
+.tour.playing .tour-play{background:transparent}
+.tour.playing .tp-i,.tour.playing .tp-t,.tour.playing .tour-chip{opacity:0;transform:scale(.92)}
+.tour.started:not(.playing) .tour-play{background:rgba(11,27,50,.28)}
+.tour.started:not(.playing) .tp-t{opacity:0}
+@media (max-width:760px){.tour{aspect-ratio:4/5;margin:0 calc(-1*var(--gutR,20px)) 14px calc(-1*var(--gutL,20px))}.tour-play .tp-i{width:72px;height:72px;margin:-36px 0 0 -36px}.tour-play .tp-i:after{left:29px;top:23px;border-width:13px 0 13px 20px}.tour-play .tp-i:before{inset:-9px}}
 
 /* Inner pages (cambridge.html, elin-pelin.html) */
 .phero{background:var(--navy);color:#efe9dd;padding:calc(150px + env(safe-area-inset-top,0px)) var(--gutR) clamp(64px,8vw,110px) var(--gutL)}
