@@ -80,13 +80,7 @@ if(h){
   };
   onScroll();addEventListener('scroll',onScroll,{passive:true});
 
-  /* highlight the section in view */
-  const links=[...h.querySelectorAll('.nav a')];
-  const secs=links.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean);
-  if(page==='home'&&'IntersectionObserver' in window&&secs.length){
-    const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===e.target.id&&e.target.id!=='main'))}})},{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(s=>{if(s.id!=='main')spy.observe(s)});
-  }
+  /* every menu item is its own page: the current page is marked from data-page, no scroll highlighting */
 }
 
 /* footer */

@@ -21,22 +21,20 @@ document.querySelectorAll('.how ol,.camb ol:not(.steps),.diff .cards,.progs,.who
  const req=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);ol.addEventListener('scroll',req,{passive:true});tick()})();
 
-/* walkthrough video: loads only near view; desktop autoplays muted, phones tap to play */
-(function(){var f=document.querySelector('.tour');if(!f)return;var v=f.querySelector('video'),b=f.querySelector('.tour-play');
-var c=navigator.connection||{},big=matchMedia('(min-width:900px) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-var auto=big&&!calm&&!c.saveData,src=(big&&!c.saveData)?v.dataset.hd:v.dataset.sd,seen=false;
+/* walkthrough video: loads only near view; desktop autoplays muted, phones get a vertical 4:5 cut and tap to play.
+   No controls bar: tapping the video plays or pauses it (Des, 2026-12-19). */
+(function(){var f=document.querySelector('.tour');if(!f)return;var v=f.querySelector('video'),b=f.querySelector('.tour-play'),chip=f.querySelector('.tour-chip');
+var c=navigator.connection||{},phone=matchMedia('(max-width:760px)').matches,big=matchMedia('(min-width:900px) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var auto=big&&!calm&&!c.saveData,src=phone?v.dataset.vert:(big&&!c.saveData)?v.dataset.hd:v.dataset.sd,seen=false,resume=false;
+v.poster=phone?v.dataset.vposter:v.dataset.poster;if(phone&&chip)chip.textContent='Видео · 0:45';
 function load(){if(!v.src){v.src=src;}}
-function play(){load();var p=v.play();if(p&&p.catch)p.catch(function(){f.classList.remove('playing')});f.classList.add('playing')}
-var fsb=f.querySelector('.tour-fs');
-b.addEventListener('click',function(){var wasAuto=f.classList.contains('playing');f.classList.add('manual');v.controls=true;
-  if(wasAuto){v.pause()}else{play()}if(window.ev)ev('tour_play',{auto:false,paused_preview:wasAuto})});
-fsb.addEventListener('click',function(e){e.stopPropagation();f.classList.add('manual');v.controls=true;v.currentTime=0;play();
-  var fs=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(fs)try{var r=fs.call(v);if(r&&r.catch)r.catch(function(){})}catch(x){}
-  if(window.ev)ev('tour_play',{auto:false,fullscreen:true})});
-v.addEventListener('pause',function(){if(!v.controls)f.classList.remove('playing')});
+function play(){load();f.classList.add('started','playing');var p=v.play();if(p&&p.catch)p.catch(function(){f.classList.remove('playing')})}
+v.addEventListener('play',function(){f.classList.add('playing')});
+v.addEventListener('pause',function(){f.classList.remove('playing')});
+b.addEventListener('click',function(){if(!v.paused){v.pause();if(window.ev)ev('tour_pause',{})}else{play();if(window.ev)ev('tour_play',{auto:false,vertical:phone})}});
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){
-  if(e.isIntersecting){if(auto&&!seen){seen=true;play()}else if(auto&&f.classList.contains('playing'))v.play()}
-  else if(!v.paused){v.pause();if(auto)f.classList.add('playing')}
+  if(e.isIntersecting){if(auto&&!seen){seen=true;play()}else if(resume){resume=false;play()}}
+  else if(!v.paused){resume=true;v.pause()}
 })},{threshold:.35}).observe(f)}
 })();
 }

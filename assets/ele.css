@@ -1322,3 +1322,9 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .bot .bot-f input::placeholder{color:#8f97a6}
 .bot .bot-f button{background:#16335c;color:#efe9dd;border:1px solid rgba(214,180,117,.45)}
 .bot .bot-f button:hover{background:#d6b475;color:#10284a;border-color:#d6b475}
+/* home overview teasers (За нас / Програми / Локации) */
+.progs.tease{grid-template-columns:repeat(3,minmax(0,1fr))}
+.progs.tease .prog figure{aspect-ratio:4/3}
+.progs.tease .prog figure img{object-position:50% 30%}
+.progs.tease .prog div{padding:26px 28px 30px}
+@media(max-width:900px){.progs.tease{grid-template-columns:1fr}}
