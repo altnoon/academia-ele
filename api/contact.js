@@ -44,26 +44,8 @@ function emailText(d, when) {
     '\n\nacademiaele.eu';
 }
 
-// Adds the request to the Google Sheet. Never blocks or breaks the reply to the visitor.
-async function saveToSheet(d, mailed) {
-  const url = process.env.SHEET_URL, token = process.env.SHEET_TOKEN;
-  if (!url || !token) return;
-  try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 6000);
-    const r = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...d, mailed, token }),
-      redirect: 'follow',
-      signal: ctrl.signal
-    });
-    clearTimeout(timer);
-    if (!r.ok) console.error('Sheet error', r.status);
-  } catch (e) {
-    console.error('Sheet request failed', e && e.name);
-  }
-}
+const sheet = require('./_sheet');
+const saveToSheet = (d, mailed) => sheet({ ...d, mailed });
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');

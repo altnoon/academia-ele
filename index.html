@@ -382,7 +382,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   <div class="bot-h"><span class="av" aria-hidden="true"></span><div><b id="bot-t">Асистентът на ELE</b><small>Отговаря веднага</small></div><button type="button" id="bot-x" aria-label="Затвори асистента"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="bot-log" id="bot-log" aria-live="polite"></div>
   <div class="chipsb" id="bot-chips"></div>
-  <form class="bot-f" id="bot-f" autocomplete="off"><label class="sr" for="bot-in">Вашият въпрос</label><input id="bot-in" placeholder="Напишете въпрос…" enterkeyhint="send"><button type="submit" aria-label="Изпрати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
+  <form class="bot-f" id="bot-f" autocomplete="off"><label class="sr" for="bot-in">Попитайте ни нещо</label><input id="bot-in" placeholder="Попитайте ни нещо…" maxlength="500" enterkeyhint="send"><button type="submit" aria-label="Изпрати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 </div>
 
 <script src="assets/site.js?v=14"></script>
@@ -523,8 +523,15 @@ const book=(fill)=>{fill=fill||!!st.p;ev('consult_click',{from:'chat',prefilled:
  if(fill){form.elements.prog.value=st.p;if(st.a!=null)form.elements.age.value=AGE[st.a];if(typeof st.g==='number')form.elements.lang.value=LN[st.g];if(st.l)form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
  say([fill?'Готово, попълних данните от теста във формата. Остава само вашето име и телефон.':'Отварям формата за консултация. Отнема по‑малко от минута.'],()=>{setTimeout(()=>{close(false);sl('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form.elements.name.focus({preventScroll:true}),RM?0:800)},RM?0:700)});
 };
-const KW=[[/тест|провер/i,()=>tests()],[/курс|програм|запиш|група|ниво|дете|детето|син|дъщер/i,()=>ask.age()],[/кога|започва|старт|септ|юли|лят/i,()=>ans('start')],[/cambridge|кеймбридж|изпит|сертиф|first|key|starters|movers|flyers|c1|c2|b2/i,()=>ans('exam')],[/цен|струва|такс|лв|евро|€|плащ/i,()=>ans('price')],[/адрес|къде|локац|софия|елин|телефон|имейл|карта/i,()=>ans('where')],[/език|англ|испан|немск|френск/i,()=>ans('langs')],[/подбир|избира|събесед/i,()=>ans('group')],[/човек|обад|свърж|директор|админ/i,()=>ans('human')]];
-sl('bot-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;inp.value='';add(esc(v),'u');const hit=KW.find(([r])=>r.test(v));if(hit)hit[1]();else say(['Не съм сигурен, че разбрах правилно. Мога да предам въпроса ви на екипа или да помогна с някоя от темите по-долу.'],()=>opts([['Говори с човек',()=>ans('human'),1],...MENU.slice(0,4)]))});
+const KW=[[/тест|провер/i,()=>tests(),'тестове'],[/курс|програм|запиш|група|ниво|дете|детето|син|дъщер/i,()=>ask.age(),'курс'],[/кога|започва|старт|септ|юли|лят/i,()=>ans('start'),'начало'],[/cambridge|кеймбридж|изпит|сертиф|first|key|starters|movers|flyers|c1|c2|b2/i,()=>ans('exam'),'Cambridge'],[/цен|струва|такс|лв|евро|€|плащ/i,()=>ans('price'),'цена'],[/адрес|къде|локац|софия|елин|телефон|имейл|карта/i,()=>ans('where'),'адреси'],[/език|англ|испан|немск|френск/i,()=>ans('langs'),'езици'],[/подбир|избира|събесед/i,()=>ans('group'),'групи'],[/човек|обад|свърж|директор|админ/i,()=>ans('human'),'екип']];
+/* "Попитайте ни нещо": every typed question goes to the academy's inquiry sheet, so the team sees what parents really ask */
+const pageT0=Date.now();let asked=0;
+const logQ=(q,topic)=>{ev('chat_question',{topic:topic||'none',len:q.length});if(++asked>8)return;let src='';try{src=sessionStorage.getItem('ele-src')||''}catch(_){}
+ fetch('/api/question',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,topic:topic||'',src,t:Date.now()-pageT0}),keepalive:true}).catch(()=>{})};
+const askUs=()=>{say(['Напишете въпроса си в полето отдолу. Ще го предам на екипа, а ако знам отговора, ще ви кажа веднага.'],()=>{opts(MENU.filter(m=>m[0]!=='Попитайте ни нещо'));inp.focus({preventScroll:true})})};
+let told=0;const unknown=q=>{if(form.elements.note)form.elements.note.value=('Въпрос: '+q).slice(0,300);
+ say(told++?['Благодаря, предадох и този въпрос на екипа.']:['Благодаря за въпроса! Предадох го на екипа на академията.','Ако искате да ви отговорим лично, оставете телефон и ще ви се обадим до един работен ден. Или звънете сега на '+TEL+'.'],()=>opts([['Оставям телефон',()=>book(),1],['Ще звънна',()=>{ev('phone_click',{where:'chat_question'});location.href='tel:+359897090575'}],['Към темите',()=>opts(MENU)]]))};
+sl('bot-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim().slice(0,500);if(!v)return;inp.value='';add(esc(v),'u');const hit=KW.find(([r])=>r.test(v));logQ(v,hit&&hit[2]);if(hit)hit[1]();else unknown(v)});
 
 /* tests inside the assistant */
 const T={
@@ -571,7 +578,7 @@ const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
  ev('test_complete',{test:k});say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
  q()};
 const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Английски или испански?',()=>runTest('lang')],['Първа проверка по испански',()=>runTest('es')]]));
-MENU.splice(1,0,['Тест за ниво',()=>tests()]);
+MENU.splice(1,0,['Тест за ниво',()=>tests()]);MENU.push(['Попитайте ни нещо',()=>askUs()]);
 if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.classList.toggle('at-tests',on.size>0)});['testove','site-footer'].forEach(id=>sl(id)&&io.observe(sl(id)))}
 /* test chooser pop-up: opens automatically once per visitor (~7s after scrolling past the cover, or 15s), and from the floating button */
 {let done=false;try{done=localStorage.getItem('ele-tinv2')}catch(e){}
