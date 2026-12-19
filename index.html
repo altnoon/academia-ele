@@ -1151,13 +1151,13 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .tour-play:hover .tp-i,.tour-play:focus-visible .tp-i{transform:scale(1.07);background:#e2c48b}
 .tour-play .tp-t{position:absolute;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);text-align:left;font:400 clamp(22px,2.4vw,32px)/1.1 var(--serif)}
 .tour-play .tp-t small{display:block;margin-top:8px;font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d6b475}
-.tour-play .tp-m{position:absolute;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);display:none;align-items:center;gap:9px;padding:10px 16px 10px 13px;border-radius:999px;background:rgba(11,27,50,.6);backdrop-filter:blur(6px);font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
-.tour-play .tp-m:before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #d6b475}
-.tour-play:hover .tp-m{background:rgba(11,27,50,.85)}
+.tour-fs{position:absolute;z-index:3;border:0;margin:0;cursor:pointer;color:#efe9dd;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);display:none;align-items:center;gap:9px;padding:10px 16px 10px 13px;border-radius:999px;background:rgba(11,27,50,.6);backdrop-filter:blur(6px);font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
+.tour-fs:before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #d6b475}
+.tour-fs:hover,.tour-fs:focus-visible{background:rgba(11,27,50,.85)}
 /* desktop autoplay preview: keep a clear "watch" cue on top of the moving picture */
 .tour.playing:not(.manual) .tour-play{background:linear-gradient(0deg,rgba(11,27,50,.35),rgba(11,27,50,0) 40%)}
 .tour.playing:not(.manual) .tp-i,.tour.playing:not(.manual) .tp-t{opacity:0;transform:scale(.9);pointer-events:none}
-.tour.playing:not(.manual) .tp-m{display:flex}
+.tour.playing:not(.manual) .tour-fs{display:flex}
 .tour .tp-i,.tour .tp-t{transition:opacity .5s ease,transform .5s ease}
 .tour.manual.playing .tour-play,.tour.manual.playing .tour-chip{opacity:0;pointer-events:none}
 @media (max-width:760px){.tour{margin:0 calc(-1*var(--gutR,20px)) 14px calc(-1*var(--gutL,20px))}.tour-play .tp-i{width:72px;height:72px;margin:-36px 0 0 -36px}.tour-play .tp-i:after{left:29px;top:23px;border-width:13px 0 13px 20px}.tour-play .tp-i:before{inset:-9px}}
@@ -1381,7 +1381,8 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
     <figure class="tour rv" id="razhodka">
       <video class="tour-v" muted playsinline loop preload="none" poster="assets/walkthrough-poster.webp" width="1920" height="1080" aria-label="Видео разходка из Академия ЕЛЕ в София: оранжевата стая, синята стая, Монтесори залата, библиотеката и кухнята" data-hd="assets/walkthrough-1080.mp4" data-sd="assets/walkthrough-720.mp4"></video>
       <span class="tour-chip" aria-hidden="true">Видео · 0:47</span>
-      <button class="tour-play" type="button" aria-label="Пусни видео разходката (0:47)"><span class="tp-i" aria-hidden="true"></span><span class="tp-t">Разходка из академията<small>Натиснете, за да гледате</small></span><span class="tp-m" aria-hidden="true">Гледай на цял екран</span></button>
+      <button class="tour-play" type="button" aria-label="Пусни видео разходката (0:47)"><span class="tp-i" aria-hidden="true"></span><span class="tp-t">Разходка из академията<small>Натиснете, за да гледате</small></span></button>
+      <button class="tour-fs" type="button" aria-label="Гледай на цял екран">На цял екран</button>
     </figure>
     <div class="gal rv">
       <figure class="g1"><img src="assets/r-library.webp" width="900" height="1308" decoding="async" alt="Светещият надпис LIBRARY и дете, което подрежда стената с конструктор" loading="lazy"><figcaption>Библиотеката</figcaption></figure>
@@ -1846,9 +1847,12 @@ var c=navigator.connection||{},big=matchMedia('(min-width:900px) and (pointer:fi
 var auto=big&&!calm&&!c.saveData,src=(big&&!c.saveData)?v.dataset.hd:v.dataset.sd,seen=false;
 function load(){if(!v.src){v.src=src;}}
 function play(){load();var p=v.play();if(p&&p.catch)p.catch(function(){f.classList.remove('playing')});f.classList.add('playing')}
+var fsb=f.querySelector('.tour-fs');
 b.addEventListener('click',function(){var wasAuto=f.classList.contains('playing');f.classList.add('manual');v.controls=true;
-  if(wasAuto){v.currentTime=0;var fs=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(fs)try{var r=fs.call(v);if(r&&r.catch)r.catch(function(){})}catch(e){}}
-  play();if(window.ev)ev('tour_play',{auto:false,from_preview:wasAuto})});
+  if(wasAuto){v.pause()}else{play()}if(window.ev)ev('tour_play',{auto:false,paused_preview:wasAuto})});
+fsb.addEventListener('click',function(e){e.stopPropagation();f.classList.add('manual');v.controls=true;v.currentTime=0;play();
+  var fs=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(fs)try{var r=fs.call(v);if(r&&r.catch)r.catch(function(){})}catch(x){}
+  if(window.ev)ev('tour_play',{auto:false,fullscreen:true})});
 v.addEventListener('pause',function(){if(!v.controls)f.classList.remove('playing')});
 if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){
   if(e.isIntersecting){if(auto&&!seen){seen=true;play()}else if(auto&&f.classList.contains('playing'))v.play()}
