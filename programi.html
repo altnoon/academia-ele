@@ -17,7 +17,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/jost-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=5">
+<link rel="stylesheet" href="assets/ele.css?v=6">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -48,7 +48,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <p class="kicker">Записванията за 2026/27 са отворени</p>
       <h1 id="h-page">Програми <em>за деца и ученици</em></h1>
       <p class="sub">Английски и испански от 4 години до гимназията, в малки групи по възраст и ниво. Годишна програма от 15 септември, лятна практика през юли и подготовка за сертификатите на Cambridge.</p>
-      <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="cambridge">Изпитите на Cambridge</a></div>
+      <div class="acts"><a class="btn btn-gold arrow" href="lokacii#kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="cambridge">Изпитите на Cambridge</a></div>
     </div>
     <figure><img src="assets/lounge.webp" width="570" height="710" alt="Кът в Академия ЕЛЕ с надпис academia ele и лавандула на масата" fetchpriority="high" decoding="async"></figure>
   </div>
@@ -61,7 +61,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <p class="lede">Авторски програми на английски и <a href="ispanski" style="color:inherit">испански</a>. Приемаме нови ученици през цялата година.</p>
     </div>
     <div class="progs">
-      <a class="prog" href="kontakti" data-prog="Годишна езикова програма">
+      <a class="prog" href="lokacii#kontakti" data-prog="Годишна езикова програма">
         <figure><img src="assets/r-prog-year.webp" width="1280" height="853" decoding="async" alt="Синята зала в Академия ЕЛЕ с надпис Today a reader, tomorrow a leader и маси за групови занятия" loading="lazy"></figure>
         <div>
           <span class="tag">Годишна програма · 15 септември до края на юни</span>
@@ -71,7 +71,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
           <span class="more arrow">Запиши се </span>
         </div>
       </a>
-      <a class="prog" href="kontakti" data-prog="Лятна практика (юли)">
+      <a class="prog" href="lokacii#kontakti" data-prog="Лятна практика (юли)">
         <figure><img src="assets/r-prog-summer.webp" width="1280" height="853" decoding="async" alt="Дете минава покрай дървената карта на света в Оранжевата зала" loading="lazy"></figure>
         <div>
           <span class="tag">Лятна практика · юли</span>
@@ -111,7 +111,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <li style="--p:3"><figure><img src="assets/st-3.webp" width="620" height="462" decoding="async" loading="lazy" alt="Отворена тетрадка, моливи и балонче за реплика"></figure><b>Лично събеседване</b><p>Срещаме се с детето, за да видим нивото, интересите и социалната му зрялост.</p></li>
       <li style="--p:4"><figure><img src="assets/st-4.webp" width="620" height="462" decoding="async" loading="lazy" alt="Ученическа раница, книги и глобус"></figure><b>Група и първо занятие</b><p>Предлагаме групата, в която ще се развива най-добре, и детето започва.</p></li>
     </ol>
-    <div class="how-cta"><a class="btn arrow" href="kontakti">Започнете със стъпка 01 </a><a class="tel" href="tel:+359897090575">или ни се обадете на <b>0897 09 05 75</b></a></div>
+    <div class="how-cta"><a class="btn arrow" href="lokacii#kontakti">Започнете със стъпка 01 </a><a class="tel" href="tel:+359897090575">или ни се обадете на <b>0897 09 05 75</b></a></div>
   </div>
 </section>
 
@@ -132,14 +132,14 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <p class="kicker" style="justify-content:center;color:var(--gold-soft)">Първа стъпка</p>
     <h2 id="h-end">Изберете програмата <em>заедно с нас</em></h2>
     <p class="lede">Безплатна лична консултация, без ангажимент.</p>
-    <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази консултация</a><a class="btn btn-line" href="lokacii">Нашите локации</a></div>
+    <div class="acts"><a class="btn btn-gold arrow" href="lokacii#kontakti">Запази консултация</a><a class="btn btn-line" href="lokacii">Нашите локации</a></div>
   </div>
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=19"></script>
+<script src="assets/site.js?v=20"></script>
 <script src="assets/rows.js?v=2"></script>
-<script src="assets/bot.js?v=1"></script>
+<script src="assets/bot.js?v=2"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'programi'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'programi'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'programi'})});

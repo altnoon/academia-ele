@@ -1,6 +1,6 @@
 /* Assistant, free tests and the test chooser, shared by every page.
    On a page with the consultation form (#lead) a booking fills it and scrolls there;
-   elsewhere the answers are kept in sessionStorage 'ele-prefill' and lead.js fills the form on /kontakti. */
+   elsewhere the answers are kept in sessionStorage 'ele-prefill' and lead.js fills the form on /lokacii. */
 (function(){
 if(!window.ev)window.ev=function(){};
 const sl=id=>document.getElementById(id);
@@ -11,7 +11,7 @@ if(!real)form.innerHTML='<input name="note"><input name="prog"><input name="age"
 const goLead=()=>{const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(real){sl('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>real.elements.name.focus({preventScroll:true}),RM?0:800);return}
  const d={};['note','prog','age','lang','place'].forEach(k=>{if(form.elements[k].value)d[k]=form.elements[k].value});
- try{sessionStorage.setItem('ele-prefill',JSON.stringify(d))}catch(e){}location.href='kontakti#kontakti'};
+ try{sessionStorage.setItem('ele-prefill',JSON.stringify(d))}catch(e){}location.href='lokacii#kontakti'};
 /* assistant: guided answers from the academy's own information */
 {
 const fab=sl('bot-fab'),box=sl('bot'),log=sl('bot-log'),chips=sl('bot-chips'),inp=sl('bot-in');
