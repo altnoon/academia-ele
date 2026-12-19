@@ -6,9 +6,11 @@
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 gtag('js',new Date());gtag('config','G-ZR5FE5YLG3');
+window.ev=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR5FE5YLG3"></script>
 <script src="assets/consent.js?v=2" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
 <title>Академия ЕЛЕ · Английски и испански за деца</title>
 <meta name="description" content="Академия ЕЛЕ: английски и испански за деца и ученици в София и Елин Пелин. Грижа за най-малките, подготовка за сертификатите на Cambridge, лятна практика.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1463,6 +1465,11 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 
 <script src="assets/site.js?v=12"></script>
 <script>
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
+ if(h.startsWith('tel:'))ev('phone_click',{where:w});else if(h.startsWith('mailto:'))ev('email_click',{where:w});else if(h==='#kontakti')ev('consult_click',{from:w||'button'})});
+{const f=document.getElementById('lead');if(f)f.addEventListener('focusin',()=>ev('form_start'),{once:true})}
+</script>
+<script>
 {
 const ICON={
   crest:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 5h20v11c0 6-4.5 9.5-10 11.5C10.5 25.5 6 22 6 16z"/><path d="M11 12h10M11 16h10M16 9v13"/></svg>',
@@ -1529,7 +1536,7 @@ form.addEventListener('submit',async e=>{
   if(r&&r.ok&&j.ok){showDone(MSG);if(window.gtag)gtag('event','generate_lead',{form:'consultation',lang:d.lang,place:d.place});return}
   if(!r||j.fallback||r.status===404||r.status>=500){
     /* sending isn't switched on (or failed): hand the request to the visitor's email app so it isn't lost */
-    const href=mailto(d);
+    const href=mailto(d);ev('lead_mailto_fallback',{lang:d.lang,place:d.place});
     showDone('Остава една стъпка: натиснете „Изпрати“ в имейла, който отворихме с данните ви. Ако не се е отворил, <a href="'+href.replace(/"/g,'&quot;')+'">изпратете заявката по имейл</a> или звънете на '+TELA+'.');
     location.href=href;return}
   fail.innerHTML='Нещо не се получи. Проверете данните и опитайте отново или звънете на '+TELA+'.';fail.hidden=false;
@@ -1590,7 +1597,7 @@ const rec=()=>{
  if(form.elements.note)form.elements.note.value='Препоръка: '+title;
  say(['Благодаря! Ето какво бих препоръчал:',{html:`<small>${tag} · ${place}</small><strong>${title}</strong>${text}`,cls:'rcard'},'Най-добрата следваща стъпка е безплатна консултация. Да попълня формата с този избор?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Започни отначало',()=>ask.age()],['Друг въпрос',()=>opts(MENU)]]));
 };
-const book=(fill)=>{fill=fill||!!st.p;
+const book=(fill)=>{fill=fill||!!st.p;ev('consult_click',{from:'chat',prefilled:fill?1:0});
  if(fill){form.elements.prog.value=st.p;if(st.a!=null)form.elements.age.value=AGE[st.a];if(typeof st.g==='number')form.elements.lang.value=LN[st.g];if(st.l)form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
  say([fill?'Готово, попълних данните от теста във формата. Остава само вашето име и телефон.':'Отварям формата за консултация. Отнема по‑малко от минута.'],()=>{setTimeout(()=>{close(false);sl('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form.elements.name.focus({preventScroll:true}),RM?0:800)},RM?0:700)});
 };
@@ -1626,7 +1633,7 @@ const T={
 const LN=['Английски','Испански'];
 const EU=s=>s<=1?['A0','От нулата','Започвате начисто, а това е най-хубавото: правилните навици още от първия урок.']:s<=3?['A1','Първи думи','Познавате основите. Ще ви поставим в група, която продължава точно оттам.']:['A1+','Уверено начало','Добра основа! Вероятно сте готови за ниво A2.'];
 const SK=['четенето','слушането','писането','говоренето','изпитната обстановка'];
-const runTest=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
+const runTest=k=>{const t=T[k];ev('test_start',{test:k});let i=0,s=0;const weak=[],tally=[0,0,0,0];
  if(t.sub){say(t.intro,()=>opts(t.sub.map(([l,g,kk])=>[l,()=>{st.g=g;const u=T[kk];i=0;s=0;say(['Чудесно! Започваме.'],()=>runQ(kk))}])));return}
  say(t.intro,()=>opts([['Да започваме!',()=>runQ(k),1],['Друг тест',()=>tests()]]))};
 const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
@@ -1639,7 +1646,7 @@ const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
   if(t.age!=null)st.a=t.age;if(t.g!=null)st.g=t.g;st.p=t.prog;
   const sc=t.self||t.pick?'':' · '+s+' от '+t.q.length+' верни';
   if(form.elements.note)form.elements.note.value=t.name+sc+': '+r[0]+' · '+r[1];
- say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
+ ev('test_complete',{test:k});say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
  q()};
 const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Английски или испански?',()=>runTest('lang')],['Първа проверка по испански',()=>runTest('es')]]));
 MENU.splice(1,0,['Тест за ниво',()=>tests()]);
@@ -1655,7 +1662,7 @@ if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObser
   ['es','Испански от нулата','Първа проверка по испански','Пет кратки въпроса, които може да направите заедно с детето. Ще разберете откъде да започне.','5 въпроса · 2 мин.']];
  const blocked=()=>!box.hidden||root.classList.contains('at-contact')||root.classList.contains('lock')||sl('tinv');
  const inv=(auto)=>{if(sl('tinv')||!box.hidden)return;if(auto){if(done||blocked())return}
-  done=true;try{localStorage.setItem('ele-tinv2','1')}catch(e){}
+  done=true;try{localStorage.setItem('ele-tinv2','1')}catch(e){}ev('test_chooser_open',{auto:auto?1:0});
   removeEventListener('scroll',chk);clearInterval(iv);clearTimeout(tipT);sl('bot-tip')?.remove();const prevFocus=document.activeElement;
   const bg=document.createElement('div');bg.className='tinv-bg';bg.id='tinv';
   bg.innerHTML='<div class="tinv" role="dialog" aria-modal="true" aria-labelledby="ti-t"><button type="button" class="ti-x" aria-label="Затвори">×</button><div class="ti-h"><img src="assets/globe.png" alt="" width="46" height="46"><p><b>Асистентът на ELE</b><i>Безплатни тестове · 2–3 минути</i></p></div><div class="ti-in"><small>'+(auto?'Преди да продължите…':'Безплатни тестове')+'</small><strong id="ti-t">Проверете нивото си <em>за минути</em></strong><p>Изберете тест и асистентът ще ви води въпрос по въпрос, направо в чата. Резултатът е веднага, без регистрация.</p><ul class="ti-list">'+L.map(([k,w,t,d,m,f])=>'<li><button type="button" class="ti-t'+(f?' feat':'')+'" data-k="'+k+'"><em>'+w+'</em><b>'+t+'</b><span>'+d+'</span><i>'+m+'</i></button></li>').join('')+'</ul></div></div>';
@@ -1675,7 +1682,7 @@ if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObser
  if(!done){addEventListener('scroll',chk,{passive:true});chk();iv=setInterval(()=>{if(Date.now()-t0>15000)inv(true)},1000)}
 }
 document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.test;const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],()=>runTest(k));else{add(esc(T[k].name),'u');runTest(k)}}));
-const open=()=>{clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
+const open=()=>{if(box.hidden)ev('chat_open');clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
  if(!started){started=true;say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Мога да ви помогна да изберете курс, да отговоря на въпроси или да запазя безплатна консултация. С какво да започнем?'],()=>opts(MENU))}
  setTimeout(()=>(innerWidth>760?inp:sl('bot-x')).focus({preventScroll:true}),50)};
 const close=(ret=true)=>{box.hidden=true;document.documentElement.classList.remove('bot-open');fab.setAttribute('aria-expanded','false');if(ret)fab.focus()};
@@ -1757,7 +1764,7 @@ addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Ели
  const step=html=>{box.innerHTML='<div class="qz-step flash">'+html+'</div>'};
  const bar=()=>'<div class="qz-bar" aria-hidden="true"><i style="width:'+Math.round(i/Q.length*100)+'%"></i></div>';
  const ask=()=>{const q=Q[i];step(bar()+'<small class="qz-n">Въпрос '+(i+1)+' от '+Q.length+'</small><h3 lang="en">'+q[0]+'</h3><div class="qz-opts">'+q[1].map((o,k)=>'<button type="button" lang="en" data-k="'+k+'">'+o+'</button>').join('')+'</div>');box.querySelector('button').focus({preventScroll:true})};
- const book=(lvl,prog)=>{if(form){form.elements.age.value=age;form.elements.prog.value=prog;if(form.elements.lang)form.elements.lang.value='Английски'}document.getElementById('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form&&form.elements.name.focus({preventScroll:true}),RM?0:800)};
+ const book=(lvl,prog)=>{ev('consult_click',{from:'quiz'});if(form){form.elements.age.value=age;form.elements.prog.value=prog;if(form.elements.lang)form.elements.lang.value='Английски'}document.getElementById('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form&&form.elements.name.focus({preventScroll:true}),RM?0:800)};
  const done=()=>{const l=L[score];const prog=age==='11–14 години'||age==='15+ / възрастен'?'Подготовка за международен изпит':'Годишна езикова програма';
   step('<small class="qz-n">Ориентировъчно ниво · '+score+' от '+Q.length+' верни</small><div class="qz-res"><b>'+l[0]+'</b><h3>Cambridge '+l[1]+'</h3><p>'+l[2]+' Точното ниво определяме на безплатното събеседване.</p></div><div class="qz-acts"><a class="btn arrow" href="#kontakti" id="qz-book">Запази безплатно събеседване </a><button type="button" class="alt" id="qz-again">Започни отначало</button></div>');
   box.querySelector('#qz-book').addEventListener('click',e=>{e.preventDefault();book(l,prog)});box.querySelector('#qz-again').addEventListener('click',start);box.querySelector('#qz-book').focus({preventScroll:true})};
