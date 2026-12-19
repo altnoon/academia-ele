@@ -1351,3 +1351,15 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .mapc figcaption b{font-weight:400;color:#efe9dd}
 .mapc figcaption a{margin-left:auto;font-size:14px;color:#d6b475}
 @media(max-width:900px){.mapgrid{grid-template-columns:1fr}.mapc figcaption a{margin-left:0}}
+
+/* UX pass (2026-12-19): steps beside the form, softer timeline, one overlay at a time on phones */
+.cta .next{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px;counter-reset:nx}
+.cta .next li{counter-increment:nx;display:grid;grid-template-columns:34px 1fr;column-gap:14px;align-items:baseline}
+.cta .next li::before{content:"0" counter(nx);grid-row:span 2;font:italic 500 19px/1 var(--serif);color:var(--gold-soft)}
+.cta .next b{font-weight:400;font-size:16px;color:#efe9dd}
+.cta .next span{font-size:14px;color:#c9c2b4;line-height:1.45}
+.cta .next+dl{margin-top:30px}
+@media(max-width:760px){.cta .next{margin-top:18px;gap:10px}.cta .next span{display:none}.cta .next li::before{font-size:17px}}
+.how-js li b,.how-js li p{opacity:.55}
+.mask{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+@media(max-width:760px){html:not(.scrolled):not(.bot-open) .bot-fab{opacity:0;pointer-events:none;transform:translateY(10px)}}
