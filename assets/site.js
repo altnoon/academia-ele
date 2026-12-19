@@ -5,9 +5,9 @@
 const NAV=[
   {id:'home',label:'Начало',href:'index.html',sec:'main'},
   {id:'about',label:'За нас',href:'za-nas',sec:'za-nas'},
-  {id:'programs',label:'Програми',href:'index.html#programi',sec:'programi'},
+  {id:'programs',label:'Програми',href:'programi',sec:'programi'},
   {id:'cambridge',label:'Cambridge',href:'cambridge',sec:'cambridge'},
-  {id:'places',label:'Локации',href:'index.html#lokacii',sec:'lokacii'},
+  {id:'places',label:'Локации',href:'lokacii',sec:'lokacii'},
   {id:'contact',label:'Контакти',href:'kontakti',sec:'kontakti'}
 ];
 const C={

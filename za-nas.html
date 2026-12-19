@@ -133,7 +133,8 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=15"></script>
+<script src="assets/site.js?v=16"></script>
+<script src="assets/rows.js?v=1"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'za-nas'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'za-nas'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'za-nas'})});
