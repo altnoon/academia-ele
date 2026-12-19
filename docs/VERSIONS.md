@@ -11,6 +11,7 @@ Snapshots so far:
 | Snapshot | Commit | What it is |
 |---|---|---|
 | `release-2026-12-19` | `f2d696d` | The site as it was live on the morning of 2026-12-19 (PRs #1–#9). Formerly called "v1". |
+| `release-2026-12-19-b` | `56c6dad` | First publish of staging (PR #35): За нас, Програми, Локации, Контакти, Испански pages; home shortened to teasers. |
 
 The old `v1` and `v2` branch names are retired: `v1` became `release-2026-12-19`, `v2` became `staging`.
 Tag pushes are refused from the build environment, so snapshots are branches, not tags.
