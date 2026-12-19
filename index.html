@@ -7,9 +7,10 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
 gtag('js',new Date());gtag('config','G-ZR5FE5YLG3');
 window.ev=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
+try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.search),u=['utm_source','utm_medium','utm_campaign'].map(function(k){return q.get(k)}).filter(Boolean).join(' / '),rf='';try{rf=document.referrer&&new URL(document.referrer).hostname}catch(e){}sessionStorage.setItem('ele-src',(u||(rf&&rf!==location.hostname?rf:'директно')).slice(0,120))}}catch(e){}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZR5FE5YLG3"></script>
-<script src="assets/consent.js?v=2" defer></script>
+<script src="assets/consent.js?v=3" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 <title>Академия ЕЛЕ · Английски и испански за деца</title>
 <meta name="description" content="Академия ЕЛЕ: английски и испански за деца и ученици в София и Елин Пелин. Грижа за най-малките, подготовка за сертификатите на Cambridge, лятна практика.">
@@ -23,6 +24,7 @@ window.ev=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
 <meta property="og:description" content="Английски и испански за деца и ученици в София и Елин Пелин. Подготовка за Cambridge, малки групи, безплатна консултация.">
 <meta property="og:image" content="https://academiaele.eu/assets/hero.webp">
 <link rel="canonical" href="https://academiaele.eu/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "@id": "https://academiaele.eu/#org", "name": "Академия ЕЛЕ", "alternateName": "Academia ELE", "url": "https://academiaele.eu/", "logo": "https://academiaele.eu/assets/globe.png", "image": "https://academiaele.eu/assets/hero.webp", "description": "Английски и испански за деца и ученици в София и Елин Пелин. Подготовка за изпитите Cambridge, малки групи, безплатна консултация.", "email": "academia_ele@abv.bg", "telephone": "+359897090575", "foundingDate": "2012", "areaServed": ["София", "Елин Пелин"], "knowsLanguage": ["bg", "en", "es"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Курсове", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Английски език за деца и ученици", "inLanguage": "en", "provider": {"@id": "https://academiaele.eu/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Испански език за деца и ученици", "inLanguage": "es", "provider": {"@id": "https://academiaele.eu/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Подготовка за изпитите Cambridge English", "inLanguage": "en", "provider": {"@id": "https://academiaele.eu/#org"}}}]}, "location": [{"@type": "Place", "name": "Академия ЕЛЕ · София", "telephone": "+359897090575", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Слатинска“, бл. 44", "addressLocality": "София", "addressCountry": "BG"}}, {"@type": "Place", "name": "Академия ЕЛЕ · Елин Пелин", "telephone": "+359897090575", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Никола Вапцаров“ 1", "addressLocality": "Елин Пелин", "addressCountry": "BG"}}]}</script>
 <style>
 /* home page only; the shared look and the design plan live in assets/site.css */
 /* v2.0: enrolment badge, proof band, course finder, teachers, Cambridge ladder, how we start, quotes by the form */
@@ -1528,7 +1530,7 @@ form.addEventListener('submit',async e=>{
   e.preventDefault();form.dataset.tried='1';fail.hidden=true;
   const bad=check();if(bad){bad.focus();return}
   const d={};for(const k of Object.keys(LBL))d[k]=(form.elements[k]&&form.elements[k].value||'').trim();
-  d.ok=form.elements.ok.checked;d.website=form.elements.website.value;d.t=Date.now()-fShown;
+  d.ok=form.elements.ok.checked;try{d.src=sessionStorage.getItem('ele-src')||''}catch(_){}d.website=form.elements.website.value;d.t=Date.now()-fShown;
   send.setAttribute('aria-busy','true');send.disabled=true;
   let r=null,j={};
   try{r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});j=await r.json().catch(()=>({}))}catch(_){}
