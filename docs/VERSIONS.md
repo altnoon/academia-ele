@@ -39,4 +39,4 @@ Behind the page:
 
 - New pages `cambridge.html` (/cambridge: levels, ages, prep, FAQ) and `elin-pelin.html` (/elin-pelin). Linked from the nav (Cambridge), the home Cambridge and Elin Pelin blocks, and the footer. In the sitemap.
 - Placeholders (`.ph`) on /cambridge for the pass rate and the number of certified students.
-- Speed: page CSS moved from `index.html` to `assets/ele.css` (shared by all pages); fonts self-hosted in `assets/fonts` (Cyrillic + Latin, no Google Fonts); smaller image variants (`*-400.webp`, `*-640.webp`, `globe-s.webp`, logo `.webp`).
+- Speed: page CSS moved from `index.html` to `assets/ele.css` (shared by all pages); fonts self-hosted in `assets/fonts` (Cyrillic + Latin, no Google Fonts); smaller image variants (`*-400.webp`, `globe-s.webp`, logo `.webp`).
