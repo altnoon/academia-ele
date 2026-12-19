@@ -28,12 +28,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/za-nas",
-      "destination": "/#za-nas",
-      "permanent": true
-    }
   ]
 }
