@@ -40,3 +40,6 @@ Behind the page:
 - New pages `cambridge.html` (/cambridge: levels, ages, prep, FAQ) and `elin-pelin.html` (/elin-pelin). Linked from the nav (Cambridge), the home Cambridge and Elin Pelin blocks, and the footer. In the sitemap.
 - Placeholders (`.ph`) on /cambridge for the pass rate and the number of certified students.
 - Speed: page CSS moved from `index.html` to `assets/ele.css` (shared by all pages); fonts self-hosted in `assets/fonts` (Cyrillic + Latin, no Google Fonts); smaller image variants (`*-400.webp`, `globe-s.webp`, logo `.webp`).
+- New page `ispanski.html` (/ispanski, Spanish for kids). Linked from home programmes, the Elin Pelin page and the footer. In the sitemap.
+- Share image `assets/og-share.jpg` (1200×630) used as og:image on every page.
+- The live site (`main`) got the Cambridge and Elin Pelin pages and the speed work on 2026-12-19 (PR #18), with confirmed facts in place of the Cambridge placeholders.

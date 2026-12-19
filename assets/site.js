@@ -96,7 +96,7 @@ if(f){
   <div class="ft">
   <div>${brand}<div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
   <div><ul class="ft-nav">${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li><li><small>Страница</small><a href="elin-pelin">Академията в Елин Пелин</a></li></ul></div>
+  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li><li><small>Страница</small><a href="elin-pelin">Академията в Елин Пелин</a></li><li><small>Език</small><a href="ispanski">Испански за деца</a></li></ul></div>
   <div><h4>Свържете се с нас</h4><ul class="ft-dl">
    <li><small>Администрация</small><a href="${tel(C.admin)}">${C.admin}</a></li>
    <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>

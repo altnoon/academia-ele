@@ -25,7 +25,10 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <meta name="theme-color" content="#10284a">
 <meta property="og:title" content="Английски и испански за деца в Елин Пелин · Академия ЕЛЕ">
 <meta property="og:description" content="Езикова академия в центъра на Елин Пелин от 2012 г.: английски и испански за деца и ученици, подготовка за Cambridge, малки групи. ул. „Никола Вапцаров“ 1.">
-<meta property="og:image" content="https://academiaele.eu/assets/kids.webp">
+<meta property="og:image" content="https://academiaele.eu/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Академия ЕЛЕ: английски и испански за деца в София и Елин Пелин">
 <meta property="og:url" content="https://academiaele.eu/elin-pelin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Академия ЕЛЕ">
@@ -55,7 +58,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   <div class="wrap prose">
     <div><p class="kicker">Какво предлагаме</p><h2 id="h-what">Езиците, <em>близо до дома</em></h2></div>
     <div class="txt">
-      <p>Не е нужно да пътувате до София за качествено езиково обучение. В Елин Пелин децата учат в същата програма и със същия подход като в София.</p>
+      <p>Английски и <a href="ispanski">испански</a> за деца от 4 години. Не е нужно да пътувате до София за качествено езиково обучение. В Елин Пелин децата учат в същата програма и със същия подход като в София.</p>
       <ul>
         <li><b>Годишна езикова програма.</b> От 15 септември до края на юни, в малки групи по възраст и ниво.</li>
         <li><b>Подготовка за Cambridge.</b> От Pre A1 Starters до B2 First, с пробни изпити. <a href="cambridge">Всичко за изпитите</a></li>
@@ -104,7 +107,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=14"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'elin-pelin'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'elin-pelin'});else if(h.indexOf('#kontakti')>-1)ev('consult_click',{from:w||'button',page:'elin-pelin'})});
