@@ -41,6 +41,10 @@ form.addEventListener('submit',async e=>{
 });
 document.getElementById('f-again').addEventListener('click',()=>{form.reset();form.elements.note.value='';delete form.dataset.tried;fail.hidden=true;done.hidden=true;body.hidden=false;form.elements.name.focus()});
 document.querySelectorAll('[data-prog]').forEach(a=>a.addEventListener('click',()=>{form.elements.prog.value=a.dataset.prog}));
+/* answers carried over from the chat or a test on the home page */
+try{const p=JSON.parse(sessionStorage.getItem('ele-prefill')||'null');if(p){sessionStorage.removeItem('ele-prefill');
+ for(const k in p){const el=form.elements[k];if(!el)continue;if(el.tagName==='SELECT'){const o=[...el.options].find(o=>o.value===p[k]||o.text===p[k]);if(o)el.value=o.value}else el.value=p[k]}
+ setTimeout(()=>form.elements.name.focus({preventScroll:true}),400)}}catch(e){}
 /* location switch keeps the form in step */
 addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Елин Пелин':'София, ул. „Слатинска“'});
 }
