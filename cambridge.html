@@ -25,7 +25,10 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <meta name="theme-color" content="#10284a">
 <meta property="og:title" content="Подготовка за изпитите на Cambridge за деца · Академия ЕЛЕ">
 <meta property="og:description" content="Подготовка за Cambridge изпитите Starters, Movers, Flyers, Key, Preliminary и First за деца и ученици в София и Елин Пелин. Platinum Partner на Cambridge English.">
-<meta property="og:image" content="https://academiaele.eu/assets/cert.webp">
+<meta property="og:image" content="https://academiaele.eu/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Академия ЕЛЕ: английски и испански за деца в София и Елин Пелин">
 <meta property="og:url" content="https://academiaele.eu/cambridge">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Академия ЕЛЕ">
@@ -129,7 +132,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=14"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'cambridge'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'cambridge'});else if(h.indexOf('#kontakti')>-1)ev('consult_click',{from:w||'button',page:'cambridge'})});
