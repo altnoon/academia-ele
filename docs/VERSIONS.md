@@ -1,21 +1,50 @@
-# Versions
+# Versions: staging and production
 
-| Version | Branch | Where it runs | Status |
+| Name | Branch | Address | What it is |
 |---|---|---|---|
-| v1.0 | `v1` (frozen at `f2d696d`, PRs #1–#9) | Was live on academiaele.eu on 2026-12-19 | Frozen. Do not commit here. |
-| v2 | `v2` | Vercel preview of the `v2` branch (protected, sign in to Vercel) | Working copy. All new work goes here. |
-| live | `main` | https://academiaele.eu (production) | Still serves v1 until v2 is merged into `main`. |
+| **Production** | `main` | https://academiaele.eu | The live site. Only changes when Des says "publish" (or for an urgent hotfix). |
+| **Staging** | `staging` | https://staging.academiaele.eu | Private pre-production copy. Vercel-protected: only people signed in to the Vercel team (Des) can open it. All new work goes here first. |
+| **Snapshots** | `release-YYYY-MM-DD` | (none; promote in Vercel or reset `main` to it) | A saved copy of production at each publish. Do not commit to these. |
 
-## How to work on v2
+Snapshots so far:
 
-1. Branch from `v2`, open the PR with base `v2` (not `main`).
-2. Each push gets a Vercel preview. The `v2` branch itself has a stable preview alias.
-3. When Des approves v2, merge `v2` into `main`. That publishes it.
-4. To roll back to v1: Vercel → Deployments → promote the v1 deployment, or reset `main` to the `v1` branch.
+| Snapshot | Commit | What it is |
+|---|---|---|
+| `release-2026-12-19` | `f2d696d` | The site as it was live on the morning of 2026-12-19 (PRs #1–#9). Formerly called "v1". |
 
-Hotfixes for the live site go to `main`, then merge `main` into `v2` so v2 keeps them.
+The old `v1` and `v2` branch names are retired: `v1` became `release-2026-12-19`, `v2` became `staging`.
+Tag pushes are refused from the build environment, so snapshots are branches, not tags.
 
-## What v1.0 contains
+## New work
+
+1. Branch from `staging`, open the PR with base `staging` (never `main`).
+2. Each PR gets its own Vercel preview; merged work shows up on staging.academiaele.eu within a minute or two.
+3. Des reviews on staging.
+
+## Publish (staging → production)
+
+Only when Des says "publish".
+
+1. Make sure `staging` has everything from `main` (merge `main` into `staging` first if a hotfix went live since the last publish).
+2. Merge `staging` into `main` (PR with base `main`, merge commit, no squash). Vercel deploys production to academiaele.eu.
+3. Check academiaele.eu once it's live.
+4. Save the snapshot: push a branch `release-YYYY-MM-DD` at the new `main` commit
+   (`git push origin origin/main:refs/heads/release-YYYY-MM-DD`; add `-b`, `-c`… if there is more than one publish that day).
+5. Add the snapshot to the table above and a line under "Release notes".
+
+## Rollback
+
+- Fast (seconds): Vercel → project academia-ele → Deployments → pick the production deployment of the snapshot you want → "Instant Rollback" / "Promote". Nothing changes in Git, so fix forward on `staging` afterwards.
+- Permanent: open a PR into `main` that reverts the bad merge (`git revert -m 1 <merge commit>`), or, with Des's OK, reset `main` to the snapshot branch.
+
+## Hotfix (urgent fix straight to production)
+
+1. Branch from `main`, PR with base `main`, merge. It goes live right away.
+2. Then sync it back: merge `main` into `staging` so the next publish doesn't undo it.
+
+## Release notes
+
+### release-2026-12-19 (was v1): what it contains
 
 One Bulgarian home page (`index.html`), dark navy look with gold dividers.
 Sections: hero (T2 cover), "Ние не сме обикновен езиков център" cards, programmes,
@@ -28,14 +57,14 @@ Behind the page:
 - `assets/consent.js`: cookie banner, Consent Mode v2. GA4 `G-ZR5FE5YLG3`, Clarity and Vercel Web Analytics; GA events for chat, tests, calls and the form.
 - Structured data, `robots.txt`, `sitemap.xml`. Search Console and Bing verified.
 
-## Open at the v1 freeze
+### Open at that point
 
 - PRs #6 (logo in test chooser), #7 (brass consent checkbox), #10 (SEO markup) were open against `main`; merged into `v2` instead on 2026-12-19 (they will close when v2 goes to main).
 - `RESEND_API_KEY` not set yet, so the form uses the email fallback.
 - Real stats (students, pass rate) not provided.
 - Likely v2 work: dedicated Cambridge page, Elin Pelin page, Spanish for kids, self-hosted fonts, share image.
 
-## v2 changes
+### On staging since release-2026-12-19 (was v2)
 
 - New pages `cambridge.html` (/cambridge: levels, ages, prep, FAQ) and `elin-pelin.html` (/elin-pelin). Linked from the nav (Cambridge), the home Cambridge and Elin Pelin blocks, and the footer. In the sitemap.
 - Placeholders (`.ph`) on /cambridge for the pass rate and the number of certified students.
