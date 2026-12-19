@@ -28,5 +28,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/za-nas",
+      "destination": "/#za-nas",
+      "permanent": true
+    },
+    {
+      "source": "/kontakti",
+      "destination": "/lokacii#kontakti",
+      "permanent": true
+    }
   ]
 }

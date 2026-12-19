@@ -4,11 +4,9 @@
 {
 const NAV=[
   {id:'home',label:'Начало',href:'index.html',sec:'main'},
-  {id:'about',label:'За нас',href:'za-nas',sec:'za-nas'},
   {id:'programs',label:'Програми',href:'programi',sec:'programi'},
   {id:'cambridge',label:'Cambridge',href:'cambridge',sec:'cambridge'},
-  {id:'places',label:'Локации',href:'lokacii',sec:'lokacii'},
-  {id:'contact',label:'Контакти',href:'kontakti',sec:'kontakti'}
+  {id:'places',label:'Локации',href:'lokacii',sec:'lokacii'}
 ];
 const C={
   admin:'0897 09 05 75',director:'0879 59 69 69',email:'academia_ele@abv.bg',
@@ -25,8 +23,8 @@ const IC={
 };
 const brand=`<a class="brand" href="index.html" aria-label="Academia ELE, начало"><img src="assets/globe-s.webp" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Английски и испански за деца</small></span></a>`;
 const LOCSW=`<div class="locsw" role="group" aria-label="Изберете локация"><button type="button" data-loc="sofia">София</button><button type="button" data-loc="ep">Елин Пелин</button></div>`;
-/* the consultation form lives in #kontakti on the home and contact pages; elsewhere go to the contact page */
-const BOOK=document.getElementById('kontakti')?'#kontakti':'kontakti';
+/* the consultation form lives in #kontakti on the home and Локации pages; elsewhere go to Локации */
+const BOOK=document.getElementById('kontakti')?'#kontakti':'lokacii#kontakti';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* header + mobile menu */
@@ -91,8 +89,8 @@ if(f){
   f.innerHTML=`<div class="wrap">
   <div class="ft">
   <div>${brand}<div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
-  <div><ul class="ft-nav">${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li><li><small>Страница</small><a href="elin-pelin">Академията в Елин Пелин</a></li><li><small>Език</small><a href="ispanski">Испански за деца</a></li></ul></div>
+  <div><ul class="ft-nav">${[...NAV,{href:'ispanski',label:'Испански за деца'},{href:'elin-pelin',label:'Академията в Елин Пелин'}].map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
+  <div><h4><a href="lokacii">Локации</a></h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li></ul></div>
   <div><h4>Свържете се с нас</h4><ul class="ft-dl">
    <li><small>Администрация</small><a href="${tel(C.admin)}">${C.admin}</a></li>
    <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>

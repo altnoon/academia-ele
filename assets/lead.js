@@ -1,4 +1,4 @@
-/* Consultation form + parent quotes, shared by index.html and kontakti.html.
+/* Consultation form + parent quotes, shared by index.html and lokacii.html.
    Needs the #kontakti markup (form#lead, #q-text/#q-who/#q-dots) and window.ev from the page head. */
 {
 const form=document.getElementById('lead');
