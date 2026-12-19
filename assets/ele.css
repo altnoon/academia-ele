@@ -1320,3 +1320,8 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .facts.reach a{text-decoration:none;color:inherit}
 .facts.reach a:hover{color:var(--gold)}
 @media(max-width:600px){.facts.reach{grid-template-columns:1fr}.facts.reach div{padding:20px 22px}}
+/* chat input bar: dark like the rest of the assistant, not the cream form background (Des, 2026-12-19) */
+.bot .bot-f{background:transparent;color:inherit;border-top:1px solid rgba(214,180,117,.25)}
+.bot .bot-f input::placeholder{color:#8f97a6}
+.bot .bot-f button{background:#16335c;color:#efe9dd;border:1px solid rgba(214,180,117,.45)}
+.bot .bot-f button:hover{background:#d6b475;color:#10284a;border-color:#d6b475}
