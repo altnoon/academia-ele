@@ -36,7 +36,8 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://academiaele.eu/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "@id": "https://academiaele.eu/#org", "name": "Академия ЕЛЕ", "alternateName": "Academia ELE", "url": "https://academiaele.eu/", "logo": "https://academiaele.eu/assets/globe.png", "image": "https://academiaele.eu/assets/hero.webp", "description": "Английски и испански за деца и ученици в София и Елин Пелин. Подготовка за изпитите Cambridge, малки групи, безплатна консултация.", "email": "academia_ele@abv.bg", "telephone": "+359897090575", "foundingDate": "2012", "areaServed": ["София", "Елин Пелин"], "knowsLanguage": ["bg", "en", "es"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Курсове", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Английски език за деца и ученици", "inLanguage": "en", "provider": {"@id": "https://academiaele.eu/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Испански език за деца и ученици", "inLanguage": "es", "provider": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/ispanski"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Подготовка за изпитите Cambridge English", "inLanguage": "en", "provider": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/cambridge"}}]}, "location": [{"@type": "LocalBusiness", "name": "Академия ЕЛЕ · София", "telephone": "+359897090575", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Слатинска“, бл. 44", "addressLocality": "София", "addressCountry": "BG"}, "hasMap": "https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9", "parentOrganization": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/#lokacii"}, {"@type": "LocalBusiness", "name": "Академия ЕЛЕ · Елин Пелин", "telephone": "+359897090575", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Никола Вапцаров“ 1", "addressLocality": "Елин Пелин", "addressCountry": "BG"}, "hasMap": "https://maps.app.goo.gl/LG52ah4YMriBTDnVA", "parentOrganization": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/elin-pelin"}], "sameAs": ["https://www.facebook.com/Academia.Ele.Bulgaria", "https://www.instagram.com/academia_ele_bulgaria"]}</script>
-<link rel="stylesheet" href="assets/ele.css?v=4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://academiaele.eu/#faq", "inLanguage": "bg", "mainEntity": [{"@type": "Question", "name": "Кога започва учебната година?", "acceptedAnswer": {"@type": "Answer", "text": "Годишната програма започва на 15 септември и продължава до края на юни. Лятната практика за мислещи деца се провежда през юли."}}, {"@type": "Question", "name": "Мога ли да запиша детето си по време на годината?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В Академия ЕЛЕ приемаме нови ученици през цялата учебна година."}}, {"@type": "Question", "name": "Как избирате подходящата група?", "acceptedAnswer": {"@type": "Answer", "text": "Провеждаме лично събеседване с всеки кандидат. Освен езиковото ниво проследяваме социалната зрялост и интересите на детето и тогава определяме групата и средата, в които ще се развива най-добре."}}, {"@type": "Question", "name": "Подготвяте ли за международни изпити?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Обучението следва формата на изпитите Cambridge и включва пробни тестове. Децата, положили успешно изпит при нас, получават сертификат за завършено ниво."}}, {"@type": "Question", "name": "Колко струва първата консултация?", "acceptedAnswer": {"@type": "Answer", "text": "Личната консултация е безплатна и без ангажимент. Запазете час по телефона или чрез формата по-долу."}}]}</script>
+<link rel="stylesheet" href="assets/ele.css?v=5">
 
 <a class="skip" href="#main">Към съдържанието</a>
 <header id="site-header" data-page="home"></header>
@@ -50,8 +51,8 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <h1 id="h-hero">Различното място за <em>английски и испански</em></h1>
     <p class="sub">Английски и испански за деца и ученици, с грижа за най-малките и подготовка за сертификатите на Cambridge. В София и Елин Пелин.</p>
     <div class="acts">
-      <a class="btn btn-gold arrow" href="kontakti">Запази безплатна консултация</a>
-      <a class="btn btn-line" href="programi">Разгледай програмите</a>
+      <a class="btn btn-gold arrow" href="#kontakti">Запази безплатна консултация</a>
+      <a class="btn btn-line" href="#programi">Разгледай програмите</a>
     </div>
     <a class="h-rate" href="#otzivi" aria-label="Оценка 5,0 от 5 в Google от 140 отзива на родители"><i aria-hidden="true">★★★★★</i><b>5,0</b><span>в Google · 140 отзива на родители</span></a>
     <div class="hctl" role="group" aria-roledescription="carousel" aria-label="Корица">
@@ -78,32 +79,48 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   </div>
 </section>
 
-<section class="band" id="razgledaite" aria-labelledby="h-tease">
+<section class="band diff" id="za-nas" aria-labelledby="h-diff">
   <div class="wrap">
-    <div class="head rv">
-      <div><p class="kicker">Разгледайте</p><h2 id="h-tease">Академията <em>отблизо</em></h2></div>
-      <p class="lede">Английски и испански за деца в София и Елин Пелин, от 2012 г.</p>
+    <div class="diff-head rv">
+      <div><p class="kicker">Защо ЕЛЕ</p><h2 id="h-diff">Ние не сме обикновен <em>езиков център</em></h2></div>
+      <p class="mission">„Нашата мисия е да създадем общност от добри и социално полезни хора, млади лидери, които покоряват света без страх.“</p>
     </div>
-    <div class="progs tease rv">
-      <a class="prog" href="za-nas">
-        <figure><img src="assets/founder.webp" width="497" height="593" decoding="async" alt="Зорница Делчева, създател на Академия ЕЛЕ" loading="lazy"></figure>
-        <div><span class="tag">За нас</span><h3>Различното място</h3><p>Историята, създателят и защо не сме обикновен езиков център.</p><span class="more arrow">За нас </span></div>
-      </a>
-      <a class="prog" href="programi">
-        <figure><img src="assets/r-prog-year.webp" width="1280" height="853" decoding="async" alt="Синята зала в Академия ЕЛЕ с маси за групови занятия" loading="lazy"></figure>
-        <div><span class="tag">Програми</span><h3>През годината и през лятото</h3><p>Годишна програма от 15 септември и лятна практика през юли.</p><span class="more arrow">Програмите </span></div>
-      </a>
-      <a class="prog" href="lokacii">
-        <figure><img src="assets/r-sofia.webp" width="1200" height="900" decoding="async" alt="Оранжевата зала на Академия ЕЛЕ в София" loading="lazy"></figure>
-        <div><span class="tag">Локации</span><h3>София и Елин Пелин</h3><p>Двете места, видео разходка и снимки от залите.</p><span class="more arrow">Локациите </span></div>
-      </a>
-    </div>
+    <div class="cards rv" id="cards"></div>
   </div>
 </section>
 
 
 
-
+<section class="band" id="programi" aria-labelledby="h-prog">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Програми</p><h2 id="h-prog">Запазете място за <em>новата учебна година</em></h2></div>
+      <p class="lede">Авторски програми на английски и <a href="ispanski" style="color:inherit">испански</a>. Приемаме нови ученици през цялата година.</p>
+    </div>
+    <div class="progs rv">
+      <a class="prog" href="#kontakti" data-prog="Годишна езикова програма">
+        <figure><img src="assets/r-prog-year.webp" width="1280" height="853" decoding="async" alt="Синята зала в Академия ЕЛЕ с надпис Today a reader, tomorrow a leader и маси за групови занятия" loading="lazy"></figure>
+        <div>
+          <span class="tag">Годишна програма · 15 септември до края на юни</span>
+          <h3>Езикова програма през учебната година</h3>
+          <p>Системно обучение по формата на международните изпити, с пробни тестове и сертификат за завършено ниво в края на годината.</p>
+          <ul><li>Групи според възрастта, нивото и интересите</li><li>Натоварване, съобразено с развитието на детето</li><li>Подготовка и пробни изпити Cambridge</li></ul>
+          <span class="more arrow">Запиши се </span>
+        </div>
+      </a>
+      <a class="prog" href="#kontakti" data-prog="Лятна практика (юли)">
+        <figure><img src="assets/r-prog-summer.webp" width="1280" height="853" decoding="async" alt="Дете минава покрай дървената карта на света в Оранжевата зала" loading="lazy"></figure>
+        <div>
+          <span class="tag">Лятна практика · юли</span>
+          <h3>Занятия за мислещи деца</h3>
+          <p>Проектно обучение изцяло на чужд език: екипна работа, изкуство, експерименти и щафетни игри. Децата учат, като преживяват и решават реални казуси.</p>
+          <ul><li>Общуване само на чужд език</li><li>Учене чрез наблюдение и опит</li><li>Гъвкави варианти за участие</li></ul>
+          <span class="more arrow">Научи повече </span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
 
 <section class="band camb camb2" id="cambridge" aria-labelledby="h-camb">
   <div class="wrap camb-top camb-hd">
@@ -125,7 +142,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <div role="listitem"><small>11–15 г. · 5.–8. клас</small><em>B1 – B2</em><b>Preliminary, First</b><p>Обяснява мнението си, чете книги и гледа филми на английски.</p></div>
       <div role="listitem"><small>15+ г. · гимназия</small><em>C1 – C2</em><b>Advanced, Proficiency</b><p>Учи и работи на английски. Готов е за университет в чужбина.</p></div>
     </div>
-    <div class="cpa-foot"><p><i>I</i><span>Работа по формата на изпита</span> <i>II</i><span>Пробни тестове</span> <i>III</i><span>Сертификат за завършено ниво</span></p><a class="btn arrow lp-go" href="kontakti">Запази консултация за Cambridge</a> <a class="maplink arrow" href="cambridge" style="margin-left:18px">Всичко за изпитите и нивата </a></div>
+    <div class="cpa-foot"><p><i>I</i><span>Работа по формата на изпита</span> <i>II</i><span>Пробни тестове</span> <i>III</i><span>Сертификат за завършено ниво</span></p><a class="btn arrow lp-go" href="#kontakti">Запази консултация за Cambridge</a> <a class="maplink arrow" href="cambridge" style="margin-left:18px">Всичко за изпитите и нивата </a></div>
   </div>
 </section>
 
@@ -147,6 +164,20 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 </section>
 
 
+<section class="band founder" aria-labelledby="h-founder">
+  <div class="wrap">
+    <div class="photo"><img src="assets/founder.webp" width="497" height="593" decoding="async" alt="Зорница Делчева, създател на Академия ЕЛЕ, в детската библиотека" loading="lazy"></div>
+    <div>
+      <p class="kicker" id="h-founder">Защото ние сме Различното място</p>
+      <blockquote>„Искахме среда, в която децата се чувстват подкрепени и спокойни да разкрият потенциала си, а грешките са част от прогреса.“</blockquote>
+      <div class="body">
+        <p>Академия ЕЛЕ не е създадена, за да бъде обикновено училище. Днес, 14 години по-късно, хиляди деца са крачка по-близо до своя личен успех. Част от тях работят в нашия екип, други участват в инициативите ни, и всички остават част от нашата общност.</p>
+        <p>Различни сме, защото мисленето ни е различно, подходът ни е различен, преподавателите ни са различни. И учениците ни също.</p>
+      </div>
+      <cite><b>Зорница Делчева</b>Създател на Академия ЕЛЕ</cite>
+    </div>
+  </div>
+</section>
 
 <!-- Hidden (Des, 2026-12-16, lighter page): overlaps with Програми; remove "hidden" to bring back -->
 <section hidden class="band who" aria-labelledby="h-who">
@@ -160,17 +191,17 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
         <figure class="col-ph"><img src="assets/who-kids.webp" width="1050" height="552" decoding="async" loading="lazy" alt="Децата от лятната практика на поляната пред палатка"></figure>
         <h3>Най-малките</h3><p>Грижа и внимание още от първите думи. Английски и испански чрез игра, изкуство и истории.</p>
         <ul><li>Програми за ранно развитие</li><li>Лятна практика за мислещи деца</li></ul>
-        <a class="col-go arrow" href="programi">Към програмите </a></article>
+        <a class="col-go arrow" href="#programi">Към програмите </a></article>
       <article class="col">
         <figure class="col-ph"><img src="assets/who-students.webp" width="1344" height="896" decoding="async" loading="lazy" alt="Ученици на Академия ЕЛЕ вдигат сертификатите си на церемония под бели чадъри"></figure>
         <h3>Ученици</h3><p>Годишни програми с ясна цел: увереност в общуването и сертификат за ниво.</p>
         <ul><li>Годишни езикови програми</li><li>Подготовка за Cambridge</li><li>Ученически комитет</li></ul>
-        <a class="col-go arrow" href="programi">Към програмите </a></article>
+        <a class="col-go arrow" href="#programi">Към програмите </a></article>
       <article class="col">
         <figure class="col-ph"><img src="assets/classroom.webp" width="951" height="1098" decoding="async" loading="lazy" style="object-position:50% 60%" alt="Учебна зала с дълги дървени маси и надпис Today a reader, tomorrow a leader"></figure>
         <h3>Младежи</h3><p>Международен сертификат, практика и среда, в която растеш заедно с другите.</p>
         <ul><li>Подготовка за международни изпити</li><li>Стажантска програма</li><li>Academia ELE Elite Camps</li></ul>
-        <a class="col-go arrow" href="programi">Към програмите </a></article>
+        <a class="col-go arrow" href="#programi">Към програмите </a></article>
     </div>
   </div>
 </section>
@@ -188,7 +219,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
         <div><dt>Възраст</dt><dd><span class="ph">10 – 16 години</span></dd></div>
         <div><dt>Ранно записване</dt><dd>до <span class="ph">31 март 2027</span></dd></div>
       </dl>
-      <a class="btn btn-gold arrow" href="kontakti" data-prog="Academia ELE Elite Camps">Запази място с ранно записване </a>
+      <a class="btn btn-gold arrow" href="#kontakti" data-prog="Academia ELE Elite Camps">Запази място с ранно записване </a>
     </div>
     <div class="camp-strip">
       <figure><img src="assets/camp-1.webp" width="760" height="944" loading="lazy" decoding="async" alt="Тъмносиня раница, карта, компас и бинокъл на каменен перваз до борови клонки"></figure>
@@ -198,10 +229,46 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   </div>
 </section>
 
+<section class="band places" id="lokacii" aria-labelledby="h-places">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Пространства</p><h2 id="h-places">Две локации, всяка <em>със свой характер</em></h2></div>
+      <p class="lede">Две локации, в София и Елин Пелин, създадени да предразполагат децата.</p>
+    </div>
+    <div class="grid">
+      <article class="place">
+        <img src="assets/r-sofia.webp" width="1200" height="900" decoding="async" alt="Оранжевата зала на Академия ЕЛЕ на ул. Слатинска в София, с надпис academia ele" loading="lazy">
+        <div><small>Академия ЕЛЕ · София</small><h3>ул. „Слатинска“</h3><p>Изцяло обновена база, която следва най-новите тенденции в обучението на деца и възрастни. Създадена с грижа за бъдещите поколения.</p><address>ул. „Слатинска“, бл. 44, София</address><a class="maplink arrow" href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9">Виж на картата </a></div>
+      </article>
+      <article class="place">
+        <img src="assets/kids.webp" width="730" height="570" decoding="async" alt="Детска класна стая в Елин Пелин с рисуван стенопис" loading="lazy">
+        <div><small>Академия ЕЛЕ · Елин Пелин</small><h3>В центъра на града</h3><p>Първата ни локация, открита през 2012 г. Безупречна репутация и символ на качество в Елин Пелин.</p><address>ул. „Никола Вапцаров“ 1, Елин Пелин</address><a class="maplink arrow" href="https://maps.app.goo.gl/LG52ah4YMriBTDnVA">Виж на картата </a> <a class="maplink arrow" href="elin-pelin" style="margin-left:18px">За академията в Елин Пелин </a></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 
-
-
+<section class="band gallery" aria-labelledby="h-gal">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Отвътре</p><h2 id="h-gal">Пространства, създадени <em>с грижа</em></h2></div>
+      <p class="lede">Светлина, дърво и книги навсякъде. Всяка стая има име и характер, а библиотеката е сърцето на академията.</p>
+    </div>
+    <figure class="tour rv" id="razhodka">
+      <video class="tour-v" muted playsinline loop preload="none" data-poster="assets/walkthrough-poster.webp" data-vposter="assets/walkthrough-vertical-poster.webp" width="1920" height="1080" aria-label="Видео разходка из Академия ЕЛЕ в София: оранжевата стая, синята стая, Монтесори залата, библиотеката и кухнята" data-hd="assets/walkthrough-1080.mp4" data-sd="assets/walkthrough-720.mp4" data-vert="assets/walkthrough-vertical.mp4"></video>
+      <span class="tour-chip" aria-hidden="true">Видео · 0:47</span>
+      <button class="tour-play" type="button" aria-label="Пусни видео разходката (0:47)"><span class="tp-i" aria-hidden="true"></span><span class="tp-t">Разходка из академията<small>Натиснете, за да гледате</small></span></button>
+    </figure>
+    <div class="gal rv">
+      <figure class="g1"><img src="assets/r-library.webp" width="900" height="1308" decoding="async" alt="Светещият надпис LIBRARY и дете, което подрежда стената с конструктор" loading="lazy"><figcaption>Библиотеката</figcaption></figure>
+      <figure class="g2"><img src="assets/r-corridor.webp" width="1200" height="802" decoding="async" alt="Дете тича по коридора към Orange Room" loading="lazy"><figcaption>Коридорът</figcaption></figure>
+      <figure class="g3"><img src="assets/r-montessori.webp" width="1000" height="667" decoding="async" alt="Светлата Монтесори зала с дълги маси и книги" loading="lazy"><figcaption>Монтесори залата</figcaption></figure>
+      <figure class="g4"><img src="assets/r-feelings.webp" width="1000" height="668" decoding="async" alt="Стената How do you feel today? с буркани с цветни топчета за всяка емоция" loading="lazy"><figcaption>Как се чувстваш днес?</figcaption></figure>
+      <figure class="g5"><img src="assets/r-nook.webp" width="1000" height="667" decoding="async" alt="Кътът за четене с черна дъска във формата на арка, възглавници и детски книги" loading="lazy"><figcaption>Кътът за четене</figcaption></figure>
+    </div>
+  </div>
+</section>
 <section class="band reviews" id="otzivi" style="background:var(--paper2)" aria-labelledby="h-rev">
   <div class="wrap">
     <div class="head rv">
@@ -224,43 +291,98 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <p class="lede">Отворени врати, пробни изпити и инициативи, които учениците ни организират сами.</p>
     </div>
     <div class="ev rv">
-      <article class="evc"><time><b><span class="ph">18</span></b><span><span class="ph">януари</span></span></time><div><small>Ден на отворените врати · София</small><h3>Елате да ни видите отвътре</h3><p>Разгледайте библиотеката, запознайте се с преподавателите и задайте всичките си въпроси.</p><a class="arrow" href="kontakti">Запиши се </a></div></article>
-      <article class="evc"><time><b><span class="ph">8</span></b><span><span class="ph">февруари</span></span></time><div><small>Пробни изпити Cambridge</small><h3>Изпитна обстановка без стрес</h3><p>Реални задачи по формата на изпита и обратна връзка за всяко дете.</p><a class="arrow" href="kontakti">Запиши се </a></div></article>
-      <article class="evc"><time><b><span class="ph">1</span></b><span><span class="ph">март</span></span></time><div><small>Благотворителност</small><h3>Базар на ученическия комитет</h3><p>Учениците организират базар, а събраните средства отиват за каузата на годината.</p><a class="arrow" href="kontakti">Научи повече </a></div></article>
-      <article class="evc"><time><b><span class="ph">13</span></b><span><span class="ph">юни</span></span></time><div><small>Изпитна сесия</small><h3>Сертификатите на Cambridge</h3><p>Финалът на учебната година: изпитите и церемонията по връчване на сертификатите.</p><a class="arrow" href="kontakti">Научи повече </a></div></article>
+      <article class="evc"><time><b><span class="ph">18</span></b><span><span class="ph">януари</span></span></time><div><small>Ден на отворените врати · София</small><h3>Елате да ни видите отвътре</h3><p>Разгледайте библиотеката, запознайте се с преподавателите и задайте всичките си въпроси.</p><a class="arrow" href="#kontakti">Запиши се </a></div></article>
+      <article class="evc"><time><b><span class="ph">8</span></b><span><span class="ph">февруари</span></span></time><div><small>Пробни изпити Cambridge</small><h3>Изпитна обстановка без стрес</h3><p>Реални задачи по формата на изпита и обратна връзка за всяко дете.</p><a class="arrow" href="#kontakti">Запиши се </a></div></article>
+      <article class="evc"><time><b><span class="ph">1</span></b><span><span class="ph">март</span></span></time><div><small>Благотворителност</small><h3>Базар на ученическия комитет</h3><p>Учениците организират базар, а събраните средства отиват за каузата на годината.</p><a class="arrow" href="#kontakti">Научи повече </a></div></article>
+      <article class="evc"><time><b><span class="ph">13</span></b><span><span class="ph">юни</span></span></time><div><small>Изпитна сесия</small><h3>Сертификатите на Cambridge</h3><p>Финалът на учебната година: изпитите и церемонията по връчване на сертификатите.</p><a class="arrow" href="#kontakti">Научи повече </a></div></article>
     </div>
   </div>
 </section>
 
-
-
-
-
-<section class="band endcta" aria-labelledby="h-end">
+<section class="band faq" aria-labelledby="h-faq">
   <div class="wrap">
-    <p class="kicker" style="justify-content:center;color:var(--gold-soft)">Стани част от Различното място</p>
-    <h2 id="h-end">Запазете час за <em>безплатна консултация</em></h2>
-    <p class="lede">Разкажете ни за детето си и заедно ще изберем най-подходящата група.</p>
-    <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази консултация</a><a class="btn btn-line" href="tel:+359897090575">Обади се: 0897 09 05 75</a></div>
+    <div><p class="kicker">Въпроси</p><h2 id="h-faq">Често задавани <em>въпроси</em></h2><p class="lede" style="margin-top:20px">Не намирате отговор? Обадете се на <a href="tel:+359897090575" style="white-space:nowrap">0897 09 05 75</a>.</p></div>
+    <div>
+      <details open><summary>Кога започва учебната година?</summary><p>Годишната програма започва на 15 септември и продължава до края на юни. Лятната практика за мислещи деца се провежда през юли.</p></details>
+      <details><summary>Мога ли да запиша детето си по време на годината?</summary><p>Да. В Академия ЕЛЕ приемаме нови ученици през цялата учебна година.</p></details>
+      <details><summary>Как избирате подходящата група?</summary><p>Провеждаме лично събеседване с всеки кандидат. Освен езиковото ниво проследяваме социалната зрялост и интересите на детето и тогава определяме групата и средата, в които ще се развива най-добре.</p></details>
+      <details><summary>Подготвяте ли за международни изпити?</summary><p>Да. Обучението следва формата на изпитите Cambridge и включва пробни тестове. Децата, положили успешно изпит при нас, получават сертификат за завършено ниво.</p></details>
+      <details><summary>Колко струва първата консултация?</summary><p>Личната консултация е безплатна и без ангажимент. Запазете час по телефона или чрез формата по-долу.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band how" aria-labelledby="h-how">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="kicker">Как започваме</p><h2 id="h-how">Четири спокойни стъпки <em>до първото занятие</em></h2></div>
+      <p class="lede">Без тестове под напрежение и без бързане. Първо се запознаваме, после избираме.</p>
+    </div>
+    <ol class="rv">
+      <li style="--p:1"><figure><img src="assets/st-1.webp" width="620" height="462" decoding="async" loading="lazy" alt="Слушалка, плик с восъчен печат и звънче"></figure><b>Заявка или обаждане</b><p>Оставяте телефон тук или ни звъните. Връщаме обаждане в рамките на един работен ден.</p></li>
+      <li style="--p:2"><figure><img src="assets/st-2.webp" width="620" height="462" decoding="async" loading="lazy" alt="Две чаши за чай една срещу друга"></figure><b>Безплатна консултация</b><p>Каним ви в академията, разказваме за програмите и отговаряме на въпросите ви.</p></li>
+      <li style="--p:3"><figure><img src="assets/st-3.webp" width="620" height="462" decoding="async" loading="lazy" alt="Отворена тетрадка, моливи и балонче за реплика"></figure><b>Лично събеседване</b><p>Срещаме се с детето, за да видим нивото, интересите и социалната му зрялост.</p></li>
+      <li style="--p:4"><figure><img src="assets/st-4.webp" width="620" height="462" decoding="async" loading="lazy" alt="Ученическа раница, книги и глобус"></figure><b>Група и първо занятие</b><p>Предлагаме групата, в която ще се развива най-добре, и детето започва.</p></li>
+    </ol>
+    <div class="how-cta rv"><a class="btn arrow" href="#kontakti">Започнете със стъпка 01 </a><a class="tel" href="tel:+359897090575">или ни се обадете на <b>0897 09 05 75</b></a></div>
+  </div>
+</section>
+
+<section class="band cta" id="kontakti" aria-labelledby="h-cta">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Стани част от Различното място</p>
+      <h2 id="h-cta">Запазете час за <em>безплатна консултация</em></h2>
+      <p class="lede">Разкажете ни за детето си и заедно ще изберем най-подходящата група.</p>
+      <dl>
+        <dt>Администрация</dt><dd><a href="tel:+359897090575">0897 09 05 75</a></dd>
+        <dt>Директор</dt><dd><a href="tel:+359879596969">0879 59 69 69</a></dd>
+        <dt>Имейл</dt><dd><a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></dd>
+        <dt>София</dt><dd>ул. „Слатинска“, бл. 44</dd>
+        <dt>Елин Пелин</dt><dd>ул. „Никола Вапцаров“ 1</dd>
+      </dl>
+      <div class="trust">
+        <div class="rating"><b>5,0</b><div><i aria-hidden="true">★★★★★</i><br>в Google от 140 отзива на родители</div></div>
+        <figure class="qcard" id="qcard"><blockquote id="q-text"></blockquote><figcaption><span id="q-who"></span><span class="qdots" id="q-dots"></span></figcaption></figure>
+      </div>
+    </div>
+    <form id="lead" action="/api/contact" method="post" novalidate>
+      <div id="f-body">
+      <h3>Заявка за консултация</h3>
+      <p class="f-sub">Отнема по-малко от минута. Ще ви се обадим в рамките на един работен ден.</p>
+      <div class="two">
+        <div class="fld"><label for="f-name">Вашето име <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div class="fld"><label for="f-phone">Телефон <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08X XXX XXXX" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="f-age">Възраст на детето</label><select id="f-age" name="age"><option>до 6 години</option><option selected>7–10 години</option><option>11–14 години</option><option>15+ / възрастен</option></select></div>
+        <div class="fld"><label for="f-place">Локация</label><select id="f-place" name="place"><option>София, ул. „Слатинска“</option><option>Елин Пелин</option></select></div>
+      </div>
+      <div class="two">
+        <div class="fld"><label for="f-lang">Език</label><select id="f-lang" name="lang"><option>Английски</option><option>Испански</option></select></div>
+        <div class="fld"><label for="f-prog">Програма</label><select id="f-prog" name="prog"><option>Годишна езикова програма</option><option>Лятна практика (юли)</option><option>Academia ELE Elite Camps</option><option>Подготовка за международен изпит</option><option>Все още не знам</option></select></div>
+      </div>
+      <div class="fld"><span class="lbl" id="l-time">Удобно време за обаждане</span><div class="chips" role="radiogroup" aria-labelledby="l-time"><label><input type="radio" name="time" value="сутрин" checked><span>Сутрин</span></label><label><input type="radio" name="time" value="обед"><span>Обед</span></label><label><input type="radio" name="time" value="следобед"><span>Следобед</span></label></div></div>
+      <label class="consent" for="f-ok"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><span>Съгласен/на съм Академия ЕЛЕ да се свърже с мен по повод заявката.</span></label><span class="err" id="e-ok"></span>
+      <div class="hp" aria-hidden="true"><label for="f-web">Уебсайт</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="note">
+      <p class="f-fail" id="f-fail" role="alert" hidden></p>
+      <button class="btn arrow" type="submit" id="f-send">Изпрати заявка </button>
+      </div>
+      <div id="f-done" class="done" hidden tabindex="-1" aria-live="polite"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="22"/><path d="M15 25l6 6 12-13"/></svg><h3>Благодарим, <span id="f-who"></span>!</h3><p id="f-msg">Заявката ви е при нас. Ще ви се обадим в рамките на един работен ден. Ако бързате, звънете на <a href="tel:+359897090575">0897 09 05 75</a>.</p><button type="button" class="btn btn-line" id="f-again">Нова заявка</button></div>
+    </form>
   </div>
 </section>
 </main>
 
 <footer id="site-footer"></footer>
 
-<button class="test-fab" id="test-fab" type="button" aria-haspopup="dialog" aria-controls="bot"><span class="tf-ic" aria-hidden="true">✓</span><span>Безплатен тест</span></button>
-<button class="bot-fab" id="bot-fab" type="button" aria-haspopup="dialog" aria-controls="bot"><span class="av" aria-hidden="true"></span><span>Попитайте асистента</span></button>
-<div class="bot" id="bot" role="dialog" aria-modal="false" aria-labelledby="bot-t" hidden>
-  <div class="bot-h"><span class="av" aria-hidden="true"></span><div><b id="bot-t">Асистентът на ELE</b><small>Отговаря веднага</small></div><button type="button" id="bot-x" aria-label="Затвори асистента"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div class="bot-log" id="bot-log" aria-live="polite"></div>
-  <div class="chipsb" id="bot-chips"></div>
-  <form class="bot-f" id="bot-f" autocomplete="off"><label class="sr" for="bot-in">Попитайте ни нещо</label><input id="bot-in" placeholder="Попитайте ни нещо…" maxlength="500" enterkeyhint="send"><button type="submit" aria-label="Изпрати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
-</div>
 
-<script src="assets/site.js?v=17"></script>
+<script src="assets/site.js?v=19"></script>
+<script src="assets/lead.js?v=2"></script>
+<script src="assets/bot.js?v=1"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
- if(h.startsWith('tel:'))ev('phone_click',{where:w});else if(h.startsWith('mailto:'))ev('email_click',{where:w});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button'})});
+ if(h.startsWith('tel:'))ev('phone_click',{where:w});else if(h.startsWith('mailto:'))ev('email_click',{where:w});else if(h==='#kontakti')ev('consult_click',{from:w||'button'})});
 {const f=document.getElementById('lead');if(f)f.addEventListener('focusin',()=>ev('form_start'),{once:true})}
 </script>
 <script>
@@ -296,159 +418,14 @@ const CARDS=[
   ['c-mentorship','Стажантска програма','Наши възпитаници се връщат като стажанти и ментори.'],
   ['c-camps','Academia ELE Elite Camps','Лагери, в които децата общуват, учат и спорят на чужд език.']
 ];
-if(document.getElementById('cards'))document.getElementById('cards').innerHTML=CARDS.map(([img,t,d],k)=>`<article class="card" tabindex="0" aria-label="${t}"><img src="assets/${img}-400.webp" srcset="assets/${img}-400.webp 400w, assets/${img}.webp 679w" sizes="(min-width: 900px) 25vw, 80vw" width="679" height="679" alt="" loading="lazy" decoding="async"><div><i>${String(k+1).padStart(2,'0')}</i><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+document.getElementById('cards').innerHTML=CARDS.map(([img,t,d],k)=>`<article class="card" tabindex="0" aria-label="${t}"><img src="assets/${img}-400.webp" srcset="assets/${img}-400.webp 400w, assets/${img}.webp 679w" sizes="(min-width: 900px) 25vw, 80vw" width="679" height="679" alt="" loading="lazy" decoding="async"><div><i>${String(k+1).padStart(2,'0')}</i><h3>${t}</h3><p>${d}</p></div></article>`).join('');
 
-/* the consultation form lives on /kontakti: the chat and tests fill this stand-in, then open the contact page with the answers */
-const form=document.createElement('form');form.innerHTML='<input name="note"><input name="prog"><input name="age"><input name="lang"><input name="place">';
-const goLead=()=>{const d={};['note','prog','age','lang','place'].forEach(k=>{if(form.elements[k].value)d[k]=form.elements[k].value});try{sessionStorage.setItem('ele-prefill',JSON.stringify(d))}catch(e){}location.href='kontakti#kontakti'};
+const form=document.getElementById('lead');
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
 const sl=id=>document.getElementById(id);
 
 
-/* assistant: guided answers from the academy's own information */
-{
-const fab=sl('bot-fab'),box=sl('bot'),log=sl('bot-log'),chips=sl('bot-chips'),inp=sl('bot-in');
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const TEL='<a href="tel:+359897090575">0897 09 05 75</a>';
-const st={};let started=false,tipT;
-const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-const add=(html,who='b',cls='')=>{const d=document.createElement('div');d.className='msg '+who+(cls?' '+cls:'');d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d};
-const say=(parts,next)=>{chips.innerHTML='';let i=0;const step=()=>{if(i>=parts.length){next&&next();return}const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';log.appendChild(t);log.scrollTop=log.scrollHeight;setTimeout(()=>{t.remove();const p=parts[i++];typeof p==='string'?add(p):add(p.html,'b',p.cls);step()},RM?0:Math.min(900,350+String(parts[i].html||parts[i]).length*6))};step()};
-const opts=(list)=>{chips.innerHTML='';list.forEach(([label,fn,pri])=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(pri)b.className='pri';b.addEventListener('click',()=>{add(esc(label),'u');fn()});chips.appendChild(b)});log.scrollTop=log.scrollHeight};
-const MENU=[['Да намеря курс',()=>ask.age()],['Кога започва годината?',()=>ans('start')],['Изпити Cambridge',()=>ans('exam')],['Колко струва?',()=>ans('price')],['Адреси и телефон',()=>ans('where')],['Говори с човек',()=>ans('human')]];
-const more=()=>opts([['Да намеря курс',()=>ask.age()],['Друг въпрос',()=>{say(['Разбира се. Изберете тема или напишете въпроса си.'],()=>opts(MENU))}],['Запази консултация',()=>book(),1]]);
-const A={
- start:['Годишната програма започва на <b>15 септември</b> и продължава до края на юни. Лятната практика за мислещи деца е през юли.','И още нещо: приемаме нови ученици през цялата година, така че може да започнете и сега.'],
- exam:['Да, подготвяме за всички нива на Cambridge English: от Pre A1 Starters до C2 Proficiency.','Работим по формата на изпита от първия час и правим пробни тестове. Децата, положили успешно изпит при нас, получават сертификат за завършено ниво.'],
- price:['Първата лична консултация е <b>безплатна</b> и без ангажимент.','Таксата за обучение зависи от програмата и групата. Ще ви я кажем на консултацията или по телефона: '+TEL+'.'],
- where:['Имаме две локации:<br><b>София</b>, ул. „Слатинска“, бл. 44<br><b>Елин Пелин</b>, ул. „Никола Вапцаров“ 1','<a href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9" target="_blank" rel="noopener">Карта София</a> · <a href="https://maps.app.goo.gl/LG52ah4YMriBTDnVA" target="_blank" rel="noopener">Карта Елин Пелин</a>','Администрация: '+TEL+'<br>Имейл: <a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a>'],
- langs:['Преподаваме <b>английски</b> и <b>испански</b> на деца и ученици, от 4-годишна възраст нататък.','По английски подготвяме за всички изпити на Cambridge English, от Pre A1 Starters до C2 Proficiency.'],
- group:['Преди да изберем група, провеждаме лично събеседване. Освен нивото гледаме социалната зрялост и интересите на детето.'],
- human:['С удоволствие ще ви свържа с екипа. Обадете се на '+TEL+' или оставете телефон и ние ще ви потърсим в рамките на един работен ден.']
-};
-const ans=k=>say(A[k],k==='human'?()=>opts([['Оставям телефон',()=>book(),1],['Назад към темите',()=>opts(MENU)]]):more);
-const EX=['Pre A1 Starters','Movers и Flyers','A2 Key и B1 Preliminary','B2 First и C1 Advanced','B2 First, C1 Advanced или C2 Proficiency'];
-const AGE=['до 6 години','7–10 години','11–14 години','15+ / възрастен','15+ / възрастен'];
-const ask={
- age:()=>say(['Чудесно. За кого търсите курс?'],()=>opts([['Дете до 6 г.',()=>{st.a=0;ask.goal()}],['Дете 7–10 г.',()=>{st.a=1;ask.goal()}],['Ученик 11–14 г.',()=>{st.a=2;ask.goal()}],['Младеж 15–18 г.',()=>{st.a=3;ask.goal()}],['За мен',()=>{st.a=4;ask.goal()}]])),
- goal:()=>say(['Каква е основната цел?'],()=>opts([['Увереност в общуването',()=>{st.g='talk';ask.loc()}],['Сертификат Cambridge',()=>{st.g='cert';ask.loc()}],['Лятна практика през юли',()=>{st.g='summer';ask.loc()}],['По-добри оценки',()=>{st.g='school';ask.loc()}]])),
- loc:()=>say(['И последно: коя локация ви е по‑удобна?'],()=>opts([['София',()=>{st.l='sofia';rec()}],['Елин Пелин',()=>{st.l='ep';rec()}]]))
-};
-const rec=()=>{
- const a=st.a,g=st.g;let tag,title,text;
- if(g==='summer'){tag='Лятна практика · юли';title='Занятия за мислещи деца';text='Проектно обучение изцяло на чужд език: екипна работа, изкуство, експерименти и игри.';st.p='Лятна практика (юли)'}
- else if(g==='cert'){tag='Международни сертификати';title='Подготовка за '+EX[a];text='Работа по формата на изпита от първия час, пробни тестове и спокойно влизане в изпитната зала.';st.p='Подготовка за международен изпит'}
- else if(a===0){tag='Ранно детско развитие';title='Чужд език чрез игра и истории';text='Авторска програма за най-малките, изцяло на чужд език, с часове, съобразени с възрастта.';st.p='Годишна езикова програма'}
- else if(a===4){tag='Курсове за възрастни';title='Език за работа, пътуване и сертификат';text='Малка група, с цел, която избирате заедно с преподавателя.';st.p='Годишна езикова програма'}
- else{tag='Годишна програма · 15 септември до края на юни';title='Годишна езикова програма';text='Групи според възрастта, нивото и интересите, с натоварване, съобразено с развитието на детето.';st.p='Годишна езикова програма'}
- const place=st.l==='ep'?'Елин Пелин':'София';
- if(form.elements.note)form.elements.note.value='Препоръка: '+title;
- say(['Благодаря! Ето какво бих препоръчал:',{html:`<small>${tag} · ${place}</small><strong>${title}</strong>${text}`,cls:'rcard'},'Най-добрата следваща стъпка е безплатна консултация. Да попълня формата с този избор?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Започни отначало',()=>ask.age()],['Друг въпрос',()=>opts(MENU)]]));
-};
-const book=(fill)=>{fill=fill||!!st.p;ev('consult_click',{from:'chat',prefilled:fill?1:0});
- if(fill){form.elements.prog.value=st.p;if(st.a!=null)form.elements.age.value=AGE[st.a];if(typeof st.g==='number')form.elements.lang.value=LN[st.g];if(st.l)form.elements.place.value=st.l==='ep'?'Елин Пелин':'София, ул. „Слатинска“'}
- say([fill?'Готово, попълних данните във формата за консултация. Остава само вашето име и телефон.':'Отварям формата за консултация. Отнема по‑малко от минута.'],()=>{setTimeout(()=>{close(false);goLead()},RM?0:700)});
-};
-const KW=[[/тест|провер/i,()=>tests(),'тестове'],[/курс|програм|запиш|група|ниво|дете|детето|син|дъщер/i,()=>ask.age(),'курс'],[/кога|започва|старт|септ|юли|лят/i,()=>ans('start'),'начало'],[/cambridge|кеймбридж|изпит|сертиф|first|key|starters|movers|flyers|c1|c2|b2/i,()=>ans('exam'),'Cambridge'],[/цен|струва|такс|лв|евро|€|плащ/i,()=>ans('price'),'цена'],[/адрес|къде|локац|софия|елин|телефон|имейл|карта/i,()=>ans('where'),'адреси'],[/език|англ|испан|немск|френск/i,()=>ans('langs'),'езици'],[/подбир|избира|събесед/i,()=>ans('group'),'групи'],[/човек|обад|свърж|директор|админ/i,()=>ans('human'),'екип']];
-/* "Попитайте ни нещо": every typed question goes to the academy's inquiry sheet, so the team sees what parents really ask */
-const pageT0=Date.now();let asked=0;
-const logQ=(q,topic)=>{ev('chat_question',{topic:topic||'none',len:q.length});if(++asked>8)return;let src='';try{src=sessionStorage.getItem('ele-src')||''}catch(_){}
- fetch('/api/question',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,topic:topic||'',src,t:Date.now()-pageT0}),keepalive:true}).catch(()=>{})};
-const askUs=()=>{say(['Напишете въпроса си в полето отдолу. Ще го предам на екипа, а ако знам отговора, ще ви кажа веднага.'],()=>{opts(MENU.filter(m=>m[0]!=='Попитайте ни нещо'));inp.focus({preventScroll:true})})};
-let told=0;const unknown=q=>{if(form.elements.note)form.elements.note.value=('Въпрос: '+q).slice(0,300);
- say(told++?['Благодаря, предадох и този въпрос на екипа.']:['Благодаря за въпроса! Предадох го на екипа на академията.','Ако искате да ви отговорим лично, оставете телефон и ще ви се обадим до един работен ден. Или звънете сега на '+TEL+'.'],()=>opts([['Оставям телефон',()=>book(),1],['Ще звънна',()=>{ev('phone_click',{where:'chat_question'});location.href='tel:+359897090575'}],['Към темите',()=>opts(MENU)]]))};
-sl('bot-f').addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim().slice(0,500);if(!v)return;inp.value='';add(esc(v),'u');const hit=KW.find(([r])=>r.test(v));logQ(v,hit&&hit[2]);if(hit)hit[1]();else unknown(v)});
-
-/* tests inside the assistant */
-const T={
- kids:{name:'Малкият откривател',age:1,prog:'Годишна езикова програма',
-  intro:['Здравей, малки откривателю! 🌟 Ще ти покажа пет картинки и думи на английски.','Родителите могат да четат въпросите на глас. Няма грешни опити, само игра. Готови ли сте?'],
-  q:[['Кое е <b lang="en">apple</b>? 🍎🐶🚗',['🍎','🐶','🚗'],0],['Какъв цвят е <b lang="en">blue</b>?',['червен','син','жълт'],1],['Колко са <b lang="en">three</b> звезди?',['⭐⭐⭐','⭐','⭐⭐⭐⭐⭐'],0],['Как казваме „котка“ на английски?',['dog','cat','bird'],1],['Довърши: <b lang="en">I ___ a girl.</b>',['am','is','are'],0]],
-  res:s=>s<=1?['Pre A1','Първи думи','Чудесно начало! Детето тепърва се запознава с езика и ще се забавлява с игри, песни и истории.']:s<=3?['Pre A1 Starters','Уверени първи стъпки','Детето вече познава думи и цветове. Готово е за подготовка към Cambridge Starters.']:['A1 Movers','Малък познавач','Браво! Детето разпознава думи и прости изречения. Подходящо е за ниво Movers.']},
- level:{name:'Тест за ниво по английски',age:2,prog:'Подготовка за международен изпит',
-  intro:['Започваме теста за ниво. Осем въпроса, всеки малко по-труден от предишния.','Изберете отговора, който ви звучи правилно. Ако не сте сигурни, просто предположете.'],
-  q:[['She ___ two brothers and a sister.',['have','has','is'],1],['We ___ to the seaside last summer.',['go','gone','went'],2],['There isn\'t ___ milk left in the fridge.',['some','any','many'],1],['If it rains tomorrow, we ___ at home.',['will stay','stayed','would stayed'],0],['I have been learning English ___ 2019.',['for','since','from'],1],['The report ___ by the time the meeting started.',['had been finished','has finished','was finishing'],0],['I\'d rather you ___ smoke in here.',['don\'t','didn\'t','won\'t'],1],['Hardly ___ the room when the phone rang.',['I had entered','had I entered','I entered'],1]],
-  res:s=>[['A1','Начално ниво','Основите са на място. Следващата стъпка е увереност в ежедневното общуване.'],['A1','Начално ниво','Основите са на място. Следващата стъпка е увереност в ежедневното общуване.'],['A2','Flyers / Key','Общувате в ежедневни ситуации. Подходящо за първия сериозен сертификат.'],['A2','Key','Общувате в ежедневни ситуации. Подходящо за първия сериозен сертификат.'],['B1','Preliminary','Самостоятелност: четете, пишете и спорите на английски.'],['B1+','Preliminary / First','Стабилно B1, с първи крачки към B2.'],['B2','First','Отлично ниво. Сертификатът First отваря врати към университети.'],['C1','Advanced','Впечатляващо! Следва подготовка за Advanced.'],['C1+','Advanced / Proficiency','Изключителен резултат. Може да мислите за Proficiency.']][s]},
- tiny:{name:'Готово ли е детето за първи език?',age:0,prog:'Годишна езикова програма',self:1,
-  intro:['Този тест е за родители на деца на 4–6 години. Пет кратки въпроса за детето ви.','Няма правилни и грешни отговори. Просто изберете най-близкото.'],
-  q:[['Обича ли детето песни, стихчета и игри с думи?',['Много','Понякога','Не особено'],0],['Може ли да се съсредоточи върху една игра 15–20 минути?',['Да','Почти','Още не'],0],['Чувства ли се спокойно в група с други деца?',['Да','След малко време','Предпочита да е само с нас'],0],['Знае ли вече думи на чужд език, например от песни или анимации?',['Да, няколко','Една-две','Не'],0],['Колко години е детето?',['6','5','4'],0]],
-  res:s=>s>=4?['Готово','Може да започне още тази есен','Детето е любопитно и спокойно в група. Подходяща е нашата програма с игри, песни и истории в малка група.']:s>=2?['Почти','Нежен старт','Чудесен момент за първа среща с езика. Започваме с кратки занимания и много игра, без натиск.']:['Първо игра','Стъпка по стъпка','Нека детето опознае езика чрез игра. На консултацията ще ви кажем кой е най-подходящият момент за старт.']},
- lang:{name:'Английски или испански?',prog:'Годишна езикова програма',pick:1,
-  intro:['Да изберем езика! Пет кратки въпроса за детето и целите ви.','Изберете отговора, който ви звучи най-близко.'],
-  q:[['Каква е основната цел?',['Сертификат Cambridge и бъдещо образование','Втори език и нови хоризонти'],[0,1]],['Учи ли детето вече английски?',['Още не','Да, търсим втори език'],[0,'x']],['Коя дестинация ви привлича?',['Лондон или Ню Йорк','Мадрид или Буенос Айрес'],[0,1]],['Кой поздрав звучи най-приятно?',['Hello','¡Hola!'],[0,1]],['Как учи детето най-добре?',['С книжки, филми и истории','С песни, танци и разговори'],[0,1]]],
-  res:g=>[[LN[g],'Езикът на света','Отваря врати към образование навсякъде. Започваме от нивото на детето, с Cambridge сертификат като цел.'],[LN[g],'Топлина и ритъм','Испанският се учи бързо и с удоволствие и е чудесен втори език. Говорят го над 500 милиона души по света.']][g]},
- es:{name:'Първа проверка по испански',prog:'Годишна езикова програма',g:1,
-  intro:['Бърза проверка по испански. Пет кратки въпроса, които може да направите заедно с детето.','Ако не знаете отговора, просто предположете. Готови ли сте?'],
-  q:[['Как е „благодаря“ на испански?',['Gracias','Por favor','Hola'],0],['Довършете: <b lang="es">Yo ___ estudiante.</b>',['soy','eres','es'],0],['Кое значи „котка“?',['el perro','el gato','la casa'],1],['Довършете: <b lang="es">Nosotros ___ en Sofía.</b>',['vivimos','viven','vivo'],0],['Довършете: <b lang="es">Ayer ___ al cine.</b>',['voy','fui','iré'],1]],res:s=>EU(s)},
- ready:{name:'Готови ли сте за изпита?',age:2,prog:'Подготовка за международен изпит',self:1,
-  intro:['Да проверим колко сте готови за изпита на Cambridge. Пет въпроса за четирите умения и за самия изпит.','Отговорете честно, тук няма оценки. 🙂'],
-  q:[['Колко уверено четете текстове на нивото на изпита?',['Спокойно','Бавно, но разбирам','Трудно ми е'],0],['А слушането: разбирате ли записите от първия път?',['Почти винаги','Често ми трябва второ слушане','Губя се'],0],['Писането на есе или писмо в зададеното време?',['Справям се','Не ми стига времето','Не съм пробвал'],0],['Говорите ли свободно с непознат събеседник?',['Да','С малко притеснение','Много се притеснявам'],0],['Правили ли сте пробен изпит по формата?',['Да, повече от един','Един','Още не'],0]],
-  res:(s,w)=>s>=4?['Готови','Почти на финала','Изглеждате готови за изпита. Един пробен тест при нас ще потвърди нивото и ще ви успокои.']:s>=2?['Почти','Още малко работа','Добра основа! Малко фокус върху <b>'+w+'</b> и пробен изпит ще направят голяма разлика.']:['Начало','Време е за план','Има какво да се подготви, особено <b>'+w+'</b>. Ще направим план стъпка по стъпка, без стрес.']}
-};
-const LN=['Английски','Испански'];
-const EU=s=>s<=1?['A0','От нулата','Започвате начисто, а това е най-хубавото: правилните навици още от първия урок.']:s<=3?['A1','Първи думи','Познавате основите. Ще ви поставим в група, която продължава точно оттам.']:['A1+','Уверено начало','Добра основа! Вероятно сте готови за ниво A2.'];
-const SK=['четенето','слушането','писането','говоренето','изпитната обстановка'];
-const runTest=k=>{const t=T[k];ev('test_start',{test:k});let i=0,s=0;const weak=[],tally=[0,0,0,0];
- if(t.sub){say(t.intro,()=>opts(t.sub.map(([l,g,kk])=>[l,()=>{st.g=g;const u=T[kk];i=0;s=0;say(['Чудесно! Започваме.'],()=>runQ(kk))}])));return}
- say(t.intro,()=>opts([['Да започваме!',()=>runQ(k),1],['Друг тест',()=>tests()]]))};
-const runQ=k=>{const t=T[k];let i=0,s=0;const weak=[],tally=[0,0,0,0];
- const q=()=>{const x=t.q[i];say([{html:'<span class="qprog">Въпрос '+(i+1)+' от '+t.q.length+'</span>'+x[0],cls:''}],()=>opts(x[1].map((o,j)=>[o,()=>{
-  let fb=[];
-  if(t.pick){const c=x[2][j];if(c==='x')tally[0]-=3;else tally[c]+=1}
-  else{const ok=j===x[2];if(ok)s++;else weak.push(SK[i]);if(!t.self)fb=[ok?'✓ Вярно!':'Почти. Верният отговор е „'+x[1][x[2]]+'“.']}
-  i++;say(fb,i<t.q.length?q:done)}])))};
- const done=()=>{let r;if(t.pick){const g=tally.indexOf(Math.max(...tally));st.g=g;r=t.res(g)}else r=t.res(s,weak[0]||'практиката');
-  if(t.age!=null)st.a=t.age;if(t.g!=null)st.g=t.g;st.p=t.prog;
-  const sc=t.self||t.pick?'':' · '+s+' от '+t.q.length+' верни';
-  if(form.elements.note)form.elements.note.value=t.name+sc+': '+r[0]+' · '+r[1];
- ev('test_complete',{test:k});say(['Готово! Ето резултата:',{html:'<small>'+t.name+sc+'</small><strong>'+r[0]+' · '+r[1]+'</strong>'+r[2],cls:'rcard'},t.pick?'Искате ли да обсъдим първите стъпки на безплатна консултация?':'Резултатът е ориентировъчен. Точното ниво определяме на безплатното събеседване. Да запазя час?'],()=>opts([['Да, запази консултация',()=>book(true),1],['Друг тест',()=>tests()],['Към темите',()=>opts(MENU)]]))};
- q()};
-const tests=()=>say(['Кой тест да пуснем?'],()=>opts([['Ниво по английски (11+)',()=>runTest('level')],['Малкият откривател (7–10 г.)',()=>runTest('kids')],['Първи език (4–6 г.)',()=>runTest('tiny')],['Готови ли сте за Cambridge?',()=>runTest('ready')],['Английски или испански?',()=>runTest('lang')],['Първа проверка по испански',()=>runTest('es')]]));
-MENU.splice(1,0,['Тест за ниво',()=>tests()]);MENU.push(['Попитайте ни нещо',()=>askUs()]);
-if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));document.documentElement.classList.toggle('at-tests',on.size>0)});['testove','site-footer'].forEach(id=>sl(id)&&io.observe(sl(id)))}
-/* test chooser pop-up: opens automatically once per visitor (~7s after scrolling past the cover, or 15s), and from the floating button */
-{let done=false;try{done=localStorage.getItem('ele-tinv2')}catch(e){}
- const root=document.documentElement,t0=Date.now();let armed=0,iv=0;
- const L=[['level','Ученици 11+ и възрастни','Ниво по английски','Осем въпроса по граматика и лексика, всеки по-труден от предишния. Показва нивото ви по CEFR.','8 въпроса · 3 мин.',1],
-  ['kids','Деца 7–10 г.','Малкият откривател','Пет забавни въпроса с думи и емоджи. Направете го заедно с детето.','5 въпроса · 2 мин.'],
-  ['tiny','Родители на деца 4–6 г.','Готово ли е за първи език?','Пет въпроса за детето ви. Ще разберете кога и как е най-добре да започне.','5 въпроса · 2 мин.'],
-  ['ready','Преди изпит Cambridge','Готови ли сте за изпита?','Самооценка на четене, слушане, писане и говорене. Ще видите кое умение има нужда от работа.','5 въпроса · 2 мин.'],
-  ['lang','Родители, които избират','Английски или испански?','Пет въпроса за детето и целите ви. Асистентът ще предложи по-подходящия език.','5 въпроса · 2 мин.'],
-  ['es','Испански от нулата','Първа проверка по испански','Пет кратки въпроса, които може да направите заедно с детето. Ще разберете откъде да започне.','5 въпроса · 2 мин.']];
- const blocked=()=>!box.hidden||root.classList.contains('at-contact')||root.classList.contains('lock')||sl('tinv');
- const inv=(auto)=>{if(sl('tinv')||!box.hidden)return;if(auto){if(done||blocked())return}
-  done=true;try{localStorage.setItem('ele-tinv2','1')}catch(e){}ev('test_chooser_open',{auto:auto?1:0});
-  removeEventListener('scroll',chk);clearInterval(iv);clearTimeout(tipT);sl('bot-tip')?.remove();const prevFocus=document.activeElement;
-  const bg=document.createElement('div');bg.className='tinv-bg';bg.id='tinv';
-  bg.innerHTML='<div class="tinv" role="dialog" aria-modal="true" aria-labelledby="ti-t"><button type="button" class="ti-x" aria-label="Затвори">×</button><div class="ti-h"><img src="assets/globe-s.webp" alt="" width="46" height="46"><p><b>Асистентът на ELE</b><i>Безплатни тестове · 2–3 минути</i></p></div><div class="ti-in"><small>'+(auto?'Преди да продължите…':'Безплатни тестове')+'</small><strong id="ti-t">Проверете нивото си <em>за минути</em></strong><p>Изберете тест и асистентът ще ви води въпрос по въпрос, направо в чата. Резултатът е веднага, без регистрация.</p><ul class="ti-list">'+L.map(([k,w,t,d,m,f])=>'<li><button type="button" class="ti-t'+(f?' feat':'')+'" data-k="'+k+'"><em>'+w+'</em><b>'+t+'</b><span>'+d+'</span><i>'+m+'</i></button></li>').join('')+'</ul></div></div>';
-  document.body.appendChild(bg);root.classList.add('lock-tinv');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>bg.classList.add('in')));
-  if(matchMedia('(hover:hover)').matches)setTimeout(()=>bg.querySelector('.ti-t').focus({preventScroll:true}),RM?0:400);
-  const bye=(back=true)=>{bg.classList.remove('in');root.classList.remove('lock-tinv');removeEventListener('keydown',key);bg.id='';setTimeout(()=>bg.remove(),RM?0:450);if(back&&prevFocus&&prevFocus.focus)prevFocus.focus({preventScroll:true})};
-  const key=e=>{if(e.key==='Escape')bye();if(e.key==='Tab'){const f=[...bg.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
-  addEventListener('keydown',key);
-  bg.addEventListener('click',e=>{if(e.target===bg)bye()});
-  bg.querySelector('.ti-x').addEventListener('click',()=>bye());
-  bg.querySelectorAll('.ti-t').forEach(btn=>btn.addEventListener('click',()=>{const k=btn.dataset.k;bye(false);const first=!started;started=true;open();
-   if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],()=>runTest(k));else{add(esc(T[k].name),'u');runTest(k)}}));
- };
- sl('test-fab').addEventListener('click',()=>inv(false));
- const chk=()=>{if(!armed&&scrollY>innerHeight*.8){armed=setTimeout(()=>inv(true),7000)}};
- if(!done){addEventListener('scroll',chk,{passive:true});chk();iv=setInterval(()=>{if(Date.now()-t0>15000)inv(true)},1000)}
-}
-document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.test;const first=!started;started=true;open();if(first)say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.'],()=>runTest(k));else{add(esc(T[k].name),'u');runTest(k)}}));
-const open=()=>{if(box.hidden)ev('chat_open');clearTimeout(tipT);sl('bot-tip')?.remove();box.hidden=false;document.documentElement.classList.add('bot-open');fab.setAttribute('aria-expanded','true');
- if(!started){started=true;say(['Здравейте! Аз съм дигиталният асистент на Академия ЕЛЕ.','Мога да ви помогна да изберете курс, да отговоря на въпроси или да запазя безплатна консултация. С какво да започнем?'],()=>opts(MENU))}
- setTimeout(()=>(innerWidth>760?inp:sl('bot-x')).focus({preventScroll:true}),50)};
-const close=(ret=true)=>{box.hidden=true;document.documentElement.classList.remove('bot-open');fab.setAttribute('aria-expanded','false');if(ret)fab.focus()};
-fab.setAttribute('aria-expanded','false');
-fab.addEventListener('click',open);sl('bot-x').addEventListener('click',()=>close());
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
-document.querySelectorAll('[data-bot]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
-let seen=false;try{seen=sessionStorage.getItem('ele-tip')}catch(e){}
-if(!seen)tipT=setTimeout(()=>{if(!box.hidden||sl('tinv'))return;const t=document.createElement('div');t.className='bot-tip';t.id='bot-tip';t.innerHTML='Здравейте! Търсите подходящ курс? Попитайте ме, отговарям веднага.<button type="button" aria-label="Скрий">×</button>';t.addEventListener('click',e=>{t.remove();if(e.target.tagName!=='BUTTON')open()});document.body.appendChild(t);const ft=document.getElementById('site-footer'),cta=document.getElementById('kontakti'),gone=()=>{t.remove();removeEventListener('scroll',chk)},chk=()=>{for(const el of [ft,cta]){if(el&&el.getBoundingClientRect().top<innerHeight)return gone()}};addEventListener('scroll',chk,{passive:true});chk();setTimeout(gone,12000);try{sessionStorage.setItem('ele-tip','1')}catch(e){}},9000);
-}
 
 
 /* hero slider: Т1 <-> Т2 */
@@ -514,15 +491,15 @@ document.querySelectorAll('.how ol,.camb ol:not(.steps),.diff .cards,.progs,.who
   ['B1','Preliminary','Самостоятелност: детето чете, пише и спори на английски.'],
   ['B2','First','Отлично ниво. Може да се цели сертификат, който отваря врати към университети.'],
   ['C1','Advanced','Впечатляващо! Подготовката за Advanced и Proficiency е следващата стъпка.']];
- let age='',i=0,score=0;
+ const form=document.getElementById('lead');let age='',i=0,score=0;
  const step=html=>{box.innerHTML='<div class="qz-step flash">'+html+'</div>'};
  const bar=()=>'<div class="qz-bar" aria-hidden="true"><i style="width:'+Math.round(i/Q.length*100)+'%"></i></div>';
  const ask=()=>{const q=Q[i];step(bar()+'<small class="qz-n">Въпрос '+(i+1)+' от '+Q.length+'</small><h3 lang="en">'+q[0]+'</h3><div class="qz-opts">'+q[1].map((o,k)=>'<button type="button" lang="en" data-k="'+k+'">'+o+'</button>').join('')+'</div>');box.querySelector('button').focus({preventScroll:true})};
- const book=(lvl,prog)=>{ev('consult_click',{from:'quiz'});if(form){form.elements.age.value=age;form.elements.prog.value=prog;if(form.elements.lang)form.elements.lang.value='Английски'}goLead()};
+ const book=(lvl,prog)=>{ev('consult_click',{from:'quiz'});if(form){form.elements.age.value=age;form.elements.prog.value=prog;if(form.elements.lang)form.elements.lang.value='Английски'}document.getElementById('kontakti').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>form&&form.elements.name.focus({preventScroll:true}),RM?0:800)};
  const done=()=>{const l=L[score];const prog=age==='11–14 години'||age==='15+ / възрастен'?'Подготовка за международен изпит':'Годишна езикова програма';
-  step('<small class="qz-n">Ориентировъчно ниво · '+score+' от '+Q.length+' верни</small><div class="qz-res"><b>'+l[0]+'</b><h3>Cambridge '+l[1]+'</h3><p>'+l[2]+' Точното ниво определяме на безплатното събеседване.</p></div><div class="qz-acts"><a class="btn arrow" href="kontakti" id="qz-book">Запази безплатно събеседване </a><button type="button" class="alt" id="qz-again">Започни отначало</button></div>');
+  step('<small class="qz-n">Ориентировъчно ниво · '+score+' от '+Q.length+' верни</small><div class="qz-res"><b>'+l[0]+'</b><h3>Cambridge '+l[1]+'</h3><p>'+l[2]+' Точното ниво определяме на безплатното събеседване.</p></div><div class="qz-acts"><a class="btn arrow" href="#kontakti" id="qz-book">Запази безплатно събеседване </a><button type="button" class="alt" id="qz-again">Започни отначало</button></div>');
   box.querySelector('#qz-book').addEventListener('click',e=>{e.preventDefault();book(l,prog)});box.querySelector('#qz-again').addEventListener('click',start);box.querySelector('#qz-book').focus({preventScroll:true})};
- const little=()=>step('<small class="qz-n">За най-малките</small><h3>До 6 години не правим тест</h3><p style="color:var(--muted)">Каним детето на игрово запознанство: с песен, книжка и много усмивки. Така виждаме най-добре какво го вълнува.</p><div class="qz-acts"><a class="btn arrow" href="kontakti" id="qz-book">Запази игрово запознанство </a><button type="button" class="alt" id="qz-again">Назад</button></div>'),
+ const little=()=>step('<small class="qz-n">За най-малките</small><h3>До 6 години не правим тест</h3><p style="color:var(--muted)">Каним детето на игрово запознанство: с песен, книжка и много усмивки. Така виждаме най-добре какво го вълнува.</p><div class="qz-acts"><a class="btn arrow" href="#kontakti" id="qz-book">Запази игрово запознанство </a><button type="button" class="alt" id="qz-again">Назад</button></div>'),
   wire=()=>{box.querySelector('#qz-book').addEventListener('click',e=>{e.preventDefault();book(null,'Годишна езикова програма')});box.querySelector('#qz-again').addEventListener('click',start)};
  function start(){i=0;score=0;step('<small class="qz-n">Преди да започнем</small><h3>На колко години е детето?</h3><div class="qz-opts qz-age"><button type="button" data-age="до 6 години">до 6</button><button type="button" data-age="7–10 години">7–10</button><button type="button" data-age="11–14 години">11–14</button><button type="button" data-age="15+ / възрастен">15+</button></div>')}
  let lock=false;

@@ -1,6 +1,6 @@
 /* Shared header, footer and page behaviour for every Academia ELE page.
    Each page includes <header id="site-header" data-page="home"></header> and <footer id="site-footer"></footer>.
-   NAV hrefs point to real pages where they exist (za-nas, cambridge, kontakti); the rest are home-page anchors. */
+   Every NAV item is a real page; the home page also carries a short summary of each. */
 {
 const NAV=[
   {id:'home',label:'Начало',href:'index.html',sec:'main'},

@@ -17,7 +17,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/jost-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=4">
+<link rel="stylesheet" href="assets/ele.css?v=5">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -45,7 +45,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   <div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Път"><a href="index.html">Начало</a><span>/</span>Изпити на Cambridge</nav>
-      <p class="kicker">Cambridge English Qualifications</p>
+      <div class="phero-logo"><img src="assets/logo-cambridge-lg.webp" width="561" height="96" alt="Cambridge University Press &amp; Assessment" decoding="async"><span><b>Platinum Partner</b>Cambridge English Qualifications
       <h1 id="h-page">Подготовка за изпитите <em>на Cambridge</em> за деца и ученици</h1>
       <p class="sub">От Pre A1 Starters до C2 Proficiency. В Академия ЕЛЕ в София и Елин Пелин водим децата от първите думи до международния сертификат, с работа по формата на изпита и пробни тестове.</p>
       <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="tel:+359897090575">Обади се: 0897 09 05 75</a></div>
@@ -61,10 +61,10 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <p class="lede">Академия ЕЛЕ е Platinum Partner на Cambridge English и член на BALC, Българската асоциация на езиковите центрове. От 2012 г. подготвяме деца за международните изпити.</p>
     </div>
     <div class="facts">
-      <div><b>Platinum</b><span>партньор на Cambridge English</span></div>
-      <div><b>8 нива</b><span>от Pre A1 Starters до C2 Proficiency</span></div>
-      <div><b>от 2012</b><span>подготвяме за изпитите на Cambridge</span></div>
-      <div><b>5,0 ★</b><span>в Google от 140 отзива на родители</span></div>
+      <div><b>Platinum</b><span>партньор на Cambridge English
+      <div><b>8 нива</b><span>от Pre A1 Starters до C2 Proficiency
+      <div><b>от 2012</b><span>подготвяме за изпитите на Cambridge
+      <div><b>5,0 ★</b><span>в Google от 140 отзива на родители
     </div>
   </div>
 </section>
@@ -132,7 +132,8 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=17"></script>
+<script src="assets/site.js?v=19"></script>
+<script src="assets/bot.js?v=1"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'cambridge'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'cambridge'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'cambridge'})});
