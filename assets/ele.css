@@ -1247,6 +1247,31 @@ html.scrolled:not(.at-contact):not(.lock) .bot-fab{bottom:calc(84px + env(safe-a
 @media(max-width:760px){html:not(.scrolled) body:has(.ck) .bot-fab,html.at-contact body:has(.ck) .bot-fab{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
 html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
 
+/* walkthrough video (2026-12-19) */
+.tour{position:relative;margin:0 0 16px;aspect-ratio:16/9;overflow:hidden;background:#0b1b32;cursor:pointer}
+.tour-v{display:block;width:100%;height:100%;object-fit:cover}
+.tour-chip{position:absolute;left:clamp(14px,2.4vw,28px);top:clamp(14px,2.4vw,28px);z-index:2;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(11,27,50,.55);backdrop-filter:blur(6px);color:#efe9dd;font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;pointer-events:none}
+.tour-chip:before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #d6b475}
+.tour-play{position:absolute;inset:0;z-index:1;display:block;width:100%;border:0;margin:0;padding:0;cursor:pointer;color:#efe9dd;background:linear-gradient(0deg,rgba(11,27,50,.66),rgba(11,27,50,.12) 60%,rgba(11,27,50,.2));transition:opacity .6s ease,background .6s ease}
+.tour-play .tp-i{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:rgba(214,180,117,.92);box-shadow:0 10px 40px rgba(0,0,0,.35);transition:transform .4s ease,background .4s ease}
+.tour-play .tp-i:after{content:"";position:absolute;left:38px;top:31px;border-style:solid;border-width:17px 0 17px 27px;border-color:transparent transparent transparent #10284a}
+.tour-play .tp-i:before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(214,180,117,.7);animation:tourPulse 2.4s ease-out infinite}
+@keyframes tourPulse{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tour-play .tp-i:before{animation:none;opacity:.6}}
+.tour-play:hover .tp-i,.tour-play:focus-visible .tp-i{transform:scale(1.07);background:#e2c48b}
+.tour-play .tp-t{position:absolute;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);text-align:left;font:400 clamp(22px,2.4vw,32px)/1.1 var(--serif)}
+.tour-play .tp-t small{display:block;margin-top:8px;font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#d6b475}
+.tour-fs{position:absolute;z-index:3;border:0;margin:0;cursor:pointer;color:#efe9dd;right:clamp(14px,2.4vw,28px);bottom:clamp(14px,2.4vw,28px);display:none;align-items:center;gap:9px;padding:10px 16px 10px 13px;border-radius:999px;background:rgba(11,27,50,.6);backdrop-filter:blur(6px);font:500 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;transition:background .3s}
+.tour-fs:before{content:"";width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent #d6b475}
+.tour-fs:hover,.tour-fs:focus-visible{background:rgba(11,27,50,.85)}
+/* desktop autoplay preview: keep a clear "watch" cue on top of the moving picture */
+.tour.playing:not(.manual) .tour-play{background:linear-gradient(0deg,rgba(11,27,50,.35),rgba(11,27,50,0) 40%)}
+.tour.playing:not(.manual) .tp-i,.tour.playing:not(.manual) .tp-t{opacity:0;transform:scale(.9);pointer-events:none}
+.tour.playing:not(.manual) .tour-fs{display:flex}
+.tour .tp-i,.tour .tp-t{transition:opacity .5s ease,transform .5s ease}
+.tour.manual.playing .tour-play,.tour.manual.playing .tour-chip{opacity:0;pointer-events:none}
+@media (max-width:760px){.tour{margin:0 calc(-1*var(--gutR,20px)) 14px calc(-1*var(--gutL,20px))}.tour-play .tp-i{width:72px;height:72px;margin:-36px 0 0 -36px}.tour-play .tp-i:after{left:29px;top:23px;border-width:13px 0 13px 20px}.tour-play .tp-i:before{inset:-9px}}
+
 /* Inner pages (cambridge.html, elin-pelin.html) */
 .phero{background:var(--navy);color:#efe9dd;padding:calc(150px + env(safe-area-inset-top,0px)) var(--gutR) clamp(64px,8vw,110px) var(--gutL)}
 .phero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,96px);align-items:center}
