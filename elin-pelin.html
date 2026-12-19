@@ -17,7 +17,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/jost-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=2">
+<link rel="stylesheet" href="assets/ele.css?v=4">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -25,7 +25,10 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <meta name="theme-color" content="#10284a">
 <meta property="og:title" content="Английски и испански за деца в Елин Пелин · Академия ЕЛЕ">
 <meta property="og:description" content="Езикова академия в центъра на Елин Пелин от 2012 г.: английски и испански за деца и ученици, подготовка за Cambridge, малки групи. ул. „Никола Вапцаров“ 1.">
-<meta property="og:image" content="https://academiaele.eu/assets/kids.webp">
+<meta property="og:image" content="https://academiaele.eu/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Академия ЕЛЕ: английски и испански за деца в София и Елин Пелин">
 <meta property="og:url" content="https://academiaele.eu/elin-pelin">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Академия ЕЛЕ">
@@ -45,7 +48,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       <p class="kicker">Академия ЕЛЕ · Елин Пелин · от 2012 г.</p>
       <h1 id="h-page">Английски и испански <em>за деца в Елин Пелин</em></h1>
       <p class="sub">Първата локация на Академия ЕЛЕ, в центъра на града на ул. „Никола Вапцаров“ 1. Малки групи, подготовка за изпитите на Cambridge и грижа за най-малките.</p>
-      <div class="acts"><a class="btn btn-gold arrow" href="index.html#kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="tel:+359897090575">Обади се: 0897 09 05 75</a></div>
+      <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="tel:+359897090575">Обади се: 0897 09 05 75</a></div>
     </div>
     <figure><img src="assets/kids.webp" width="730" height="570" alt="Детска класна стая на Академия ЕЛЕ в Елин Пелин с рисуван стенопис" fetchpriority="high" decoding="async" style="aspect-ratio:730/570"></figure>
   </div>
@@ -55,7 +58,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   <div class="wrap prose">
     <div><p class="kicker">Какво предлагаме</p><h2 id="h-what">Езиците, <em>близо до дома</em></h2></div>
     <div class="txt">
-      <p>Не е нужно да пътувате до София за качествено езиково обучение. В Елин Пелин децата учат в същата програма и със същия подход като в София.</p>
+      <p>Английски и <a href="ispanski">испански</a> за деца от 4 години. Не е нужно да пътувате до София за качествено езиково обучение. В Елин Пелин децата учат в същата програма и със същия подход като в София.</p>
       <ul>
         <li><b>Годишна езикова програма.</b> От 15 септември до края на юни, в малки групи по възраст и ниво.</li>
         <li><b>Подготовка за Cambridge.</b> От Pre A1 Starters до B2 First, с пробни изпити. <a href="cambridge">Всичко за изпитите</a></li>
@@ -99,13 +102,13 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <p class="kicker" style="justify-content:center;color:var(--gold-soft)">Първа стъпка</p>
     <h2 id="h-end">Елате да се запознаем <em>в Елин Пелин</em></h2>
     <p class="lede">Безплатна лична консултация, без ангажимент.</p>
-    <div class="acts"><a class="btn btn-gold arrow" href="index.html#kontakti">Запази консултация</a><a class="btn btn-line" href="cambridge">Изпитите на Cambridge</a></div>
+    <div class="acts"><a class="btn btn-gold arrow" href="kontakti">Запази консултация</a><a class="btn btn-line" href="cambridge">Изпитите на Cambridge</a></div>
   </div>
 </section>
 </main>
 <footer id="site-footer"></footer>
-<script src="assets/site.js?v=13"></script>
+<script src="assets/site.js?v=17"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
- if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'elin-pelin'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'elin-pelin'});else if(h.indexOf('#kontakti')>-1)ev('consult_click',{from:w||'button',page:'elin-pelin'})});
+ if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'elin-pelin'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'elin-pelin'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'elin-pelin'})});
 </script>

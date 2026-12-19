@@ -1,14 +1,14 @@
 /* Shared header, footer and page behaviour for every Academia ELE page.
    Each page includes <header id="site-header" data-page="home"></header> and <footer id="site-footer"></footer>.
-   When a new page is built, change its href below from the home-page anchor to the page file (e.g. "za-nas.html"). */
+   NAV hrefs point to real pages where they exist (za-nas, cambridge, kontakti); the rest are home-page anchors. */
 {
 const NAV=[
   {id:'home',label:'Начало',href:'index.html',sec:'main'},
-  {id:'about',label:'За нас',href:'index.html#za-nas',sec:'za-nas'},
-  {id:'programs',label:'Програми',href:'index.html#programi',sec:'programi'},
+  {id:'about',label:'За нас',href:'za-nas',sec:'za-nas'},
+  {id:'programs',label:'Програми',href:'programi',sec:'programi'},
   {id:'cambridge',label:'Cambridge',href:'cambridge',sec:'cambridge'},
-  {id:'places',label:'Локации',href:'index.html#lokacii',sec:'lokacii'},
-  {id:'contact',label:'Контакти',href:'index.html#kontakti',sec:'kontakti'}
+  {id:'places',label:'Локации',href:'lokacii',sec:'lokacii'},
+  {id:'contact',label:'Контакти',href:'kontakti',sec:'kontakti'}
 ];
 const C={
   admin:'0897 09 05 75',director:'0879 59 69 69',email:'academia_ele@abv.bg',
@@ -25,6 +25,8 @@ const IC={
 };
 const brand=`<a class="brand" href="index.html" aria-label="Academia ELE, начало"><img src="assets/globe-s.webp" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Английски и испански за деца</small></span></a>`;
 const LOCSW=`<div class="locsw" role="group" aria-label="Изберете локация"><button type="button" data-loc="sofia">София</button><button type="button" data-loc="ep">Елин Пелин</button></div>`;
+/* the consultation form lives in #kontakti on the home and contact pages; elsewhere go to the contact page */
+const BOOK=document.getElementById('kontakti')?'#kontakti':'kontakti';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* header + mobile menu */
@@ -34,12 +36,12 @@ if(h){
   h.className='site-header';
   h.innerHTML=`<div class="ubar"><div class="ubar-in">${LOCSW}<span class="u-addr"></span><a class="u-map" target="_blank" rel="noopener">Карта</a><a class="u-tel" href="${tel(C.admin)}">${IC.phone}<span>${C.admin}</span></a></div></div><div class="hdr">${brand}
   <nav class="nav" aria-label="Основна навигация">${NAV.map(n=>`<a href="${n.href}" data-sec="${n.sec}"${n.id===page?' aria-current="page"':''}>${n.label}</a>`).join('')}</nav>
-  <a class="btn btn-gold" href="index.html#kontakti">Запази консултация</a>
+  <a class="btn btn-gold" href="${BOOK}">Запази консултация</a>
   <button class="burger" type="button" aria-label="Отвори менюто" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button></div>
   <div class="mnav" id="mnav" hidden>
     <nav aria-label="Мобилна навигация">${NAV.map((n,i)=>`<a href="${n.href}" style="--i:${i}">${n.label}</a>`).join('')}</nav>
     <div class="mnav-foot">
-      <a class="btn btn-gold arrow" href="index.html#kontakti">Запази безплатна консултация </a>
+      <a class="btn btn-gold arrow" href="${BOOK}">Запази безплатна консултация </a>
       ${LOCSW}
       <a class="mtel" href="${tel(C.admin)}">${IC.phone}<span>${C.admin}</span></a>
       <p class="m-addr"></p>
@@ -78,13 +80,7 @@ if(h){
   };
   onScroll();addEventListener('scroll',onScroll,{passive:true});
 
-  /* highlight the section in view */
-  const links=[...h.querySelectorAll('.nav a')];
-  const secs=links.map(a=>document.getElementById(a.dataset.sec)).filter(Boolean);
-  if('IntersectionObserver' in window&&secs.length){
-    const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.toggleAttribute('aria-current',a.dataset.sec===e.target.id&&e.target.id!=='main'))}})},{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(s=>{if(s.id!=='main')spy.observe(s)});
-  }
+  /* every menu item is its own page: the current page is marked from data-page, no scroll highlighting */
 }
 
 /* footer */
@@ -96,7 +92,7 @@ if(f){
   <div class="ft">
   <div>${brand}<div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
   <div><ul class="ft-nav">${NAV.map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li><li><small>Страница</small><a href="elin-pelin">Академията в Елин Пелин</a></li></ul></div>
+  <div><h4>Локации</h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li><li><small>Страница</small><a href="elin-pelin">Академията в Елин Пелин</a></li><li><small>Език</small><a href="ispanski">Испански за деца</a></li></ul></div>
   <div><h4>Свържете се с нас</h4><ul class="ft-dl">
    <li><small>Администрация</small><a href="${tel(C.admin)}">${C.admin}</a></li>
    <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>
@@ -108,7 +104,7 @@ if(f){
 /* quick contact bar on phones + back to top */
 const bar=document.createElement('div');
 bar.className='qbar';
-bar.innerHTML=`<a href="${tel(C.admin)}" class="qcall">${IC.phone}<span>Обади се</span></a><a href="index.html#kontakti" class="qbook">Безплатна консултация</a>`;
+bar.innerHTML=`<a href="${tel(C.admin)}" class="qcall">${IC.phone}<span>Обади се</span></a><a href="${BOOK}" class="qbook">Безплатна консултация</a>`;
 document.body.appendChild(bar);
 const top=document.createElement('a');
 top.className='totop';top.href='#';top.setAttribute('aria-label','Към началото');top.innerHTML=IC.up;
