@@ -1315,3 +1315,8 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .facts b .ph{font:inherit;line-height:1.05;padding:0 .12em}
 .phero figure{max-width:460px;justify-self:end;width:100%}
 @media(max-width:900px){.phero figure{justify-self:start}}
+/* contact page: phone / email boxes */
+.facts.reach b{font-size:clamp(20px,1.9vw,26px);overflow-wrap:anywhere}
+.facts.reach a{text-decoration:none;color:inherit}
+.facts.reach a:hover{color:var(--gold)}
+@media(max-width:600px){.facts.reach{grid-template-columns:1fr}.facts.reach div{padding:20px 22px}}

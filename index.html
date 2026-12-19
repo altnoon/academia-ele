@@ -37,7 +37,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="canonical" href="https://academiaele.eu/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "@id": "https://academiaele.eu/#org", "name": "Академия ЕЛЕ", "alternateName": "Academia ELE", "url": "https://academiaele.eu/", "logo": "https://academiaele.eu/assets/globe.png", "image": "https://academiaele.eu/assets/hero.webp", "description": "Английски и испански за деца и ученици в София и Елин Пелин. Подготовка за изпитите Cambridge, малки групи, безплатна консултация.", "email": "academia_ele@abv.bg", "telephone": "+359897090575", "foundingDate": "2012", "areaServed": ["София", "Елин Пелин"], "knowsLanguage": ["bg", "en", "es"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Курсове", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Английски език за деца и ученици", "inLanguage": "en", "provider": {"@id": "https://academiaele.eu/#org"}}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Испански език за деца и ученици", "inLanguage": "es", "provider": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/ispanski"}}, {"@type": "Offer", "itemOffered": {"@type": "Course", "name": "Подготовка за изпитите Cambridge English", "inLanguage": "en", "provider": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/cambridge"}}]}, "location": [{"@type": "LocalBusiness", "name": "Академия ЕЛЕ · София", "telephone": "+359897090575", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Слатинска“, бл. 44", "addressLocality": "София", "addressCountry": "BG"}, "hasMap": "https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9", "parentOrganization": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/#lokacii"}, {"@type": "LocalBusiness", "name": "Академия ЕЛЕ · Елин Пелин", "telephone": "+359897090575", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Никола Вапцаров“ 1", "addressLocality": "Елин Пелин", "addressCountry": "BG"}, "hasMap": "https://maps.app.goo.gl/LG52ah4YMriBTDnVA", "parentOrganization": {"@id": "https://academiaele.eu/#org"}, "url": "https://academiaele.eu/elin-pelin"}], "sameAs": ["https://www.facebook.com/Academia.Ele.Bulgaria", "https://www.instagram.com/academia_ele_bulgaria"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://academiaele.eu/#faq", "inLanguage": "bg", "mainEntity": [{"@type": "Question", "name": "Кога започва учебната година?", "acceptedAnswer": {"@type": "Answer", "text": "Годишната програма започва на 15 септември и продължава до края на юни. Лятната практика за мислещи деца се провежда през юли."}}, {"@type": "Question", "name": "Мога ли да запиша детето си по време на годината?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В Академия ЕЛЕ приемаме нови ученици през цялата учебна година."}}, {"@type": "Question", "name": "Как избирате подходящата група?", "acceptedAnswer": {"@type": "Answer", "text": "Провеждаме лично събеседване с всеки кандидат. Освен езиковото ниво проследяваме социалната зрялост и интересите на детето и тогава определяме групата и средата, в които ще се развива най-добре."}}, {"@type": "Question", "name": "Подготвяте ли за международни изпити?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Обучението следва формата на изпитите Cambridge и включва пробни тестове. Децата, положили успешно изпит при нас, получават сертификат за завършено ниво."}}, {"@type": "Question", "name": "Колко струва първата консултация?", "acceptedAnswer": {"@type": "Answer", "text": "Личната консултация е безплатна и без ангажимент. Запазете час по телефона или чрез формата по-долу."}}]}</script>
-<link rel="stylesheet" href="assets/ele.css?v=2">
+<link rel="stylesheet" href="assets/ele.css?v=3">
 
 <a class="skip" href="#main">Към съдържанието</a>
 <header id="site-header" data-page="home"></header>
@@ -385,7 +385,8 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   <form class="bot-f" id="bot-f" autocomplete="off"><label class="sr" for="bot-in">Попитайте ни нещо</label><input id="bot-in" placeholder="Попитайте ни нещо…" maxlength="500" enterkeyhint="send"><button type="submit" aria-label="Изпрати"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></form>
 </div>
 
-<script src="assets/site.js?v=14"></script>
+<script src="assets/site.js?v=15"></script>
+<script src="assets/lead.js?v=1"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w});else if(h.startsWith('mailto:'))ev('email_click',{where:w});else if(h==='#kontakti')ev('consult_click',{from:w||'button'})});
@@ -427,56 +428,9 @@ const CARDS=[
 document.getElementById('cards').innerHTML=CARDS.map(([img,t,d],k)=>`<article class="card" tabindex="0" aria-label="${t}"><img src="assets/${img}-400.webp" srcset="assets/${img}-400.webp 400w, assets/${img}.webp 679w" sizes="(min-width: 900px) 25vw, 80vw" width="679" height="679" alt="" loading="lazy" decoding="async"><div><i>${String(k+1).padStart(2,'0')}</i><h3>${t}</h3><p>${d}</p></div></article>`).join('');
 
 const form=document.getElementById('lead');
-const body=document.getElementById('f-body'),done=document.getElementById('f-done');
-const setErr=(el,id,msg)=>{el.setAttribute('aria-invalid',msg?'true':'false');document.getElementById(id).textContent=msg};
-const check=()=>{
-  const n=form.elements.name,ph=form.elements.phone,ok=form.elements.ok;
-  const digits=ph.value.replace(/\D/g,'');
-  setErr(n,'e-name',n.value.trim().length<2?'Моля, въведете името си.':'');
-  setErr(ph,'e-phone',digits.length<9?'Моля, въведете телефон, например 0888 123 456.':'');
-  setErr(ok,'e-ok',ok.checked?'':'Нужно е съгласието ви, за да се свържем с вас.');
-  return form.querySelector('[aria-invalid=true]');
-};
-['name','phone'].forEach(k=>form.elements[k].addEventListener('blur',()=>{if(form.dataset.tried)check()}));
-/* clear an error as soon as the field becomes valid, so the layout settles before the next click */
-{const v={name:()=>form.elements.name.value.trim().length>=2,phone:()=>form.elements.phone.value.replace(/\D/g,'').length>=9,ok:()=>form.elements.ok.checked},e={name:'e-name',phone:'e-phone',ok:'e-ok'};
-for(const k in v)form.elements[k].addEventListener(k==='ok'?'change':'input',()=>{if(form.dataset.tried&&v[k]())setErr(form.elements[k],e[k],'')})}
-const fShown=Date.now(),fail=document.getElementById('f-fail'),send=document.getElementById('f-send'),msg=document.getElementById('f-msg'),MSG=msg.innerHTML;
-const MAIL='academia_ele@abv.bg',TELA='<a href="tel:+359897090575">0897 09 05 75</a>';
-const LBL={name:'Име',phone:'Телефон',age:'Възраст на детето',place:'Локация',lang:'Език',prog:'Програма',time:'Удобно време за обаждане',note:'От чат асистента'};
-const mailto=d=>'mailto:'+MAIL+'?subject='+encodeURIComponent('Заявка за консултация: '+d.name)+'&body='+encodeURIComponent('Здравейте,\n\nБих искал/а безплатна консултация.\n\n'+Object.keys(LBL).filter(k=>d[k]).map(k=>LBL[k]+': '+d[k]).join('\n')+'\n');
-const showDone=html=>{document.getElementById('f-who').textContent=form.elements.name.value.trim().split(' ')[0];msg.innerHTML=html;body.hidden=true;done.hidden=false;done.focus()};
-form.addEventListener('submit',async e=>{
-  e.preventDefault();form.dataset.tried='1';fail.hidden=true;
-  const bad=check();if(bad){bad.focus();return}
-  const d={};for(const k of Object.keys(LBL))d[k]=(form.elements[k]&&form.elements[k].value||'').trim();
-  d.ok=form.elements.ok.checked;try{d.src=sessionStorage.getItem('ele-src')||''}catch(_){}d.website=form.elements.website.value;d.t=Date.now()-fShown;
-  send.setAttribute('aria-busy','true');send.disabled=true;
-  let r=null,j={};
-  try{r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});j=await r.json().catch(()=>({}))}catch(_){}
-  send.removeAttribute('aria-busy');send.disabled=false;
-  if(r&&r.ok&&j.ok){showDone(MSG);if(window.gtag)gtag('event','generate_lead',{form:'consultation',lang:d.lang,place:d.place});return}
-  if(!r||j.fallback||r.status===404||r.status>=500){
-    /* sending isn't switched on (or failed): hand the request to the visitor's email app so it isn't lost */
-    const href=mailto(d);ev('lead_mailto_fallback',{lang:d.lang,place:d.place});
-    showDone('Остава една стъпка: натиснете „Изпрати“ в имейла, който отворихме с данните ви. Ако не се е отворил, <a href="'+href.replace(/"/g,'&quot;')+'">изпратете заявката по имейл</a> или звънете на '+TELA+'.');
-    location.href=href;return}
-  fail.innerHTML='Нещо не се получи. Проверете данните и опитайте отново или звънете на '+TELA+'.';fail.hidden=false;
-});
-document.getElementById('f-again').addEventListener('click',()=>{form.reset();form.elements.note.value='';delete form.dataset.tried;fail.hidden=true;done.hidden=true;body.hidden=false;form.elements.name.focus()});
-document.querySelectorAll('[data-prog]').forEach(a=>a.addEventListener('click',()=>{form.elements.prog.value=a.dataset.prog}));
 document.querySelectorAll('.faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.faq details').forEach(o=>{if(o!==d)o.open=false})}));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
-
-/* parent quotes beside the form */
-const Q=[['Преподавателите са истински професионалисти, всеотдайни и мотивиращи.','Десислава Танева, родител'],['Обучението е организирано по интересен и достъпен начин. Дъщеря ми посещава занятията с желание.','Виолета Стойнова, родител'],['Темите в лятната практика са интересни и разнообразни.','Станислава Николова, родител']];
 const sl=id=>document.getElementById(id);
-let qi=0;const qt=sl('q-text'),qw=sl('q-who'),qd=sl('q-dots');
-qd.innerHTML=Q.map((_,i)=>`<button type="button" aria-label="Отзив ${i+1}"></button>`).join('');
-const showQ=i=>{qi=i;qt.style.opacity=0;setTimeout(()=>{qt.textContent='„'+Q[i][0]+'“';qw.textContent=Q[i][1];qt.style.opacity=1},reduceQ?0:250);[...qd.children].forEach((b,k)=>b.setAttribute('aria-current',k===i))};
-const reduceQ=matchMedia('(prefers-reduced-motion: reduce)').matches;
-[...qd.children].forEach((b,i)=>b.addEventListener('click',()=>{showQ(i);clearInterval(qT)}));
-showQ(0);const qT=reduceQ?0:setInterval(()=>showQ((qi+1)%Q.length),7000);
 
 
 /* assistant: guided answers from the academy's own information */
@@ -662,8 +616,6 @@ document.querySelectorAll('.how ol,.camb ol:not(.steps),.diff .cards,.progs,.who
  const mark=()=>{const x=row.scrollLeft;let k=0,best=1e9;items.forEach((li,j)=>{const d=Math.abs(li.offsetLeft-items[0].offsetLeft-x);if(d<best){best=d;k=j}});if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)k=items.length-1;[...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===k))};
  row.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark()});
 
-/* location switch keeps the form in step */
-addEventListener('ele:loc',e=>{form.elements.place.value=e.detail==='ep'?'Елин Пелин':'София, ул. „Слатинска“'});
 }
 /* language picker */
 (()=>{const tabs=[...document.querySelectorAll('.lp-tabs [role=tab]')];if(!tabs.length)return;
