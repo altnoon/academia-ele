@@ -12,6 +12,7 @@ Snapshots so far:
 |---|---|---|
 | `release-2026-12-19` | `f2d696d` | The site as it was live on the morning of 2026-12-19 (PRs #1–#9). Formerly called "v1". |
 | `release-2026-12-19-b` | `56c6dad` | First publish of staging (PR #35): За нас, Програми, Локации, Контакти, Испански pages; home shortened to teasers. |
+| `release-2026-12-19-g` | `cc019f4` | Publish PR #50: Cambridge parent tools (#48: exam finder, exam format tabs, 2027 Sofia dates with countdown and .ics, printable checklist, 3 FAQ) and new Cambridge hero photo (#49). Snapshots -c to -f came from other publishes the same day. |
 
 The old `v1` and `v2` branch names are retired: `v1` became `release-2026-12-19`, `v2` became `staging`.
 Tag pushes are refused from the build environment, so snapshots are branches, not tags.
