@@ -17,7 +17,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/jost-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=7">
+<link rel="stylesheet" href="assets/ele.css?v=8">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -45,7 +45,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   <div class="wrap">
     <div>
       <nav class="crumbs" aria-label="Път"><a href="index.html">Начало</a><span>/</span>Програми</nav>
-      <p class="kicker">Записванията за 2026/27 са отворени</p>
+      <p class="kicker">Записванията за 2026/27 продължават</p>
       <h1 id="h-page">Програми <em>за деца и ученици</em></h1>
       <p class="sub">Английски и испански от 4 години до гимназията, в малки групи по възраст и ниво. Годишна програма от 15 септември, лятна практика през юли и подготовка за сертификатите на Cambridge.</p>
       <div class="acts"><a class="btn btn-gold arrow" href="lokacii#kontakti">Запази безплатна консултация</a><a class="btn btn-line" href="cambridge">Изпитите на Cambridge</a></div>
@@ -156,7 +156,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <footer id="site-footer"></footer>
 <script src="assets/site.js?v=20"></script>
 <script src="assets/rows.js?v=2"></script>
-<script src="assets/bot.js?v=2"></script>
+<script src="assets/bot.js?v=3"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'programi'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'programi'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'programi'})});

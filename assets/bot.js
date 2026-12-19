@@ -122,7 +122,7 @@ if('IntersectionObserver' in window){const on=new Set(),io=new IntersectionObser
   ['ready','Преди изпит Cambridge','Готови ли сте за изпита?','Самооценка на четене, слушане, писане и говорене. Ще видите кое умение има нужда от работа.','5 въпроса · 2 мин.'],
   ['lang','Родители, които избират','Английски или испански?','Пет въпроса за детето и целите ви. Асистентът ще предложи по-подходящия език.','5 въпроса · 2 мин.'],
   ['es','Испански от нулата','Първа проверка по испански','Пет кратки въпроса, които може да направите заедно с детето. Ще разберете откъде да започне.','5 въпроса · 2 мин.']];
- const blocked=()=>!box.hidden||root.classList.contains('at-contact')||root.classList.contains('lock')||sl('tinv');
+ const blocked=()=>!!document.querySelector('.ck')||!box.hidden||root.classList.contains('at-contact')||root.classList.contains('lock')||sl('tinv');
  const inv=(auto)=>{if(sl('tinv')||!box.hidden)return;if(auto){if(done||blocked())return}
   done=true;try{localStorage.setItem('ele-tinv2','1')}catch(e){}ev('test_chooser_open',{auto:auto?1:0});
   removeEventListener('scroll',chk);clearInterval(iv);clearTimeout(tipT);sl('bot-tip')?.remove();const prevFocus=document.activeElement;
@@ -153,6 +153,6 @@ fab.addEventListener('click',open);sl('bot-x').addEventListener('click',()=>clos
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 document.querySelectorAll('[data-bot]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
 let seen=false;try{seen=sessionStorage.getItem('ele-tip')}catch(e){}
-if(!seen)tipT=setTimeout(()=>{if(!box.hidden||sl('tinv'))return;const t=document.createElement('div');t.className='bot-tip';t.id='bot-tip';t.innerHTML='Здравейте! Търсите подходящ курс? Попитайте ме, отговарям веднага.<button type="button" aria-label="Скрий">×</button>';t.addEventListener('click',e=>{t.remove();if(e.target.tagName!=='BUTTON')open()});document.body.appendChild(t);const ft=document.getElementById('site-footer'),cta=document.getElementById('kontakti'),gone=()=>{t.remove();removeEventListener('scroll',chk)},chk=()=>{for(const el of [ft,cta]){if(el&&el.getBoundingClientRect().top<innerHeight)return gone()}};addEventListener('scroll',chk,{passive:true});chk();setTimeout(gone,12000);try{sessionStorage.setItem('ele-tip','1')}catch(e){}},9000);
+if(!seen)tipT=setTimeout(()=>{if(!box.hidden||sl('tinv')||document.querySelector('.ck'))return;const t=document.createElement('div');t.className='bot-tip';t.id='bot-tip';t.innerHTML='Здравейте! Търсите подходящ курс? Попитайте ме, отговарям веднага.<button type="button" aria-label="Скрий">×</button>';t.addEventListener('click',e=>{t.remove();if(e.target.tagName!=='BUTTON')open()});document.body.appendChild(t);const ft=document.getElementById('site-footer'),cta=document.getElementById('kontakti'),gone=()=>{t.remove();removeEventListener('scroll',chk)},chk=()=>{for(const el of [ft,cta]){if(el&&el.getBoundingClientRect().top<innerHeight)return gone()}};addEventListener('scroll',chk,{passive:true});chk();setTimeout(gone,12000);try{sessionStorage.setItem('ele-tip','1')}catch(e){}},9000);
 }
 })();

@@ -1,7 +1,8 @@
 // Sends a consultation request from the home page form through Resend.
 // Env vars (Vercel → Project → Settings → Environment Variables):
-//   RESEND_API_KEY  required; without it the endpoint answers 503 {fallback:true}
-//                   and the page falls back to a prefilled email instead.
+//   RESEND_API_KEY  optional for now; without it (or if sending fails) the request is
+//                   only saved to the sheet. If the sheet also fails, the endpoint answers
+//                   503 {fallback:true} and the page opens a prefilled email instead.
 //   CONTACT_TO      who receives requests (comma-separated), default academia_ele@abv.bg
 //   CONTACT_FROM    sender, must be on a domain verified in Resend,
 //                   default "Academia ELE <forma@academiaele.eu>"
@@ -70,10 +71,14 @@ module.exports = async (req, res) => {
   }
 
   const key = process.env.RESEND_API_KEY;
-  if (!key) {
-    await saveToSheet(d, 'не (няма ключ за Resend, отворен е имейл)');
-    return res.status(503).json({ ok: false, fallback: true });
-  }
+  // The sheet is the record of every request. If the row is saved, the request is safe:
+  // the visitor gets the normal thank-you. Only when neither email nor sheet worked does
+  // the page fall back to opening a prefilled email in the visitor's mail app.
+  const fallback = async note => (await saveToSheet(d, note))
+    ? res.status(200).json({ ok: true, sheet: true })
+    : res.status(503).json({ ok: false, fallback: true });
+
+  if (!key) return fallback('не (няма ключ за Resend), само в таблицата');
 
   const when = new Date().toLocaleString('bg-BG', { timeZone: 'Europe/Sofia', dateStyle: 'long', timeStyle: 'short' });
   try {
@@ -91,14 +96,12 @@ module.exports = async (req, res) => {
     });
     if (!r.ok) {
       console.error('Resend error', r.status, await r.text().catch(() => ''));
-      await saveToSheet(d, 'не (грешка при изпращане)');
-      return res.status(502).json({ ok: false, fallback: true });
+      return fallback('не (грешка при изпращане), само в таблицата');
     }
     await saveToSheet(d, 'да');
     return res.status(200).json({ ok: true });
   } catch (e) {
     console.error('Resend request failed', e);
-    await saveToSheet(d, 'не (грешка при изпращане)');
-    return res.status(502).json({ ok: false, fallback: true });
+    return fallback('не (грешка при изпращане), само в таблицата');
   }
 };

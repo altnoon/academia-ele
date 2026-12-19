@@ -17,7 +17,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/jost-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=7">
+<link rel="stylesheet" href="assets/ele.css?v=8">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -130,7 +130,12 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <div>
       <p class="kicker">Телефони, имейл, адреси</p>
       <h2 id="h-cta">Запазете час за <em>безплатна консултация</em></h2>
-      <p class="lede">Разкажете ни за детето си и заедно ще изберем най-подходящата група.</p>
+      <ol class="next" aria-label="Как започваме">
+        <li><b>Заявка или обаждане</b><span>Връщаме обаждане до един работен ден.</span></li>
+        <li><b>Безплатна консултация</b><span>Разказваме за програмите в академията.</span></li>
+        <li><b>Лично събеседване</b><span>Виждаме нивото и интересите на детето.</span></li>
+        <li><b>Група и първо занятие</b><span>Детето започва в най-подходящата група.</span></li>
+      </ol>
       <dl>
         <dt>Администрация</dt><dd><a href="tel:+359897090575">0897 09 05 75</a></dd>
         <dt>Директор</dt><dd><a href="tel:+359879596969">0879 59 69 69</a></dd>
@@ -146,20 +151,13 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <form id="lead" action="/api/contact" method="post" novalidate>
       <div id="f-body">
       <h3>Заявка за консултация</h3>
-      <p class="f-sub">Отнема по-малко от минута. Ще ви се обадим в рамките на един работен ден.</p>
+      <p class="f-sub">Само име и телефон. Ще ви се обадим в рамките на един работен ден.</p>
       <div class="two">
         <div class="fld"><label for="f-name">Вашето име <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div class="fld"><label for="f-phone">Телефон <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08X XXX XXXX" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
       </div>
-      <div class="two">
-        <div class="fld"><label for="f-age">Възраст на детето</label><select id="f-age" name="age"><option>до 6 години</option><option selected>7–10 години</option><option>11–14 години</option><option>15+ / възрастен</option></select></div>
-        <div class="fld"><label for="f-place">Локация</label><select id="f-place" name="place"><option>София, ул. „Слатинска“</option><option>Елин Пелин</option></select></div>
-      </div>
-      <div class="two">
-        <div class="fld"><label for="f-lang">Език</label><select id="f-lang" name="lang"><option>Английски</option><option>Испански</option></select></div>
-        <div class="fld"><label for="f-prog">Програма</label><select id="f-prog" name="prog"><option>Годишна езикова програма</option><option>Лятна практика (юли)</option><option>Academia ELE Elite Camps</option><option>Подготовка за международен изпит</option><option>Все още не знам</option></select></div>
-      </div>
-      <div class="fld"><span class="lbl" id="l-time">Удобно време за обаждане</span><div class="chips" role="radiogroup" aria-labelledby="l-time"><label><input type="radio" name="time" value="сутрин" checked><span>Сутрин</span></label><label><input type="radio" name="time" value="обед"><span>Обед</span></label><label><input type="radio" name="time" value="следобед"><span>Следобед</span></label></div></div>
+      <div class="fld"><label for="f-age">Възраст на детето</label><select id="f-age" name="age"><option value="">Изберете</option><option>до 6 години</option><option>7–10 години</option><option>11–14 години</option><option>15+ / възрастен</option></select></div>
+      <input type="hidden" name="place"><input type="hidden" name="lang"><input type="hidden" name="prog"><input type="hidden" name="time">
       <label class="consent" for="f-ok"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><span>Съгласен/на съм Академия ЕЛЕ да се свърже с мен по повод заявката.</span></label><span class="err" id="e-ok"></span>
       <div class="hp" aria-hidden="true"><label for="f-web">Уебсайт</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="note">
       <p class="f-fail" id="f-fail" role="alert" hidden></p>
@@ -173,8 +171,8 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <footer id="site-footer"></footer>
 <script src="assets/site.js?v=20"></script>
 <script src="assets/rows.js?v=2"></script>
-<script src="assets/lead.js?v=2"></script>
-<script src="assets/bot.js?v=2"></script>
+<script src="assets/lead.js?v=3"></script>
+<script src="assets/bot.js?v=3"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'lokacii'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'lokacii'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'lokacii'})});
