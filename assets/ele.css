@@ -1529,3 +1529,10 @@ html body .site-footer.ft2-on{background:var(--d0);padding:clamp(48px,6vw,84px) 
 /* reduced motion: logo strip shows once (the copy carries an inline display:contents) and stays compact */
 @media(prefers-reduced-motion:reduce){.track>[aria-hidden]{display:none!important}.track{justify-content:center}}
 @media(prefers-reduced-motion:reduce) and (max-width:760px){.track{display:grid;grid-template-columns:1fr 1fr}.track .mark{padding:12px 16px;border-left:0;white-space:normal}.track .mark.logo{grid-column:span 1}}
+/* hero sub-line: two deliberate lines on desktop, balanced natural wrap on phones */
+.hero .sub{text-wrap:balance}
+@media(max-width:760px){.br-d{display:none}}
+/* hero fits the first screen on short laptops and small phones (rating line stays above the fold) */
+@media(min-width:901px) and (max-height:940px){.hero.v-d2::before{top:calc(env(safe-area-inset-top,0px) + 128px);bottom:96px}.hero.v-d2 .hero-in{padding-top:clamp(148px,19vh,180px)}}
+@media(min-width:761px) and (max-height:940px){.hero.v-d2 .hero-in{padding-bottom:26px}.hero h1.h-two{font-size:min(4.6vw,5.6vh)}.hero .badge{margin-bottom:20px}.hero p.sub{margin-top:18px}.hero .acts{margin-top:24px}}
+@media(max-width:760px) and (max-height:760px){.hero.v-d2 .hero-in{padding-top:128px;padding-bottom:24px}.hero h1.h-two{font-size:28px}.hero p.sub{margin-top:16px;font-size:16px}.hero .badge{margin-bottom:18px}}
