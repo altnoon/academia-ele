@@ -186,3 +186,17 @@ html body .cx-cal{background:var(--d0)}
 .cx-strip-l i{font-size:15px}.cx-strip-l b{font-size:14px}.cx-strip-l span{display:none}
 }
 @media(max-width:760px){html{scroll-padding-top:64px}}
+
+/* two Cambridge-relevant tests instead of all six */
+.tgrid.tgrid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tests .lede a{color:var(--gold-soft);text-underline-offset:3px;white-space:nowrap}
+@media(max-width:760px){.tgrid.tgrid-2{display:grid;grid-template-columns:1fr;margin:0;padding:0;overflow:visible}}
+
+/* levels table folded under the exam finder */
+.lvl-more{margin-top:40px;border-top:1px solid rgba(214,180,117,.25)}
+.lvl-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;font:300 19px var(--sans);color:#efe9dd}
+.lvl-more>summary::-webkit-details-marker{display:none}
+.lvl-more>summary::after{content:"+";font-size:24px;color:var(--gold-soft);transition:transform .3s}
+.lvl-more[open]>summary::after{transform:rotate(45deg)}
+.lvl-more>summary:focus-visible{outline:2px solid var(--gold-soft);outline-offset:4px}
+.lvl-more .lvl tbody th{color:#fff}
