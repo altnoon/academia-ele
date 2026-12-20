@@ -202,3 +202,5 @@ function checklist(){
 
 finder();tabs();calendar();checklist();
 })();
+/* mock exam button: carries the request into the consultation form on /lokacii */
+(function(){var a=document.querySelector('[data-mock]');if(!a)return;a.addEventListener('click',function(){try{sessionStorage.setItem('ele-prefill',JSON.stringify({prog:'Безплатен пробен изпит Cambridge'}))}catch(e){}if(window.gtag)gtag('event','mock_exam_click')})})();
