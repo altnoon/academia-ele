@@ -87,7 +87,6 @@ const f=document.getElementById('site-footer');
 if(f){
   f.className='site-footer ft2-on';
   const st=a=>a.split(', ').slice(0,-1).join(', ');
-  const Q=[['Преподавателите са истински професионалисти, всеотдайни и мотивиращи.','Десислава Танева'],['Обучението е организирано по интересен и достъпен начин. Дъщеря ми посещава занятията с желание.','Виолета Стойнова'],['Темите в лятната практика са интересни и разнообразни.','Станислава Николова']];
   const place=(name,addr,map,href)=>`<div class="ft2-col"><h4>${name}</h4><p class="ft2-addr">${st(addr)}</p><p class="ft2-more"><a href="${map}" target="_blank" rel="noopener">Карта</a><a href="${href}">За академията</a></p></div>`;
   f.innerHTML=`<div class="wrap ft2">
   <div class="ft2-top">
@@ -102,16 +101,11 @@ if(f){
     ${place('София',C.sofia,C.maps.sofia,'sofia')}
     ${place('Елин Пелин',C.elin,C.maps.ep,'elin-pelin')}
     <div class="ft2-col ft2-q"><h4>Родителите казват</h4>
-      <p class="ft2-rate"><b>5,0</b><span><i aria-hidden="true">★★★★★</i>140 отзива в Google</span></p>
-      <figure><blockquote id="fq-text"></blockquote><figcaption><span id="fq-who"></span><span class="qdots" id="fq-dots"></span></figcaption></figure></div>
+      <a class="ft2-rate" href="/#otzivi"><b>5,0</b><span><i aria-hidden="true">★★★★★</i>140 отзива в Google</span></a>
+      <p class="ft2-more"><a href="/#otzivi">Прочетете отзивите</a></p></div>
   </div>
   <ul class="ft2-nav">${[...NAV,{href:'ispanski',label:'Испански за деца'},{href:'sofia',label:'Академията в София'},{href:'elin-pelin',label:'Академията в Елин Пелин'}].map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul>
   <div class="ft2-base"><span>© ${new Date().getFullYear()} Academia ELE. Всички права запазени.</span><span class="ft-by">Built with 🫀 by <a href="https://alternoon.com" target="_blank" rel="noopener">alternoon</a></span></div></div>`;
-  const qt=f.querySelector('#fq-text'),qw=f.querySelector('#fq-who'),qd=f.querySelector('#fq-dots');let qi=0,qT=0;
-  qd.innerHTML=Q.map((_,i)=>`<button type="button" aria-label="Отзив ${i+1}"></button>`).join('');
-  const showQ=i=>{qi=i;qt.style.opacity=0;setTimeout(()=>{qt.textContent='„'+Q[i][0]+'“';qw.textContent=Q[i][1]+', родител';qt.style.opacity=1},reduce?0:250);[...qd.children].forEach((b,k)=>b.setAttribute('aria-current',k===i))};
-  [...qd.children].forEach((b,i)=>b.addEventListener('click',()=>{showQ(i);clearInterval(qT)}));
-  showQ(0);if(!reduce)qT=setInterval(()=>showQ((qi+1)%Q.length),7000);
 }
 
 /* quick contact bar on phones + back to top */
