@@ -12,7 +12,7 @@ const NAV=[
 const C={
   admin:'0897 09 05 75',director:'0879 59 69 69',email:'academia_ele@abv.bg',
   sofia:'ул. „Слатинска“, бл. 44, София',elin:'ул. „Никола Вапцаров“ 1, Елин Пелин',
-  maps:{sofia:'https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9',ep:'https://maps.app.goo.gl/LG52ah4YMriBTDnVA'},
+  maps:{sofia:'https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9',ep:'https://maps.app.goo.gl/NDPXzd4TEVAMCUGk8'},
   fb:'https://www.facebook.com/Academia.Ele.Bulgaria',ig:'https://www.instagram.com/academia_ele_bulgaria'
 };
 const tel=n=>'tel:+359'+n.replace(/\s/g,'').slice(1);
@@ -82,22 +82,36 @@ if(h){
   /* every menu item is its own page: the current page is marked from data-page, no scroll highlighting */
 }
 
-/* footer */
+/* footer: one closing section on every page (brand, contacts, both academies, parent quotes, links) */
 const f=document.getElementById('site-footer');
 if(f){
-  f.className='site-footer';
+  f.className='site-footer ft2-on';
   const st=a=>a.split(', ').slice(0,-1).join(', ');
-  f.innerHTML=`<div class="wrap">
-  <div class="ft">
-  <div>${brand}<div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
-  <div><ul class="ft-nav">${[...NAV,{href:'ispanski',label:'Испански за деца'},{href:'elin-pelin',label:'Академията в Елин Пелин'}].map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-  <div><h4><a href="lokacii">Локации</a></h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li></ul></div>
-  <div><h4>Свържете се с нас</h4><ul class="ft-dl">
-   <li><small>Администрация</small><a href="${tel(C.admin)}">${C.admin}</a></li>
-   <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>
-   <li><small>Имейл</small><a href="mailto:${C.email}">${C.email}</a></li></ul></div>
+  const Q=[['Преподавателите са истински професионалисти, всеотдайни и мотивиращи.','Десислава Танева'],['Обучението е организирано по интересен и достъпен начин. Дъщеря ми посещава занятията с желание.','Виолета Стойнова'],['Темите в лятната практика са интересни и разнообразни.','Станислава Николова']];
+  const place=(name,addr,map,href)=>`<div class="ft2-col"><h4>${name}</h4><p class="ft2-addr">${st(addr)}</p><p class="ft2-more"><a href="${map}" target="_blank" rel="noopener">Карта</a><a href="${href}">За академията</a></p></div>`;
+  f.innerHTML=`<div class="wrap ft2">
+  <div class="ft2-top">
+    <div class="ft2-brand">${brand}<p>Английски и испански за деца от 4 години и сертификати на Cambridge. В София и Елин Пелин.</p></div>
+    <div class="ft2-soc"><span>Последвайте ни</span><a href="${C.fb}" target="_blank" rel="noopener" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" target="_blank" rel="noopener" aria-label="Instagram">${IC.ig}</a></div>
   </div>
-  <div class="ft-base"><span>© ${new Date().getFullYear()} Academia ELE. Всички права запазени.</span><span>Подготовка за международните изпити на Cambridge</span><span class="ft-by">Built with 🫀 by <a href="https://alternoon.com" target="_blank" rel="noopener">alternoon</a></span></div></div>`;
+  <div class="ft2-grid">
+    <div class="ft2-col"><h4>Обадете се</h4><ul class="ft2-tel">
+      <li><a href="${tel(C.admin)}">${C.admin}</a><small>администрация</small></li>
+      <li><a href="${tel(C.director)}">${C.director}</a><small>директор</small></li>
+      <li><a class="ft2-mail" href="mailto:${C.email}">${C.email}</a></li></ul></div>
+    ${place('София',C.sofia,C.maps.sofia,'sofia')}
+    ${place('Елин Пелин',C.elin,C.maps.ep,'elin-pelin')}
+    <div class="ft2-col ft2-q"><h4>Родителите казват</h4>
+      <p class="ft2-rate"><b>5,0</b><span><i aria-hidden="true">★★★★★</i>140 отзива в Google</span></p>
+      <figure><blockquote id="fq-text"></blockquote><figcaption><span id="fq-who"></span><span class="qdots" id="fq-dots"></span></figcaption></figure></div>
+  </div>
+  <ul class="ft2-nav">${[...NAV,{href:'ispanski',label:'Испански за деца'},{href:'sofia',label:'Академията в София'},{href:'elin-pelin',label:'Академията в Елин Пелин'}].map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul>
+  <div class="ft2-base"><span>© ${new Date().getFullYear()} Academia ELE. Всички права запазени.</span><span class="ft-by">Built with 🫀 by <a href="https://alternoon.com" target="_blank" rel="noopener">alternoon</a></span></div></div>`;
+  const qt=f.querySelector('#fq-text'),qw=f.querySelector('#fq-who'),qd=f.querySelector('#fq-dots');let qi=0,qT=0;
+  qd.innerHTML=Q.map((_,i)=>`<button type="button" aria-label="Отзив ${i+1}"></button>`).join('');
+  const showQ=i=>{qi=i;qt.style.opacity=0;setTimeout(()=>{qt.textContent='„'+Q[i][0]+'“';qw.textContent=Q[i][1]+', родител';qt.style.opacity=1},reduce?0:250);[...qd.children].forEach((b,k)=>b.setAttribute('aria-current',k===i))};
+  [...qd.children].forEach((b,i)=>b.addEventListener('click',()=>{showQ(i);clearInterval(qT)}));
+  showQ(0);if(!reduce)qT=setInterval(()=>showQ((qi+1)%Q.length),7000);
 }
 
 /* quick contact bar on phones + back to top */

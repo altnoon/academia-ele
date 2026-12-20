@@ -18,7 +18,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=8">
+<link rel="stylesheet" href="assets/ele.css?v=19">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -136,7 +136,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 
 <section class="band faq" aria-labelledby="h-faq">
   <div class="wrap">
-    <div><p class="kicker">Въпроси</p><h2 id="h-faq">Често задавани <em>въпроси</em></h2><p class="lede" style="margin-top:20px">Не намирате отговор? Обадете се на <a href="tel:+359897090575" style="white-space:nowrap">0897 09 05 75</a>.</p></div>
+    <div><p class="kicker">Въпроси</p><h2 id="h-faq">Често задавани <em>въпроси</em></h2><div class="faq-help"><p>Не намирате отговора?</p><div class="faq-acts"><a class="btn btn-gold" href="lokacii#kontakti">Безплатна консултация</a><a class="btn btn-line" href="tel:+359897090575"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a11 11 0 005 5L14 12l5 2v3a2 2 0 01-2 2A15 15 0 013 5a2 2 0 012-2z"/></svg>0897 09 05 75</a></div></div></div>
     <div>
       <details open><summary>Кога започва учебната година?</summary><p>Годишната програма започва на 15 септември и продължава до края на юни. Лятната практика за мислещи деца се провежда през юли.</p></details>
       <details><summary>Мога ли да запиша детето си по време на годината?</summary><p>Да. В Академия ЕЛЕ приемаме нови ученици през цялата учебна година.</p></details>
@@ -156,10 +156,10 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 </section>
 </main>
 <!-- plain links for crawlers without JavaScript; site.js replaces this footer -->
-<footer id="site-footer"><div class="wrap"><nav aria-label="Страници на сайта"><a href="/">Начало</a> · <a href="programi">Програми</a> · <a href="cambridge">Изпити на Cambridge</a> · <a href="lokacii">Локации и контакти</a> · <a href="ispanski">Испански за деца</a> · <a href="elin-pelin">Академията в Елин Пелин</a></nav><p>Академия ЕЛЕ · ул. „Слатинска“, бл. 44, София · ул. „Никола Вапцаров“ 1, Елин Пелин · <a href="tel:+359897090575">0897 09 05 75</a> · <a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></p></div></footer>
-<script src="assets/site.js?v=21"></script>
+<footer id="site-footer"><div class="wrap"><nav aria-label="Страници на сайта"><a href="/">Начало</a> · <a href="programi">Програми</a> · <a href="cambridge">Изпити на Cambridge</a> · <a href="lokacii">Локации и контакти</a> · <a href="ispanski">Испански за деца</a> · <a href="sofia">Академията в София</a> · <a href="elin-pelin">Академията в Елин Пелин</a></nav><p>Академия ЕЛЕ · ул. „Слатинска“, бл. 44, София · ул. „Никола Вапцаров“ 1, Елин Пелин · <a href="tel:+359897090575">0897 09 05 75</a> · <a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></p></div></footer>
+<script src="assets/site.js?v=25"></script>
 <script src="assets/rows.js?v=2"></script>
-<script src="assets/bot.js?v=4"></script>
+<script src="assets/bot.js?v=5"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'programi'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'programi'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'programi'})});
