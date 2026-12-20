@@ -1474,3 +1474,55 @@ html body .insta{background:var(--d0)!important}
 @media(min-width:861px) and (max-width:1060px){.cta .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px}}
 @media(max-width:860px){.cta form#lead{width:100%;max-width:560px}}
 @media(max-width:520px){.faq-acts{flex-direction:column}.faq-acts .btn{justify-content:center;width:100%}}
+
+/* 2026-12-20 unified footer (site.js .ft2): replaces the contact row + old footer */
+html body .site-footer.ft2-on{background:var(--d0);padding:clamp(48px,6vw,84px) var(--gutR) 28px var(--gutL);border-top:1px solid rgba(214,180,117,.22)}
+.ft2{color:#c9c2b4}
+.ft2 h4{margin:0 0 16px;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+.ft2 a{text-decoration:none}
+.ft2-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;padding-bottom:clamp(28px,3.4vw,44px);border-bottom:1px solid rgba(214,180,117,.18)}
+.ft2-brand .brand{margin:0}
+.ft2-brand p{margin:16px 0 0;max-width:44ch;font-size:15px;line-height:1.6;color:#a9a294}
+.ft2-soc{display:flex;align-items:center;gap:10px}
+.ft2-soc span{margin-right:8px;font-size:13px;letter-spacing:.06em;color:#a9a294}
+.ft2-soc a{width:42px;height:42px;border:1px solid rgba(214,180,117,.35);border-radius:50%;display:grid;place-items:center;color:var(--gold-soft);transition:background .25s,color .25s}
+.ft2-soc a:hover{background:var(--gold-soft);color:#10284a}
+.ft2-grid{display:grid;grid-template-columns:1.05fr .9fr .9fr 1.35fr;gap:clamp(28px,3.6vw,56px);padding:clamp(32px,4vw,52px) 0}
+.ft2-tel{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ft2-tel li{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.ft2-tel a{font:300 21px/1.2 var(--sans);color:#efe9dd;letter-spacing:.01em}
+.ft2-tel a:hover{color:var(--gold-soft)}
+.ft2-tel small{font-size:12.5px;color:#8f939c}
+.ft2-tel a.ft2-mail{font-size:15px;font-weight:400;border-bottom:1px solid rgba(214,180,117,.35)}
+.ft2-addr{margin:0 0 12px;font-size:16px;line-height:1.5;color:#efe9dd}
+.ft2-more{margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px}
+.ft2-more a{color:var(--gold-soft)}
+.ft2-more a::after{content:" →"}
+.ft2-more a:first-child::after{content:" ↗"}
+.ft2-more a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft2-rate{margin:0 0 14px;display:flex;align-items:center;gap:12px}
+.ft2-rate b{font:300 34px/1 var(--sans);color:#fff}
+.ft2-rate span{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#a9a294}
+.ft2-rate i{font-style:normal;letter-spacing:.18em;color:var(--gold-soft)}
+.ft2-q figure{margin:0;padding-left:16px;border-left:1px solid rgba(214,180,117,.4)}
+.ft2-q blockquote{margin:0;font:italic 400 19px/1.45 var(--serif);color:#f2ede3;min-height:2.9em;transition:opacity .4s}
+.ft2-q figcaption{margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:#a9a294}
+.ft2-q .qdots button{width:22px;height:22px}
+.ft2-nav{list-style:none;margin:0;padding:22px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px clamp(20px,3vw,44px);border-top:1px solid rgba(214,180,117,.18);border-bottom:1px solid rgba(214,180,117,.18)}
+.ft2-nav a{font-size:14.5px;letter-spacing:.03em;color:#a9a294;transition:color .25s}
+.ft2-nav a:hover{color:var(--gold-soft)}
+.ft2-base{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 28px;padding-top:20px;font-size:12.5px;letter-spacing:.04em;color:#8f939c}
+.ft2-base a{color:inherit;border-bottom:1px solid rgba(214,180,117,.35)}
+@media(max-width:1060px){.ft2-grid{grid-template-columns:1fr 1fr}.ft2-q{grid-column:auto}}
+@media(max-width:760px){
+  html body .site-footer.ft2-on{padding:40px var(--gutR) calc(90px + env(safe-area-inset-bottom,0px)) var(--gutL)}
+  .ft2-top{align-items:flex-start;flex-direction:column;gap:18px;padding-bottom:24px}
+  .ft2-brand p{font-size:14px}
+  .ft2-grid{grid-template-columns:1fr 1fr;gap:28px 20px;padding:28px 0}
+  .ft2-grid>.ft2-col:first-child,.ft2-q{grid-column:1/-1}
+  .ft2-tel a{font-size:19px}
+  .ft2-addr{font-size:15px}
+  .ft2-q blockquote{font-size:17px}
+  .ft2-nav{display:none}
+  .ft2-base{flex-direction:column;align-items:center;gap:4px;border-top:1px solid rgba(214,180,117,.18)}
+}
