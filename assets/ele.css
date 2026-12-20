@@ -1456,3 +1456,18 @@ html body .insta{background:var(--d0)!important}
 .ft.ft-slim>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .ft.ft-slim .soc{margin-top:0}
 @media(max-width:760px){.ft.ft-slim>div:first-child{border-bottom:0;padding-bottom:0;margin-bottom:0}}
+
+/* FAQ, 2026-12-20: helper line under the heading (sticky on desktop), tighter rows */
+.faq .wrap{align-items:start}
+.faq .wrap>div:first-child{position:sticky;top:120px}
+.faq-aside{margin:22px 0 0;max-width:30ch;font-size:15px;line-height:1.6;color:#c9c2b4}
+.faq-aside a{color:#efe9dd;text-decoration:none;border-bottom:1px solid rgba(214,180,117,.45);white-space:nowrap}
+.faq-aside a:hover{border-bottom-color:var(--gold-soft)}
+.faq summary{padding:18px 0;font-size:17px;line-height:1.4;align-items:center}
+.faq summary::after{font-size:24px;flex:none}
+.faq details p{padding:0 40px 20px 0;font-size:15px;line-height:1.6;max-width:60ch}
+@media(max-width:1060px){.faq .wrap>div:first-child{position:static}.faq-aside{max-width:none}}
+@media(max-width:760px){.faq summary{padding:15px 0;font-size:16px}.faq details p{padding-right:0}.faq-aside{margin-top:12px;font-size:14px}}
+/* consultation band: two columns from 861px, form capped below that */
+@media(min-width:861px) and (max-width:1060px){.cta .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px}}
+@media(max-width:860px){.cta form#lead{width:100%;max-width:560px}}
