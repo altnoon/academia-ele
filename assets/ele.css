@@ -1385,3 +1385,6 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .camb-proof span{max-width:24ch}
 .camb-proof b small{font:400 .42em var(--sans);letter-spacing:.04em;margin:0 .3em;vertical-align:.35em;color:inherit}
 @media(max-width:760px){.camb .camb-proof li{display:block}.camb-proof span{max-width:none}}
+.hero h1.h-two{font-size:clamp(34px,4.6vw,66px);line-height:1.08;max-width:18ch;margin-left:auto;margin-right:auto}
+.hero h1.h-two em{display:block;margin-top:.12em}
+@media(max-width:760px){.hero h1.h-two{font-size:31px}}
