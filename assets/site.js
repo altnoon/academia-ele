@@ -87,15 +87,17 @@ const f=document.getElementById('site-footer');
 if(f){
   f.className='site-footer';
   const st=a=>a.split(', ').slice(0,-1).join(', ');
+  /* pages with the contact row (.cta-foot) already show phones and addresses: keep the footer slim there */
+  const slim=!!document.querySelector('.cta-foot');
   f.innerHTML=`<div class="wrap">
-  <div class="ft">
+  <div class="ft${slim?' ft-slim':''}">
   <div>${brand}<div class="soc">${`<a href="${C.fb}" aria-label="Facebook">${IC.fb}</a><a href="${C.ig}" aria-label="Instagram">${IC.ig}</a>`}</div></div>
   <div><ul class="ft-nav">${[...NAV,{href:'ispanski',label:'Испански за деца'},{href:'sofia',label:'Академията в София'},{href:'elin-pelin',label:'Академията в Елин Пелин'}].map(n=>`<li><a href="${n.href}">${n.label}</a></li>`).join('')}</ul></div>
-  <div><h4><a href="lokacii">Локации</a></h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li></ul></div>
+${slim?'':`  <div><h4><a href="lokacii">Локации</a></h4><ul class="ft-dl"><li><small>София</small><a href="${C.maps.sofia}" target="_blank" rel="noopener">${st(C.sofia)}</a></li><li><small>Елин Пелин</small><a href="${C.maps.ep}" target="_blank" rel="noopener">${st(C.elin)}</a></li></ul></div>
   <div><h4>Свържете се с нас</h4><ul class="ft-dl">
    <li><small>Администрация</small><a href="${tel(C.admin)}">${C.admin}</a></li>
    <li><small>Директор</small><a href="${tel(C.director)}">${C.director}</a></li>
-   <li><small>Имейл</small><a href="mailto:${C.email}">${C.email}</a></li></ul></div>
+   <li><small>Имейл</small><a href="mailto:${C.email}">${C.email}</a></li></ul></div>`}
   </div>
   <div class="ft-base"><span>© ${new Date().getFullYear()} Academia ELE. Всички права запазени.</span><span>Подготовка за международните изпити на Cambridge</span><span class="ft-by">Built with 🫀 by <a href="https://alternoon.com" target="_blank" rel="noopener">alternoon</a></span></div></div>`;
 }
