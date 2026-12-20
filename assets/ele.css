@@ -1573,11 +1573,13 @@ a.ft2-rate{text-decoration:none}
 .f2-slider figcaption{right:auto;min-width:min(330px,calc(100% - 56px))}
 .f2-nav{display:flex;align-items:center;gap:4px;margin-top:14px}
 .f2-nav[hidden]{display:none}
-.f2-nav button{border:0;background:none;color:#f2ede3;cursor:pointer;font:400 24px/1 var(--serif);width:34px;height:34px;display:grid;place-items:center;padding:0}
-.f2-nav .f2-prev,.f2-nav .f2-next{border:1px solid rgba(214,180,117,.4)}
 .f2-nav .f2-next{margin-left:8px}
 .f2-nav .f2-prev+.f2-dots{margin-left:8px}
-.f2-nav button:hover,.f2-nav button:focus-visible{color:var(--gold-soft);border-color:var(--gold-soft)}
+.f2-nav button{border:0;background:none;color:#f2ede3;cursor:pointer;padding:0;display:grid;place-items:center}
+.f2-nav .f2-prev,.f2-nav .f2-next{width:40px;height:40px;border-radius:50%;border:1px solid rgba(214,180,117,.75);color:var(--gold-soft);transition:background .25s,border-color .25s,color .25s}
+.f2-nav .f2-prev svg,.f2-nav .f2-next svg{display:block}
+.f2-nav .f2-prev:hover,.f2-nav .f2-next:hover,.f2-nav .f2-prev:focus-visible,.f2-nav .f2-next:focus-visible{background:var(--gold-soft);border-color:var(--gold-soft);color:#10284a}
+.f2-dots button{height:34px}
 .f2-dots{display:flex;gap:0}
 .f2-dots button{width:22px;font-size:0}
 .f2-dots button::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(242,237,227,.4);transition:background .3s,transform .3s}
