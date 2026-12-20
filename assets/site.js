@@ -12,7 +12,7 @@ const NAV=[
 const C={
   admin:'0897 09 05 75',director:'0879 59 69 69',email:'academia_ele@abv.bg',
   sofia:'ул. „Слатинска“, бл. 44, София',elin:'ул. „Никола Вапцаров“ 1, Елин Пелин',
-  maps:{sofia:'https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9',ep:'https://maps.app.goo.gl/LG52ah4YMriBTDnVA'},
+  maps:{sofia:'https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9',ep:'https://maps.app.goo.gl/NDPXzd4TEVAMCUGk8'},
   fb:'https://www.facebook.com/Academia.Ele.Bulgaria',ig:'https://www.instagram.com/academia_ele_bulgaria'
 };
 const tel=n=>'tel:+359'+n.replace(/\s/g,'').slice(1);
