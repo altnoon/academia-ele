@@ -1586,3 +1586,18 @@ a.ft2-rate{text-decoration:none}
 @media(max-width:1060px){.f2-slides{min-height:0;max-height:none;aspect-ratio:4/3}.f2-slider .f2-slides img.on{position:absolute}}
 @media(max-width:760px){.f2-nav{margin-top:10px}.f2-dots button{width:18px}.f2-slider figcaption{min-width:0}}
 @media(prefers-reduced-motion:reduce){.f2-slider .f2-slides img{transition:none}}
+/* map: Google map is a static locator, centred on the academy, with our own marker on top; a click opens Google Maps */
+.map-w{position:relative}
+.map-w iframe{pointer-events:none}
+.map-pin{position:absolute;inset:0;display:block;text-decoration:none}
+.map-pin .mp-dot{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-66px 0 0 -28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#10284a;border:2px solid #d6b475;box-shadow:0 8px 22px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
+.map-pin .mp-dot img{width:40px;height:40px;border-radius:50%;transform:rotate(45deg)}
+.map-pin b{position:absolute;left:50%;top:50%;transform:translate(-50%,10px);white-space:nowrap;padding:5px 12px;background:#10284a;border:1px solid rgba(214,180,117,.6);color:#efe9dd;font:500 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.map-pin:hover .mp-dot,.map-pin:focus-visible .mp-dot{background:#1b3762}
+.map-pin:focus-visible{outline:2px solid #d6b475;outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){.map-pin .mp-dot{animation:mpdrop .6s cubic-bezier(.2,.7,.2,1) both}@keyframes mpdrop{from{opacity:0;margin-top:-90px}to{opacity:1}}}
+/* Cambridge proof numbers: always two columns, number above its line (Des 2026-12-20) */
+.camb-proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px clamp(20px,3vw,40px);max-width:620px}
+.camb .camb-proof li,.camb-proof li{display:block}
+.camb-proof b{display:block;margin-bottom:8px}
+.camb-proof span{display:block;max-width:30ch}

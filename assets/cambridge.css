@@ -225,3 +225,14 @@ html body .cx-mock{background:linear-gradient(135deg,#1b3762,#10284a);color:#efe
 .cx-mock .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px}
 .cx-mock .btn-line{color:#efe9dd}
 @media(max-width:900px){.cx-mock-in{grid-template-columns:1fr;align-items:start}}
+
+/* results strip: the page's headline proof, big gold numbers (Des 2026-12-20: "much more visibility") */
+.facts.cx-proof{gap:0;background:none;border:0;margin-top:48px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts.cx-proof div{position:relative;background:linear-gradient(180deg,rgba(214,180,117,.13),rgba(214,180,117,.03));border-top:3px solid #d6b475;padding:clamp(26px,3vw,40px) clamp(20px,2.4vw,34px) clamp(24px,2.6vw,34px);margin-right:14px}
+.facts.cx-proof div:last-child{margin-right:0}
+.facts.cx-proof b{font:400 clamp(56px,6.4vw,104px)/.95 var(--serif);font-variant-numeric:lining-nums;color:#e2c48a;letter-spacing:-.01em;white-space:nowrap}
+.facts.cx-proof b small{font:400 .3em var(--sans);letter-spacing:.06em;margin:0 .25em;vertical-align:.9em;color:#d6b475}
+.facts.cx-proof div:nth-child(n+3) b{font-size:clamp(40px,4.2vw,68px);line-height:1.1;padding-top:clamp(10px,1.4vw,22px)}
+.facts.cx-proof span{margin-top:16px;font-size:clamp(15px,1.2vw,17px);line-height:1.45;color:#efe9dd}
+@media(max-width:900px){.facts.cx-proof{grid-template-columns:1fr 1fr;row-gap:14px}.facts.cx-proof div:nth-child(2n){margin-right:0}}
+@media(max-width:420px){.facts.cx-proof div{padding:22px 16px;margin-right:10px}.facts.cx-proof b{font-size:52px}.facts.cx-proof div:nth-child(n+3) b{font-size:38px}.facts.cx-proof span{font-size:14px}}
