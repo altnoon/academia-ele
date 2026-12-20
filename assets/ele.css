@@ -1388,3 +1388,28 @@ html body .site-footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px
 .hero h1.h-two{font-size:clamp(34px,4.6vw,66px);line-height:1.08;max-width:18ch;margin-left:auto;margin-right:auto}
 .hero h1.h-two em{display:block;margin-top:.12em}
 @media(max-width:760px){.hero h1.h-two{font-size:31px}}
+/* 2026-12-20 consultation band: balanced columns + contact row */
+.cta .wrap{align-items:center}
+.cta form#lead{align-self:start}
+.cta-foot{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:clamp(28px,4vw,64px);margin-top:clamp(12px,2vw,24px);padding-top:clamp(28px,3.4vw,44px);border-top:1px solid rgba(214,180,117,.3)}
+.cf-h{margin:0 0 16px;font:500 11.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft)}
+.cf-line{margin:0 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:15px;color:#d6d1c6}
+.cf-line a{color:#efe9dd;text-decoration:none;border-bottom:1px solid rgba(214,180,117,.4)}
+.cf-line a:hover{border-bottom-color:var(--gold-soft)}
+.cf-big{font:300 22px/1.2 var(--sans);letter-spacing:.01em}
+.cf-line span{font-size:13px;color:#a9a294}
+.cf-line b{flex:0 0 100%;font-weight:400;font-size:13px;letter-spacing:.06em;color:#a9a294}
+.cf-line a.cf-more{border:0;color:var(--gold-soft);font-size:13.5px}
+.cf-soc{margin:14px 0 0;font-size:14px}.cf-soc a{color:var(--gold-soft);text-decoration:none}
+.cf-trust .rating{margin-bottom:14px}
+.cf-trust .qcard{padding:18px 20px}
+.cf-trust .qcard blockquote{font-size:18px;color:#f2ede3}
+form#lead .opt{font-size:12px;color:#8a8f99;margin-left:6px;letter-spacing:0;text-transform:none}
+@media(max-width:1060px){.cta-foot{grid-template-columns:1fr 1fr}.cf-trust{grid-column:1/-1}}
+@media(max-width:760px){.cta-foot{grid-template-columns:1fr;gap:26px}.cta .cta-foot .qcard{display:block}.cf-big{font-size:20px}}
+/* location cards: equal panels (Des, 2026-12-20) */
+@media(min-width:761px){
+.places .grid{align-items:stretch}
+.places .place{display:flex;flex-direction:column;justify-content:flex-end}
+.places .place>div{min-height:260px;box-sizing:border-box}
+}

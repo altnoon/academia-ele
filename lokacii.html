@@ -18,7 +18,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=10">
+<link rel="stylesheet" href="assets/ele.css?v=11">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -66,7 +66,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <div class="grid">
       <article class="place">
         <img src="assets/entrance.webp" width="1268" height="891" decoding="async" alt="Входът на Академия ЕЛЕ в София с табела academia ele" loading="lazy">
-        <div><small>Академия ЕЛЕ · София</small><h3>ул. „Слатинска“</h3><p>Изцяло обновена база, която следва най-новите тенденции в обучението на деца и възрастни. Създадена с грижа за бъдещите поколения.</p><address>ул. „Слатинска“, бл. 44, София</address><a class="maplink arrow" target="_blank" rel="noopener" href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9">Виж на картата </a> <a class="maplink arrow" href="sofia" style="margin-left:18px">За академията в София </a></div>
+        <div><small>Академия ЕЛЕ · София</small><h3>ул. „Слатинска“</h3><p>Новата ни академия в ж.к. Слатина, открита през 2026 г. Библиотека, Монтесори зала и стаи с характер.</p><address>ул. „Слатинска“, бл. 44, София</address><a class="maplink arrow" target="_blank" rel="noopener" href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9">Виж на картата </a> <a class="maplink arrow" href="sofia" style="margin-left:18px">За академията в София </a></div>
       </article>
       <article class="place">
         <img src="assets/kids.webp" width="730" height="570" decoding="async" alt="Детска класна стая в Елин Пелин с рисуван стенопис" loading="lazy">
@@ -139,27 +139,17 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
         <li><b>Лично събеседване</b><span>Виждаме нивото и интересите на детето.</span></li>
         <li><b>Група и първо занятие</b><span>Детето започва в най-подходящата група.</span></li>
       </ol>
-      <dl>
-        <dt>Администрация</dt><dd><a href="tel:+359897090575">0897 09 05 75</a></dd>
-        <dt>Директор</dt><dd><a href="tel:+359879596969">0879 59 69 69</a></dd>
-        <dt>Имейл</dt><dd><a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></dd>
-        <dt>София</dt><dd><a href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9" target="_blank" rel="noopener">ул. „Слатинска“, бл. 44</a></dd>
-        <dt>Елин Пелин</dt><dd><a href="https://maps.app.goo.gl/NDPXzd4TEVAMCUGk8" target="_blank" rel="noopener">ул. „Никола Вапцаров“ 1</a> · <a href="elin-pelin">за локацията</a></dd>
-        <dt>Социални мрежи</dt><dd><a href="https://www.facebook.com/Academia.Ele.Bulgaria" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/academia_ele_bulgaria" target="_blank" rel="noopener">Instagram</a></dd>
-      </dl>
-      <div class="trust">
-        <div class="rating"><b>5,0</b><div><i aria-hidden="true">★★★★★</i><br>в Google от 140 отзива на родители</div></div>
       </div>
     </div>
     <form id="lead" action="/api/contact" method="post" novalidate>
       <div id="f-body">
       <h3>Заявка за консултация</h3>
-      <p class="f-sub">Само име и телефон. Ще ви се обадим в рамките на един работен ден.</p>
+      <p class="f-sub">Оставете име и телефон и ще ви се обадим до един работен ден.</p>
       <div class="two">
         <div class="fld"><label for="f-name">Вашето име <span aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div class="fld"><label for="f-phone">Телефон <span aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08X XXX XXXX" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
       </div>
-      <div class="fld"><label for="f-age">Възраст на детето</label><select id="f-age" name="age"><option value="">Изберете</option><option>до 6 години</option><option>7–10 години</option><option>11–14 години</option><option>15+ / възрастен</option></select></div>
+      <div class="fld"><label for="f-age">Възраст на детето <small class="opt">по желание</small></label><select id="f-age" name="age"><option value="">Изберете</option><option>до 6 години</option><option>7–10 години</option><option>11–14 години</option><option>15+ / възрастен</option></select></div>
       <input type="hidden" name="place"><input type="hidden" name="lang"><input type="hidden" name="prog"><input type="hidden" name="time">
       <label class="consent" for="f-ok"><input id="f-ok" name="ok" type="checkbox" required aria-describedby="e-ok"><span>Съгласен/на съм Академия ЕЛЕ да се свърже с мен по повод заявката.</span></label><span class="err" id="e-ok"></span>
       <div class="hp" aria-hidden="true"><label for="f-web">Уебсайт</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div><input type="hidden" name="note">
@@ -168,6 +158,24 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
       </div>
       <div id="f-done" class="done" hidden tabindex="-1" aria-live="polite"><svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="24" cy="24" r="22"/><path d="M15 25l6 6 12-13"/></svg><h3>Благодарим, <span id="f-who"></span>!</h3><p id="f-msg">Заявката ви е при нас. Ще ви се обадим в рамките на един работен ден. Ако бързате, звънете на <a href="tel:+359897090575">0897 09 05 75</a>.</p><button type="button" class="btn btn-line" id="f-again">Нова заявка</button></div>
     </form>
+    <div class="cta-foot">
+      <div class="cf-col">
+        <p class="cf-h">Обадете се</p>
+        <p class="cf-line"><a class="cf-big" href="tel:+359897090575">0897 09 05 75</a><span>администрация</span></p>
+        <p class="cf-line"><a class="cf-big" href="tel:+359879596969">0879 59 69 69</a><span>директор</span></p>
+        <p class="cf-line"><a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></p>
+      </div>
+      <div class="cf-col">
+        <p class="cf-h">Елате при нас</p>
+        <p class="cf-line"><b>София</b><a href="https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9" target="_blank" rel="noopener">ул. „Слатинска“, бл. 44</a><a class="cf-more" href="sofia">за академията →</a></p>
+        <p class="cf-line"><b>Елин Пелин</b><a href="https://maps.app.goo.gl/NDPXzd4TEVAMCUGk8" target="_blank" rel="noopener">ул. „Никола Вапцаров“ 1</a><a class="cf-more" href="elin-pelin">за академията →</a></p>
+        <p class="cf-soc"><a href="https://www.facebook.com/Academia.Ele.Bulgaria" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.instagram.com/academia_ele_bulgaria" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div class="cf-col cf-trust">
+        <p class="cf-h">Родителите казват</p>
+        <div class="rating"><b>5,0</b><div><i aria-hidden="true">★★★★★</i><br>в Google от 140 отзива на родители</div></div>
+      </div>
+    </div>
   </div>
 </section>
 </main>
