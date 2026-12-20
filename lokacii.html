@@ -18,7 +18,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
-<link rel="stylesheet" href="assets/ele.css?v=15">
+<link rel="stylesheet" href="assets/ele.css?v=16">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -117,7 +117,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 
 <section class="band faq" aria-labelledby="h-faq">
   <div class="wrap">
-    <div><p class="kicker">Въпроси</p><h2 id="h-faq">Преди да <em>ни посетите</em></h2></div>
+    <div><p class="kicker">Въпроси</p><h2 id="h-faq">Преди да <em>ни посетите</em></h2><p class="faq-aside">Не намирате отговора? Обадете се на <a href="tel:+359897090575">0897 09 05 75</a> или <a href="#kontakti">запазете безплатна консултация</a>.</p></div>
     <div>
       <details open><summary>Къде се намира Академия ЕЛЕ?</summary><p>В София на ул. „Слатинска“, бл. 44 и в Елин Пелин на ул. „Никола Вапцаров“ 1, в центъра на града.</p></details>
       <details><summary>Еднакви ли са програмите в двете локации?</summary><p>Да. В София и Елин Пелин децата учат английски и испански по една и съща програма и с един и същ подход, включително подготовка за изпитите на Cambridge.</p></details>
@@ -131,7 +131,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <section class="band cta" id="kontakti" aria-labelledby="h-cta">
   <div class="wrap">
     <div>
-      <p class="kicker">Телефони, имейл, адреси</p>
+      <p class="kicker">Първата стъпка</p>
       <h2 id="h-cta">Запазете час за <em>безплатна консултация</em></h2>
       <ol class="next" aria-label="Как започваме">
         <li><b>Заявка или обаждане</b><span>Връщаме обаждане до един работен ден.</span></li>
@@ -139,7 +139,6 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
         <li><b>Лично събеседване</b><span>Виждаме нивото и интересите на детето.</span></li>
         <li><b>Група и първо занятие</b><span>Детето започва в най-подходящата група.</span></li>
       </ol>
-      </div>
     </div>
     <form id="lead" action="/api/contact" method="post" novalidate>
       <div id="f-body">
