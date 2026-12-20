@@ -153,7 +153,7 @@ function calendar(){
    (dr>=0?'<p class="cx-nx-s">Записване до '+fd(n[1])+' · <b>'+inDays(dr)+'</b></p>':'<p class="cx-nx-s">Записването за тази сесия е приключило.</p>')+
    '<button type="button" class="btn btn-gold" data-ics="'+n[0]+'|'+n[1]+'">Добави в календара</button>';
   $('cx-list').innerHTML=L.map(function(r){var dr=days(r[1]),cl=r===n?' class="on"':dr<0?' class="closed"':'';
-   return '<li'+cl+'><span class="cx-l-d">'+fd(r[0],false)+'<i>'+D(r[0]).getFullYear()+'</i></span><span class="cx-l-r">'+(dr<0?'Записването е приключило':'Записване до '+fd(r[1],false))+'</span><button type="button" class="cx-ics" data-ics="'+r[0]+'|'+r[1]+'" aria-label="Добави '+fd(r[0])+' в календара">+ календар</button></li>'}).join('');
+   return '<li'+cl+'><span class="cx-l-d">'+fd(r[0],false)+'<i>'+D(r[0]).getFullYear()+'</i></span><span class="cx-l-r">'+(dr<0?'Записването е приключило':'Записване до '+fd(r[1],false))+'</span><button type="button" class="cx-ics" data-ics="'+r[0]+'|'+r[1]+'">+ календар<span class="sr"> за '+fd(r[0])+'</span></button></li>'}).join('');
  }
  function ics(ex,reg){
   var c=CAL[st.e],fmt=st.f==='paper'?'на хартия':'на компютър',stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');

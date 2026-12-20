@@ -1,5 +1,6 @@
 /* Shared header, footer and page behaviour for every Academia ELE page.
-   Each page includes <header id="site-header" data-page="home"></header> and <footer id="site-footer"></footer>.
+   Each page includes <header id="site-header" data-page="home"></header> and <footer id="site-footer">.
+   The footer in the HTML holds plain links for crawlers that don't run JavaScript; this script replaces it.
    Every NAV item is a real page; the home page also carries a short summary of each. */
 {
 const NAV=[
@@ -21,7 +22,7 @@ const IC={
   ig:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>',
   up:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M6 11l6-6 6 6"/></svg>'
 };
-const brand=`<a class="brand" href="index.html" aria-label="Academia ELE, начало"><img src="assets/globe-s.webp" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Английски и испански за деца</small></span></a>`;
+const brand=`<a class="brand" href="index.html"><img src="assets/globe-s.webp" alt="" width="44" height="33"><span><b>academia <span>ele</span></b><small>Английски и испански за деца</small></span><span class="sr">, начало</span></a>`;
 const LOCSW=`<div class="locsw" role="group" aria-label="Изберете локация"><button type="button" data-loc="sofia">София</button><button type="button" data-loc="ep">Елин Пелин</button></div>`;
 /* the consultation form lives in #kontakti on the home and Локации pages; elsewhere go to Локации */
 const BOOK=document.getElementById('kontakti')?'#kontakti':'lokacii#kontakti';

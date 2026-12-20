@@ -16,6 +16,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <meta name="description" content="Академия ЕЛЕ в София (ул. „Слатинска“, бл. 44) и Елин Пелин (ул. „Никола Вапцаров“ 1). Вижте залите, библиотеката и видео разходка из академията.">
 <link rel="preload" href="assets/fonts/jost-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/cormorant-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-italic-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css?v=13">
 <link rel="stylesheet" href="assets/ele.css?v=8">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -35,6 +36,8 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <meta property="og:locale" content="bg_BG">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://academiaele.eu/lokacii">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://academiaele.eu/lokacii#webpage", "url": "https://academiaele.eu/lokacii", "name": "Локации: София и Елин Пелин · Академия ЕЛЕ", "description": "Академия ЕЛЕ в София (ул. „Слатинска“, бл. 44) и Елин Пелин (ул. „Никола Вапцаров“ 1). Вижте залите, библиотеката и видео разходка из академията.", "inLanguage": "bg", "isPartOf": {"@id": "https://academiaele.eu/#website"}, "about": {"@id": "https://academiaele.eu/#org"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://academiaele.eu/assets/r-sofia.webp"}, "dateModified": "2026-12-20"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": ["LocalBusiness", "EducationalOrganization"], "@id": "https://academiaele.eu/lokacii#sofia", "name": "Академия ЕЛЕ · София", "url": "https://academiaele.eu/lokacii", "image": "https://academiaele.eu/assets/r-sofia.webp", "telephone": "+359897090575", "email": "academia_ele@abv.bg", "address": {"@type": "PostalAddress", "streetAddress": "ул. „Слатинска“, бл. 44", "addressLocality": "София", "addressCountry": "BG"}, "hasMap": "https://maps.app.goo.gl/4fV1zZ7hNY5GW98f9", "parentOrganization": {"@id": "https://academiaele.eu/#org"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://academiaele.eu/lokacii#faq", "inLanguage": "bg", "mainEntity": [{"@type": "Question", "name": "Къде се намира Академия ЕЛЕ?", "acceptedAnswer": {"@type": "Answer", "text": "В София на ул. „Слатинска“, бл. 44 и в Елин Пелин на ул. „Никола Вапцаров“ 1, в центъра на града."}}, {"@type": "Question", "name": "Еднакви ли са програмите в двете локации?", "acceptedAnswer": {"@type": "Answer", "text": "Да. В София и Елин Пелин децата учат английски и испански по една и съща програма и с един и същ подход, включително подготовка за изпитите на Cambridge."}}, {"@type": "Question", "name": "Мога ли да дойда да разгледам?", "acceptedAnswer": {"@type": "Answer", "text": "Да. На безплатната консултация ви каним в академията, разказваме за програмите и показваме залите."}}, {"@type": "Question", "name": "Колко струва консултацията?", "acceptedAnswer": {"@type": "Answer", "text": "Личната консултация е безплатна и без ангажимент."}}, {"@type": "Question", "name": "Кога ще ми се обадите?", "acceptedAnswer": {"@type": "Answer", "text": "В рамките на един работен ден след заявката. Ако бързате, звънете на 0897 09 05 75."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "@id": "https://academiaele.eu/#org", "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "name": "Администрация", "telephone": "+359897090575", "email": "academia_ele@abv.bg", "areaServed": "BG", "availableLanguage": ["bg", "en", "es"]}, {"@type": "ContactPoint", "contactType": "director", "name": "Директор", "telephone": "+359879596969"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Начало", "item": "https://academiaele.eu/"}, {"@type": "ListItem", "position": 2, "name": "Локации", "item": "https://academiaele.eu/lokacii"}]}</script>
@@ -100,7 +103,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
     <figure class="tour" id="razhodka">
       <video class="tour-v" muted playsinline loop preload="none" data-poster="assets/walkthrough-poster.webp" data-vposter="assets/walkthrough-vertical-poster.webp" width="1920" height="1080" aria-label="Видео разходка из Академия ЕЛЕ в София: оранжевата стая, синята стая, Монтесори залата, библиотеката и кухнята" data-hd="assets/walkthrough-1080.mp4" data-sd="assets/walkthrough-720.mp4" data-vert="assets/walkthrough-vertical.mp4"></video>
       <span class="tour-chip" aria-hidden="true">Видео · 0:47</span>
-      <button class="tour-play" type="button" aria-label="Пусни видео разходката (0:47)"><span class="tp-i" aria-hidden="true"></span><span class="tp-t">Разходка из академията<small>Натиснете, за да гледате</small></span></button>
+      <button class="tour-play" type="button"><span class="tp-i" aria-hidden="true"></span><span class="tp-t">Разходка из академията<small>Натиснете, за да гледате</small></span><span class="sr"> (видео, 0:47)</span></button>
     </figure>
     <div class="gal">
       <figure class="g1"><img src="assets/r-library.webp" width="900" height="1308" decoding="async" alt="Светещият надпис LIBRARY и дете, което подрежда стената с конструктор" loading="lazy"><figcaption>Библиотеката</figcaption></figure>
@@ -168,11 +171,12 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   </div>
 </section>
 </main>
-<footer id="site-footer"></footer>
-<script src="assets/site.js?v=20"></script>
+<!-- plain links for crawlers without JavaScript; site.js replaces this footer -->
+<footer id="site-footer"><div class="wrap"><nav aria-label="Страници на сайта"><a href="/">Начало</a> · <a href="programi">Програми</a> · <a href="cambridge">Изпити на Cambridge</a> · <a href="lokacii">Локации и контакти</a> · <a href="ispanski">Испански за деца</a> · <a href="elin-pelin">Академията в Елин Пелин</a></nav><p>Академия ЕЛЕ · ул. „Слатинска“, бл. 44, София · ул. „Никола Вапцаров“ 1, Елин Пелин · <a href="tel:+359897090575">0897 09 05 75</a> · <a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></p></div></footer>
+<script src="assets/site.js?v=21"></script>
 <script src="assets/rows.js?v=2"></script>
 <script src="assets/lead.js?v=3"></script>
-<script src="assets/bot.js?v=3"></script>
+<script src="assets/bot.js?v=4"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'lokacii'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'lokacii'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'lokacii'})});
