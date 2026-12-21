@@ -1567,7 +1567,7 @@ a.ft2-rate{text-decoration:none}
 .f2-col{display:flex;flex-direction:column;align-self:stretch;min-width:0}
 .f2-col .f2-photo{flex:1}
 .f2-slides{position:relative;height:100%;min-height:520px;max-height:640px;overflow:hidden;background:#0c1e38}
-.f2-slider .f2-slides img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;opacity:0;transition:opacity 1s ease;object-position:50% 22%}
+.f2-slider .f2-slides img{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;opacity:0;transition:opacity .7s ease;object-position:50% 22%}
 .f2-slider .f2-slides img.on{position:relative;opacity:1}
 .f2-slider .f2-slides img:not(.on){pointer-events:none}
 .f2-slider figcaption{right:auto;min-width:min(330px,calc(100% - 56px))}
@@ -1583,7 +1583,13 @@ a.ft2-rate{text-decoration:none}
 .f2-dots{display:flex;gap:0}
 .f2-dots button{width:22px;font-size:0}
 .f2-dots button::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(242,237,227,.4);transition:background .3s,transform .3s}
-.f2-dots button[aria-current="true"]::after{background:var(--gold-soft);transform:scale(1.4)}
+.f2-dots button{transition:width .3s}
+.f2-dots button[aria-current="true"]{width:44px}
+.f2-dots button[aria-current="true"]::after{width:28px;height:4px;border-radius:2px;background:rgba(242,237,227,.25)}
+.f2-dots button[aria-current="true"]::before{content:"";position:absolute;left:8px;top:50%;width:28px;height:4px;margin-top:-2px;border-radius:2px;background:var(--gold-soft);transform-origin:left;transform:scaleX(1)}
+.f2-nav.play .f2-dots button[aria-current="true"]::before{animation:f2fill var(--f2d,3200ms) linear both}
+@keyframes f2fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.f2-dots button{position:relative}
 .f2-nav .f2-next{order:3}.f2-nav .f2-prev{order:2;margin-left:auto}.f2-dots{order:1}
 @media(max-width:1060px){.f2-slides{min-height:0;max-height:none;aspect-ratio:4/3}.f2-slider .f2-slides img.on{position:absolute}}
 @media(max-width:760px){.f2-nav{margin-top:10px}.f2-dots button{width:18px}.f2-slider figcaption{min-width:0}}
