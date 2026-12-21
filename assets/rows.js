@@ -26,7 +26,7 @@ document.querySelectorAll('.how ol,.camb ol:not(.steps),.diff .cards,.progs,.who
 (function(){var f=document.querySelector('.tour');if(!f)return;var v=f.querySelector('video'),b=f.querySelector('.tour-play'),chip=f.querySelector('.tour-chip');
 var c=navigator.connection||{},phone=matchMedia('(max-width:760px)').matches,big=matchMedia('(min-width:900px) and (pointer:fine)').matches,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var auto=big&&!calm&&!c.saveData,src=phone?v.dataset.vert:(big&&!c.saveData)?v.dataset.hd:v.dataset.sd,seen=false,resume=false;
-v.poster=phone?v.dataset.vposter:v.dataset.poster;if(phone&&chip)chip.textContent='Видео · 0:45';
+v.poster=phone?v.dataset.vposter:v.dataset.poster;if(phone&&chip)chip.textContent='Видео · '+(v.dataset.vdur||'0:45');
 function load(){if(!v.src){v.src=src;}}
 function play(){load();f.classList.add('started','playing');var p=v.play();if(p&&p.catch)p.catch(function(){f.classList.remove('playing')})}
 v.addEventListener('play',function(){f.classList.add('playing')});
