@@ -1515,7 +1515,7 @@ html body .site-footer.ft2-on{background:var(--d0);padding:clamp(48px,6vw,84px) 
 .ft2-base a{color:inherit;border-bottom:1px solid rgba(214,180,117,.35)}
 @media(max-width:1060px){.ft2-grid{grid-template-columns:1fr 1fr}.ft2-q{grid-column:auto}}
 @media(max-width:760px){
-  html body .site-footer.ft2-on{padding:40px var(--gutR) calc(90px + env(safe-area-inset-bottom,0px)) var(--gutL)}
+  html body .site-footer.ft2-on{padding:40px var(--gutR) calc(150px + env(safe-area-inset-bottom,0px)) var(--gutL)}
   .ft2-top{align-items:flex-start;flex-direction:column;gap:18px;padding-bottom:24px}
   .ft2-brand p{font-size:14px}
   .ft2-grid{grid-template-columns:1fr 1fr;gap:28px 20px;padding:28px 0}
