@@ -4,18 +4,18 @@
   var imgs=[].slice.call(fig.querySelectorAll('.f2-slides img')); if(imgs.length<2) return;
   var cap=fig.querySelector('figcaption span'), nav=fig.parentNode.querySelector('.f2-nav'), dotsWrap=fig.parentNode.querySelector('.f2-dots');
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var i=0, timer=null, hover=false, seen=false, DELAY=5500;
+  var i=0, timer=null, hover=false, seen=false, DELAY=3200;
   var dots=imgs.map(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Снимка '+(k+1)+' от '+imgs.length);b.addEventListener('click',function(){go(k);restart()});dotsWrap.appendChild(b);return b});
-  function go(n){
+  function go(n){ if(nav.classList.contains('play')){nav.classList.remove('play');void nav.offsetWidth;nav.classList.add('play')}
     n=(n+imgs.length)%imgs.length;
     var next=imgs[n]; if(next.loading==='lazy') next.loading='eager';
     imgs[i].classList.remove('on'); next.classList.add('on'); i=n;
     cap.textContent=next.getAttribute('data-cap')||'';
-    dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false')});
+    dots.forEach(function(d,k){d.setAttribute('aria-current',k===i?'true':'false')}); dots[i].offsetWidth;
     var after=imgs[(i+1)%imgs.length]; if(after.loading==='lazy') after.loading='eager';
   }
-  function stop(){clearInterval(timer);timer=null}
-  function start(){stop(); if(!reduce&&seen&&!hover&&!document.hidden) timer=setInterval(function(){go(i+1)},DELAY)}
+  function stop(){clearInterval(timer);timer=null;nav.classList.remove('play')}
+  function start(){stop(); if(!reduce&&seen&&!hover&&!document.hidden) {timer=setInterval(function(){go(i+1)},DELAY);nav.style.setProperty('--f2d',DELAY+'ms');nav.classList.remove('play');void nav.offsetWidth;nav.classList.add('play')}}
   function restart(){start()}
   nav.hidden=false; go(0);
   nav.querySelector('.f2-prev').addEventListener('click',function(){go(i-1);restart()});
