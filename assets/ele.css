@@ -1604,3 +1604,10 @@ a.ft2-rate{text-decoration:none}
 .camb .camb-proof li,.camb-proof li{display:block}
 .camb-proof b{display:block;margin-bottom:8px}
 .camb-proof span{display:block;max-width:30ch}
+/* home Cambridge proof: make the two numbers pop (Des 2026-12-21) */
+.camb .camb-proof{gap:14px;max-width:660px;margin-top:28px}
+.camb .camb-proof li{background:linear-gradient(180deg,rgba(214,180,117,.14),rgba(214,180,117,.03));border-top:3px solid #d6b475;padding:clamp(20px,2.4vw,28px) clamp(18px,2.2vw,26px)}
+.camb .camb-proof b{font-size:clamp(54px,5.6vw,84px);line-height:.95;font-variant-numeric:lining-nums;color:#e2c48a;margin-bottom:12px}
+.camb .camb-proof b small{font-size:.3em;vertical-align:.9em}
+.camb .camb-proof span{font-size:clamp(14px,1.15vw,16px);color:#efe9dd}
+@media(max-width:760px){.camb .camb-proof{gap:10px}.camb .camb-proof li{padding:18px 14px}.camb .camb-proof b{font-size:48px}.camb .camb-proof span{font-size:13.5px}}
