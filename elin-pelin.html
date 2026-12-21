@@ -71,6 +71,20 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
   </div>
 </section>
 
+<section class="band gallery" aria-labelledby="h-tour">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Отвътре</p><h2 id="h-tour">Разходка из <em>Елин Пелин</em></h2></div>
+      <p class="lede">Светли стаи, рисуван стенопис и малки групи. Така изглежда един учебен ден при нас.</p>
+    </div>
+    <figure class="tour" id="razhodka">
+      <video class="tour-v" muted playsinline loop preload="none" data-poster="assets/walkthrough-ep-poster.webp?v=1" data-vposter="assets/walkthrough-ep-vertical-poster.webp?v=1" width="1920" height="1080" aria-label="Видео разходка из Академия ЕЛЕ в Елин Пелин: занятия в малки групи, учене с игра, четене и подготовка за Cambridge" data-hd="assets/walkthrough-ep-1080.mp4?v=1" data-sd="assets/walkthrough-ep-720.mp4?v=1" data-vert="assets/walkthrough-ep-vertical.mp4?v=1" data-vdur="0:32"></video>
+      <span class="tour-chip" aria-hidden="true">Видео · 0:32</span>
+      <button class="tour-play" type="button"><span class="tp-i" aria-hidden="true"></span><span class="tp-t">Разходка из академията<small>Натиснете, за да гледате</small></span><span class="sr"> (видео, 0:32)</span></button>
+    </figure>
+  </div>
+</section>
+
 <section class="band alt" aria-labelledby="h-where">
   <div class="wrap">
     <div class="head">
@@ -116,6 +130,7 @@ try{if(!sessionStorage.getItem('ele-src')){var q=new URLSearchParams(location.se
 <footer id="site-footer"><div class="wrap"><nav aria-label="Страници на сайта"><a href="/">Начало</a> · <a href="programi">Програми</a> · <a href="cambridge">Изпити на Cambridge</a> · <a href="lokacii">Локации и контакти</a> · <a href="ispanski">Испански за деца</a> · <a href="sofia">Академията в София</a> · <a href="elin-pelin">Академията в Елин Пелин</a></nav><p>Академия ЕЛЕ · ул. „Слатинска“, бл. 44, София · ул. „Никола Вапцаров“ 1, Елин Пелин · <a href="tel:+359897090575">0897 09 05 75</a> · <a href="mailto:academia_ele@abv.bg">academia_ele@abv.bg</a></p></div></footer>
 <script src="assets/site.js?v=26"></script>
 <script src="assets/bot.js?v=5"></script>
+<script src="assets/rows.js?v=3"></script>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href'),w=(a.closest('[id]')||{}).id||'';
  if(h.startsWith('tel:'))ev('phone_click',{where:w,page:'elin-pelin'});else if(h.startsWith('mailto:'))ev('email_click',{where:w,page:'elin-pelin'});else if(/(^|\/|#)kontakti$/.test(h))ev('consult_click',{from:w||'button',page:'elin-pelin'})});
