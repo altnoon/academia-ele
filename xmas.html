@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Весела Коледа от Академия ЕЛЕ</title>
+<meta property="og:title" content="Весела Коледа от Академия ЕЛЕ">
+<meta property="og:description" content="Коледен тест с един въпрос. Отворете картичката.">
+<meta property="og:image" content="https://academiaele.eu/assets/xmas-cover.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081425">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{height:100%;margin:0}
+body{height:100dvh}
+body{background:#081425;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Poppins,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#sky{z-index:0}
+#fx{z-index:20}
+.fit{position:relative;z-index:2;perspective:2600px}
+.flip{position:absolute;left:0;top:0;width:1000px;height:1400px;transform-origin:0 0;transform-style:preserve-3d}
+.tilt,.wig,.turn{position:absolute;inset:0;transform-style:preserve-3d}
+.tilt{transition:transform .25s ease-out}
+.turn{transition:transform 1.1s cubic-bezier(.3,.05,.2,1);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 100px rgba(0,0,0,.45)}
+.open .turn{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:12px}
+.face{transition:opacity 0s linear .4s}
+.face.in{transform:rotateY(180deg);opacity:0}
+.open .face{opacity:0}
+.open .face.in{opacity:1}
+.tap{position:absolute;inset:0;z-index:5;border:0;background:transparent;cursor:pointer;padding:0;border-radius:12px}
+.bar{position:relative;z-index:6;min-height:46px;display:flex;align-items:center;justify-content:center}
+.cta{position:relative;font:500 13px/1 Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:0;border-radius:999px;padding:0 22px;min-height:44px;background:#d6b475;color:#10284a;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.cta:focus-visible,.back:focus-visible{outline:3px solid #efe9dd;outline-offset:4px}
+.cta::before{content:"";position:absolute;inset:0;border-radius:999px;border:1px solid rgba(214,180,117,.8);animation:ring 2.6s ease-out infinite}
+.back{display:none;font:500 12px/1 Poppins,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:transparent;color:#efe9dd;border:1px solid rgba(214,180,117,.55);border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer}
+.open~.bar .cta{display:none}
+.open~.bar .back{display:block}
+#flash{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),#ffffff 0,#fdb927 28%,rgba(253,185,39,0) 72%)}
+#flash.go{animation:flash 1.5s ease-out}
+@keyframes ring{0%,20%{transform:scale(1);opacity:.8}100%{transform:scale(1.18,1.5);opacity:0}}
+@keyframes flash{0%{opacity:0;transform:scale(.2)}35%{opacity:1;transform:scale(2.2)}100%{opacity:0;transform:scale(3)}}
+@keyframes wig{0%,84%,100%{transform:rotateY(0)}88%{transform:rotateY(-9deg)}93%{transform:rotateY(5deg)}97%{transform:rotateY(-2deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+@keyframes drop{0%{transform:translateY(-900px) rotate(-18deg)}60%{transform:translateY(0) rotate(4deg)}75%{transform:translateY(-34px) rotate(-3deg)}88%{transform:translateY(0) rotate(1deg)}94%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes squash{0%,100%{transform:none}40%{transform:scale(1.06,.94)}70%{transform:scale(.98,1.02)}}
+@keyframes pop{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.5)}100%{transform:scale(1)}}
+@keyframes glow{50%{transform:scale(1.5);opacity:.5}}
+@keyframes fade{from{opacity:0}}
+body.js .wig{animation:wig 4.5s ease-in-out 2.6s infinite}
+body.js .open .wig{animation:none}
+body.js .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+body.js .hat{transform-box:fill-box;transform-origin:50% 100%;animation:drop 1.5s cubic-bezier(.3,0,.4,1) .9s both}
+body.js .stop{transform-box:fill-box;transform-origin:50% 100%;animation:squash .5s ease-out 1.75s both}
+body.js .pop{transform-box:fill-box;transform-origin:center;animation:pop .7s cubic-bezier(.2,.7,.3,1) both}
+body.js .p1{animation-delay:.5s}body.js .p2{animation-delay:1s}body.js .p3{animation-delay:1.6s}
+body.js .glow{transform-box:fill-box;transform-origin:center;animation:glow 2.4s ease-in-out 2.4s infinite}
+body.js .lines{animation:fade 1.2s ease-out 2.1s both}
+body.js .lab{animation:fade .8s ease-out both}
+body.js .l1{animation-delay:.9s}body.js .l2{animation-delay:1.4s}body.js .l3{animation-delay:2.1s}
+body.js .r{opacity:0;transform:translateY(22px)}
+body.measuring .r{transform:none!important}
+body.mob #front>div,body.mob #inside>div{padding:56px!important}
+body.tall{overflow-y:auto;justify-content:flex-start;padding:8px 0 76px;height:auto;min-height:100%;box-sizing:border-box}
+body.tall .bar{position:fixed;left:0;right:0;bottom:12px}
+body.mob[data-theme=alv] #inside>div>div:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.mob[data-theme=alv] #front svg{width:720px!important;height:720px!important;bottom:340px!important}
+#front h1 span{white-space:nowrap}
+body.mob .tiles{grid-template-columns:1fr!important}
+@keyframes tick{0%{opacity:0;transform:scale(0)}70%{opacity:1;transform:scale(1.4)}100%{opacity:1;transform:scale(1)}}
+body.js .o1{animation:slide .6s cubic-bezier(.2,.7,.2,1) .7s both}body.js .o2{animation:slide .6s cubic-bezier(.2,.7,.2,1) 1.1s both}body.js .o3{animation:slide .6s cubic-bezier(.2,.7,.2,1) 1.5s both}
+body.js .t1{animation:tick .45s ease-out 2.2s both}body.js .t2{animation:tick .45s ease-out 2.5s both}body.js .t3{animation:tick .45s ease-out 2.8s both}
+@keyframes stamp{0%{opacity:0;transform:rotate(-8deg) scale(2.6)}60%{opacity:1;transform:rotate(-8deg) scale(.92)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+@keyframes slide{from{opacity:0;transform:translateX(-60px)}}
+body.js .stampd{animation:stamp .5s cubic-bezier(.3,.8,.3,1) 1.5s both}
+body.js .chip1{animation:slide .7s cubic-bezier(.2,.7,.2,1) .7s both}
+body.js .chip2{animation:slide .7s cubic-bezier(.2,.7,.2,1) 2.2s both}
+body.mob[data-theme=fam] #front svg,body.mob[data-theme=fam] #front .lab{margin-top:var(--dy,0px)}
+body.js .r.on{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}body.js .r{opacity:1;transform:none}}
+</style>
+</head>
+<body data-theme="ele">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="fit" id="fit">
+<div class="flip" id="flip"><div class="tilt" id="tilt"><div class="wig"><div class="turn">
+<div class="face" id="front"><div style="width: 1000px; height: 1400px; box-sizing: border-box; padding: 80px; background: #10284a; font-family: Jost, sans-serif; color: #efe9dd; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; align-items: center; gap: 22px">
+<img src="/assets/globe.png" alt="" style="width: 112px; height: 83px; flex: none">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 46px; line-height: 1; font-weight: 400; letter-spacing: 2px">academia <span style="color: #d6b475">ele</span></div>
+<div style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 26px; line-height: 1.1; font-weight: 500">Английски и испански за деца</div>
+</div>
+</div>
+<div style="font-size: 20px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #d6b475">Коледен тест · 2026</div>
+<h1 class="rise" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 124px; line-height: 0.98; font-weight: 600; letter-spacing: -2px">Готови ли сте за <span style="font-style: italic; color: #d6b475">ваканцията?</span></h1>
+<div style="font-size: 24px; color: #c5c9d1">1 въпрос · 5 секунди · без регистрация</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div class="o1" style="display: flex; align-items: center; gap: 26px; border: 2px solid rgba(239,233,221,0.35); border-radius: 18px; padding: 22px 28px">
+<div style="width: 64px; height: 64px; flex: none; border-radius: 50%; border: 2px solid #d6b475; color: #d6b475; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600">A</div>
+<div style="flex: 1; font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; font-weight: 600">Да.</div>
+<div class="t1" style="width: 56px; height: 56px; flex: none; border-radius: 50%; background: #d6b475; color: #10284a; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 600">✓</div>
+</div>
+<div class="o2" style="display: flex; align-items: center; gap: 26px; border: 2px solid rgba(239,233,221,0.35); border-radius: 18px; padding: 22px 28px">
+<div style="width: 64px; height: 64px; flex: none; border-radius: 50%; border: 2px solid #d6b475; color: #d6b475; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600">B</div>
+<div style="flex: 1; font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; font-weight: 600">Yes.</div>
+<div class="t2" style="width: 56px; height: 56px; flex: none; border-radius: 50%; background: #d6b475; color: #10284a; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 600">✓</div>
+</div>
+<div class="o3" style="display: flex; align-items: center; gap: 26px; border: 2px solid rgba(239,233,221,0.35); border-radius: 18px; padding: 22px 28px">
+<div style="width: 64px; height: 64px; flex: none; border-radius: 50%; border: 2px solid #d6b475; color: #d6b475; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 600">C</div>
+<div style="flex: 1; font-family: 'Cormorant Garamond', serif; font-size: 60px; line-height: 1; font-weight: 600">¡Sí!</div>
+<div class="t3" style="width: 56px; height: 56px; flex: none; border-radius: 50%; background: #d6b475; color: #10284a; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 600">✓</div>
+</div>
+</div>
+<div style="font-size: 22px; line-height: 1.45; color: #c5c9d1; max-width: 640px">Подсказка: и трите отговора са верни.</div>
+</div></div>
+<div class="face in" id="inside" aria-hidden="true"><div style="width: 1000px; height: 1400px; box-sizing: border-box; padding: 80px; background: #f6f2ea; font-family: Jost, sans-serif; color: #10284a; display: flex; flex-direction: column; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div data-r data-gap="300" style="font-size: 20px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: #85662c">Резултат от теста · 24 декември 2026</div>
+<h2 data-r data-gap="900" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 84px; line-height: 1; font-weight: 600; letter-spacing: -1.5px">Ниво: C2 <span style="font-style: italic; color: #85662c">по празнуване.</span></h2>
+</div>
+<div style="display: flex; flex-direction: column">
+<div data-r data-gap="900" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 4px; align-items: center; padding: 18px 0; border-bottom: 1px solid #d6d1c6">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1; font-weight: 700">Listening</div>
+<div style="background: #d6b475; color: #10284a; border-radius: 999px; padding: 8px 20px; font-size: 19px; font-weight: 600">Отличен</div>
+<div style="grid-column: 1 / -1; font-size: 22px; line-height: 1.4; color: #455066">Чува шумоленето на подаръци през три стаи.</div>
+</div>
+<div data-r data-gap="900" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 4px; align-items: center; padding: 18px 0; border-bottom: 1px solid #d6d1c6">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1; font-weight: 700">Speaking</div>
+<div style="background: #d6b475; color: #10284a; border-radius: 999px; padding: 8px 20px; font-size: 19px; font-weight: 600">Отличен</div>
+<div style="grid-column: 1 / -1; font-size: 22px; line-height: 1.4; color: #455066">Казва „Весела Коледа“ на български, английски и испански.</div>
+</div>
+<div data-r data-gap="900" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 4px; align-items: center; padding: 18px 0; border-bottom: 1px solid #d6d1c6">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1; font-weight: 700">Reading</div>
+<div style="background: #d6b475; color: #10284a; border-radius: 999px; padding: 8px 20px; font-size: 19px; font-weight: 600">Отличен</div>
+<div style="grid-column: 1 / -1; font-size: 22px; line-height: 1.4; color: #455066">Чете писмата до Дядо Коледа без речник.</div>
+</div>
+<div data-r data-gap="1100" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 20px; row-gap: 4px; align-items: center; padding: 18px 0; border-bottom: 1px solid #d6d1c6">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.1; font-weight: 700">Writing</div>
+<div style="background: #10284a; color: #d6b475; border-radius: 999px; padding: 8px 20px; font-size: 19px; font-weight: 600">Освободен</div>
+<div style="grid-column: 1 / -1; font-size: 22px; line-height: 1.4; color: #455066">Домашно за ваканцията: няма.</div>
+</div>
+</div>
+<div class="tiles" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div data-r data-gap="450" data-fx="" style="background: #ffffff; color: #10284a; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 1; font-weight: 700; color: #85662c">35 от 35</div>
+<div style="font-size: 19px; line-height: 1.35">максимален резултат, и по празнуване</div>
+</div>
+<div data-r data-gap="450" data-fx="" style="background: #ffffff; color: #10284a; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 1; font-weight: 700; color: #85662c">5,0 ★</div>
+<div style="font-size: 19px; line-height: 1.35">оценка за баницата с късмети</div>
+</div>
+<div data-r data-gap="1200" data-fx="burst" style="background: #10284a; color: #efe9dd; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 1; font-weight: 700; color: #d6b475">2027</div>
+<div style="font-size: 19px; line-height: 1.35">следващото ниво</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p data-r data-gap="1400" style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 40px; line-height: 1.15; font-weight: 700">Platinum партньор на Дядо Коледа от 2012 г.</p>
+<p data-r data-gap="1000" style="margin: 0; font-size: 24px; line-height: 1.5; color: #455066">Весела Коледа от целия екип на Академия ЕЛЕ! Благодарим ви, че и тази година ни доверихте децата си. Почивайте, играйте и се смейте заедно. Чакаме ви през януари.</p>
+<div data-r data-gap="0" data-fx="burst" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; border-top: 2px solid #10284a; padding-top: 18px">
+<div style="font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 700; font-style: italic">Mrs Делчева</div>
+<div style="font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #85662c; text-align: right">и екипът на ЕЛЕ</div>
+</div>
+</div>
+</div></div>
+</div></div></div></div>
+<button class="tap" id="tap" tabindex="-1" aria-hidden="true"></button>
+</div>
+<div class="bar">
+<button class="cta" id="cta">Отвори картичката</button>
+<button class="back" id="back">Виж корицата</button>
+</div>
+<div id="flash" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+(function(){
+const theme=document.body.dataset.theme, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.body.classList.add('js');
+const $=id=>document.getElementById(id);
+const fit=$('fit'),flip=$('flip'),tilt=$('tilt'),tap=$('tap'),cta=$('cta'),back=$('back'),front=$('front'),inside=$('inside'),flash=$('flash');
+let S=1,HL=1400,DY=0,PAD=80,GAP=40;
+const fr=front.firstElementChild,inr=inside.firstElementChild;
+const fsz=[...document.querySelectorAll('#front [style*="font-size"],#inside [style*="font-size"]')].map(e=>[e,parseFloat(e.style.fontSize)]);
+function setF(rt,f){fsz.forEach(([e,o])=>{if(rt.contains(e))e.style.fontSize=(o*f)+'px';});}
+function need(rt){let n=0;[...rt.children].forEach(c=>{if(getComputedStyle(c).position!=='absolute')n+=c.offsetHeight;});return n+2*PAD+GAP*(rt.children.length-1);}
+function fitText(rt,max,min){if(HL<=1400){setF(rt,1);return true;}for(let f=max;f>=(min||1)-.001;f-=.05){setF(rt,f);const l=rt.lastElementChild;if(l.offsetTop+l.offsetHeight<=HL-PAD+2&&rt.scrollHeight<=HL+2){if(need(rt)<=HL||theme==='fam'&&rt===fr){rt.dataset.f=f.toFixed(2);return true;}}}setF(rt,min||1);return false;}
+function size(){const vh=window.visualViewport?Math.min(visualViewport.height,innerHeight):innerHeight;const aw=innerWidth-16,ah=vh-74,mob=innerWidth<700&&ah>aw*1.3;PAD=mob?56:80;GAP=mob?22:40;
+  HL=mob?Math.round(Math.min(2200,Math.max(1400,1000*ah/aw))):1400;S=Math.min(aw/1000,ah/HL);
+  fit.style.width=1000*S+'px';fit.style.height=HL*S+'px';flip.style.height=HL+'px';flip.style.transform='scale('+S+')';
+  fr.style.height=inr.style.height=HL+'px';document.body.classList.toggle('mob',mob);
+  DY=mob?Math.round((HL-1400)*.42):0;document.body.style.setProperty('--dy',DY+'px');
+  document.body.classList.add('measuring');let tall=false;
+  if(mob&&!fitText(inr,1.6,1)){HL=Math.min(2700,Math.max(HL,need(inr)));tall=true;fit.style.height=HL*S+'px';flip.style.height=HL+'px';fr.style.height=inr.style.height=HL+'px';DY=Math.round((HL-1400)*.42);document.body.style.setProperty('--dy',DY+'px');}
+  if(!mob)fitText(inr,1.6);fitText(fr,theme==='fam'?1.1:1.25);document.body.classList.toggle('tall',tall);document.body.classList.remove('measuring');}
+size();addEventListener('resize',size);if(window.visualViewport)visualViewport.addEventListener('resize',size);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);
+
+/* ---------- reveal sequence for the inside ---------- */
+const root=inside.firstElementChild,k=[...root.children];
+let seq=[];
+if(theme==='alv'){
+  const a=[...k[0].children],tiles=[...k[1].children],c=[...k[2].children];
+  seq=[[a[0],300],[a[1],900],...[...a[2].children].map(li=>[li,1100]),[a[3],1200],
+       [tiles[0],450,'count'],[tiles[1],450,'count'],[tiles[2],700,'count'],[tiles[3],1200,'burst'],
+       [c[0],1500],[c[1],900],[c[2],0,'burst']];
+}else if(theme==='fam'){
+  const h=[...k[0].children],ch=[...k[1].children],cols=[...ch[3].children],rv=[...k[2].children],g=[...rv[1].children],t=[...k[3].children],s=[...k[4].children];
+  seq=[[h[0],300],[h[1],800],[ch[0],500,'burst'],[[ch[1],ch[2]],300],[cols[0],350],[cols[1],900],
+       [rv[0],300],[[g[0],g[1]],1300],[[g[2],g[3]],1300],[[g[4],g[5]],1300],
+       [t[0],350],[t[1],350],[t[2],900,'burst'],[[k[4],s[0]],1200],[s[1],0,'burst']];
+}else{
+  seq=[...inside.querySelectorAll('[data-r]')].map(e=>[e,+(e.dataset.gap||500),e.dataset.fx]);
+}
+const all=seq.flatMap(s=>[].concat(s[0]));
+all.forEach(e=>e.classList.add('r'));
+let timers=[],revealed=false;
+function centre(el){const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];}
+function count(tile){const n=tile.firstElementChild,from=6+Math.floor(Math.random()*30),t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/800);n.textContent=Math.round(from*(1-p));if(p<1)requestAnimationFrame(f);})(t0);}
+function reveal(){let t=1150;seq.forEach(([el,gap,fxk])=>{timers.push(setTimeout(()=>{[].concat(el).forEach(e=>e.classList.add('on'));
+  if(fxk==='count'&&!still)count([].concat(el)[0]);if(fxk==='burst'){const [x,y]=centre([].concat(el)[0]);burst(x,y,26);}},t));t+=gap;});
+  timers.push(setTimeout(()=>{revealed=true;},t));}
+function finish(){timers.forEach(clearTimeout);timers=[];all.forEach(e=>e.classList.add('on'));revealed=true;}
+function hide(){timers.forEach(clearTimeout);timers=[];all.forEach(e=>e.classList.remove('on'));revealed=false;}
+
+/* ---------- open / close ---------- */
+let open=false;
+function setOpen(v){open=v;fit.classList.toggle('open',v);front.setAttribute('aria-hidden',v);inside.setAttribute('aria-hidden',!v);tilt.style.transform='';
+  if(v){if(theme==='fam'&&!still){const r=fit.getBoundingClientRect();flash.style.setProperty('--fx',(r.left+560*S)+'px');flash.style.setProperty('--fy',(r.top+(760+DY)*S)+'px');flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go');}
+    if(still)finish();else{const r=fit.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,60);reveal();}back.focus({preventScroll:true});}
+  else{hide();cta.focus({preventScroll:true});}}
+cta.addEventListener('click',()=>setOpen(true));
+back.addEventListener('click',()=>setOpen(false));
+tap.addEventListener('click',e=>{if(!open){setOpen(true);return;}if(!revealed)finish();burst(e.clientX,e.clientY,34);});
+fit.addEventListener('pointermove',e=>{if(open||still||e.pointerType!=='mouse')return;const r=fit.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)';});
+fit.addEventListener('pointerleave',()=>{tilt.style.transform='';});
+
+/* ---------- canvases: background sky and confetti ---------- */
+const sky=$('sky'),fx=$('fx'),sc=sky.getContext('2d'),fc=fx.getContext('2d');let W,H,D=Math.min(2,devicePixelRatio||1);
+const bits=[],parts=[];let shoot=null;
+function fitCanvas(){W=innerWidth;H=innerHeight;[sky,fx].forEach(c=>{c.width=W*D;c.height=H*D;});sc.setTransform(D,0,0,D,0,0);fc.setTransform(D,0,0,D,0,0);seed();}
+function seed(){bits.length=0;const n=Math.round(W*H/(theme!=='fam'?9000:5200));
+  for(let i=0;i<n;i++)bits.push({x:Math.random()*W,y:Math.random()*H,r:theme!=='fam'?1.5+Math.random()*3.5:.5+Math.random()*1.6,v:.25+Math.random()*.9,p:Math.random()*6.28,s:.4+Math.random()*1.2});}
+const pal=theme==='alv'?['#0000ff','#e2231a','#ffffff','#0000ff','#1a1a1a']:theme==='fam'?['#fdb927','#c3aeef','#ffffff','#fdb927','#6631ca']:theme==='ele'?['#d6b475','#efe9dd','#a23b28','#d6b475','#ffffff']:['#ffc857','#ffffff','#ffc857','#16130e','#ff7a59'];
+function burst(x,y,n){if(still)return;for(let i=0;i<n;i++){const a=Math.random()*6.283,v=3+Math.random()*9;
+  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,r:4+Math.random()*8,c:pal[i%pal.length],l:1,rot:Math.random()*6.28,vr:(Math.random()-.5)*.3});}}
+function star(c,x,y,r,rot){c.beginPath();for(let i=0;i<8;i++){const a=rot+i*Math.PI/4,q=i%2?r*.3:r;c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q);}c.closePath();c.fill();}
+function drawSky(t){sc.clearRect(0,0,W,H);
+  if(theme!=='fam'){sc.fillStyle=theme==='alv'?'rgba(255,255,255,.85)':theme==='ele'?'rgba(239,233,221,.55)':'rgba(255,200,87,.55)';bits.forEach(b=>{if(!still){b.y+=b.v;b.x+=Math.sin(t/1400+b.p)*.35;if(b.y>H+6){b.y=-6;b.x=Math.random()*W;}}sc.beginPath();sc.arc(b.x,b.y,b.r,0,6.283);sc.fill();});}
+  else{bits.forEach(b=>{const o=still?.7:.35+.65*Math.abs(Math.sin(t/900*b.s+b.p));sc.fillStyle='rgba(231,226,241,'+o.toFixed(2)+')';sc.beginPath();sc.arc(b.x,b.y,b.r,0,6.283);sc.fill();});
+    if(!still){if(!shoot&&Math.random()<.006)shoot={x:Math.random()*W*.7,y:Math.random()*H*.4,l:1};
+      if(shoot){const g=sc.createLinearGradient(shoot.x,shoot.y,shoot.x-140,shoot.y-60);g.addColorStop(0,'rgba(255,255,255,'+shoot.l+')');g.addColorStop(1,'rgba(255,255,255,0)');sc.strokeStyle=g;sc.lineWidth=2;sc.beginPath();sc.moveTo(shoot.x,shoot.y);sc.lineTo(shoot.x-140,shoot.y-60);sc.stroke();shoot.x+=16;shoot.y+=7;shoot.l-=.022;if(shoot.l<=0)shoot=null;}}}}
+function drawFx(){fc.clearRect(0,0,W,H);for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.985;p.rot+=p.vr;p.l-=.011;if(p.l<=0||p.y>H+30){parts.splice(i,1);continue;}
+  fc.globalAlpha=Math.min(1,p.l*1.6);fc.fillStyle=p.c;if(theme==='alv'){fc.beginPath();fc.arc(p.x,p.y,p.r,0,6.283);fc.fill();}else if(theme==='fam'||theme==='ele')star(fc,p.x,p.y,p.r*1.4,p.rot);else{fc.save();fc.translate(p.x,p.y);fc.rotate(p.rot);fc.fillRect(-p.r*1.6,-p.r*.7,p.r*3.2,p.r*1.4);fc.restore();}}fc.globalAlpha=1;}
+function loop(t){drawSky(t);drawFx();if(!still)requestAnimationFrame(loop);}
+fitCanvas();addEventListener('resize',fitCanvas);requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
